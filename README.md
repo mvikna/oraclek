@@ -70,7 +70,7 @@ npm run lint    # ESLint
 | `DATA_DIR` | Dossier racine des données (`oraclek/oraclek.db`, `uploads/`, `reports/`) | `./data` |
 | `PORT` | Port d'écoute | `3000` |
 | `HOSTNAME` / `ORACLEK_HOST` | Interface d'écoute (`start.sh` lit `ORACLEK_HOST`) | `0.0.0.0` / `127.0.0.1` |
-| `ORACLEK_COOKIE_SECURE` | Cookie de session réservé à HTTPS | `false` |
+| `ORACLEK_COOKIE_SECURE` | Cookie de session réservé à HTTPS | `true` (`start.sh`) / `false` (`start.bat`) |
 | `ORACLEK_PUBLIC_DEMO` | `1` active le mode démonstration publique (lecture sans compte, sauvegarde désactivée) | — |
 
 ## Déploiement serveur (Linux)
@@ -91,6 +91,38 @@ mise à jour. Guide détaillé : [LISEZ-MOI-SERVEUR.txt](LISEZ-MOI-SERVEUR.txt).
 Les scripts de construction du paquet se trouvent dans
 `app/scripts/` (`build_serveur.sh` pour Linux, `build_windows.sh` pour Windows).
 
+## Utilisation sous Windows (10 / 11, 64 bits)
+
+Chaque script de service possède son équivalent `.bat` à la racine du dépôt.
+L'application elle-même est identique sur les deux systèmes (aucune
+modification de code) ; seuls les lanceurs diffèrent.
+
+| Rôle | Linux | Windows |
+| --- | --- | --- |
+| Installation (dépendances, build, service, sauvegarde planifiée) | `installer.sh` | `installer.bat` |
+| Démarrage du serveur de production | `start.sh` | `start.bat` |
+| Sauvegarde de la base, des images et rétention 14 jours | `sauvegarde.sh` | `sauvegarde.bat` |
+
+Prérequis Windows : Node.js 20 ou plus (Node 24 recommandé) avec `npm`, ou un
+runtime fourni dans `bin\node.exe`. Les données sont stockées dans
+`%LOCALAPPDATA%\ORACLEK\data` par défaut.
+
+```bat
+installer.bat   rem installe les dépendances, construit, crée les dossiers,
+                rem planifie la sauvegarde à 02h30 et un raccourci Bureau
+start.bat       rem démarre le serveur sur http://localhost:3000
+sauvegarde.bat  rem sauvegarde immédiate (base + images + rétention + rclone)
+```
+
+- `start.bat` prend en compte `PORT`, `ORACLEK_HOST` (défaut `127.0.0.1`),
+  `DATA_DIR` et `ORACLEK_COOKIE_SECURE` (défaut `false` en local).
+- `sauvegarde.bat` utilise l'API de sauvegarde de `better-sqlite3` (serveur
+  allumé ou non), archive `uploads` en `.tar.gz`, supprime les sauvegardes de
+  plus de 14 jours et copie vers `RCLONE_REMOTE` si `rclone` est présent.
+- Les fins de ligne sont fixées par [.gitattributes](.gitattributes) : LF pour
+  les `.sh`, CRLF pour les `.bat`, afin que chaque script reste exécutable sur
+  son système après un clone ou un téléchargement.
+
 ## Structure du dépôt
 
 ```text
@@ -106,10 +138,11 @@ Les scripts de construction du paquet se trouvent dans
 │   └── server.js           # Serveur standalone de production
 ├── bin/                    # Runtime Node embarqué (non versionné)
 ├── Caddyfile               # Reverse proxy + HTTPS
-├── installer.sh            # Installation sur serveur
+├── installer.sh / .bat     # Installation (Linux / Windows)
 ├── oraclek.service         # Service systemd
-├── sauvegarde.sh / .js     # Sauvegarde nocturne
-├── start.sh                # Lanceur de production
+├── sauvegarde.sh / .bat    # Sauvegarde nocturne (Linux / Windows)
+├── sauvegarde.js           # Copie cohérente de la base (commun)
+├── start.sh / start.bat    # Lanceur de production (Linux / Windows)
 └── LISEZ-MOI-SERVEUR.txt   # Guide d'installation serveur
 ```
 

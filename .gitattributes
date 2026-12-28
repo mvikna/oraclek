@@ -1,0 +1,9 @@
+* text=auto
+
+# Scripts shell : fins de ligne Unix obligatoires
+*.sh text eol=lf
+*.service text eol=lf
+
+# Scripts Windows : fins de ligne Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf
