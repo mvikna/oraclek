@@ -1,0 +1,23 @@
+[Unit]
+Description=ORACLEK — Assistant de consultation (Maison de Vie IKNA)
+After=network.target
+
+[Service]
+Type=simple
+User=oraclek
+Group=oraclek
+WorkingDirectory=/opt/oraclek
+Environment=DATA_DIR=/var/lib/oraclek
+Environment=ORACLEK_COOKIE_SECURE=true
+Environment=ORACLEK_HOST=127.0.0.1
+Environment=PORT=3000
+ExecStart=/opt/oraclek/start.sh
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/oraclek
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

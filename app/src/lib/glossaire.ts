@@ -1,0 +1,40 @@
+/* Glossaire du praticien — annexe F de Pratique Oraculaire Kémite
+ * (Maison de Vie IKNA, 2026). Généré depuis le manuel : ne pas modifier à la main. */
+
+export type EntreeGlossaire = { terme: string; definition: string };
+
+export const GLOSSAIRE: EntreeGlossaire[] = [
+  { terme: "Abed", definition: "Mois pharaonique de trente jours." },
+  { terme: "Ahâ em âha", definition: "Verdict incertain : « affection que je combattrai »." },
+  { terme: "Ahâ em djered", definition: "Verdict défavorable : « affection que je ne traiterai pas »." },
+  { terme: "Ahâ em kherou", definition: "Verdict favorable : « affection que je traiterai »." },
+  { terme: "Akh", definition: "Esprit lumineux, quatrième composante de l’être." },
+  { terme: "Deben", definition: "Unité de masse pharaonique, 91 g au Nouvel Empire." },
+  { terme: "Décan", definition: "Division de l’année en trente-six périodes de dix jours." },
+  { terme: "Heka", definition: "Puissance créatrice de la parole, dimension symbolique." },
+  { terme: "Hin", definition: "Unité de volume, 450 ml, soit 32 ro." },
+  { terme: "Hrou", definition: "Jour pharaonique de 24 heures." },
+  { terme: "Ib", definition: "Cœur-conscience, siège de la pensée et de la décision." },
+  { terme: "Ka", definition: "Énergie vitale, troisième composante de l’être." },
+  { terme: "Khat", definition: "Corps physique, première composante de l’être." },
+  { terme: "Kité", definition: "Unité de masse, 9,1 g, soit 1/10 de deben." },
+  { terme: "Maa", definition: "Voir, examiner, diagnostiquer." },
+  { terme: "Métou", definition: "Canaux du corps, au nombre de vingt-deux." },
+  { terme: "Netjer", definition: "Divinité, puissance divine." },
+  { terme: "Ounout", definition: "Heure pharaonique, 1/12 du jour ou de la nuit." },
+  { terme: "Per Ankh", definition: "Maison de Vie, école et bibliothèque des temples." },
+  { terme: "Renpet", definition: "Année pharaonique de 365 jours." },
+  { terme: "Ro", definition: "Unité de volume, environ 14 ml, 1/32 de hin." },
+  { terme: "Rswt", definition: "Songe, « éveil dans le sommeil »." },
+  { terme: "Seshta", definition: "Dimension rationnelle, observation et mesure." },
+  { terme: "Sounou our", definition: "Grand médecin, chef des médecins." },
+  { terme: "Sounou n per âa", definition: "Médecin du pharaon." },
+  { terme: "Sounou n hâ", definition: "Médecin spécialiste d’un organe." },
+  { terme: "Stellométrie", definition: "Lecture des cycles célestes, astrologie pharaonique." },
+  { terme: "Onirométrie", definition: "Science du songe." },
+  { terme: "Heqat", definition: "Unité de volume, 4,8 L, environ 10 hin." },
+  { terme: "Maât", definition: "Vérité-justice-ordre cosmique." },
+  { terme: "Sopdet", definition: "Sirius, étoile du lever héliaque et de la crue." },
+  { terme: "Sah", definition: "Orion, constellation associée à Osiris." },
+  { terme: "Meskhetiou", definition: "Grande Ourse, horloge circumpolaire." },
+];

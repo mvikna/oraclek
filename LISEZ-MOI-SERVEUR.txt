@@ -1,0 +1,52 @@
+ORACLEK — Assistant de consultation (Maison de Vie IKNA)
+Paquet serveur Linux x86-64 (Debian 12 / Ubuntu 22.04+). Données persistantes
+sur le serveur, accessibles depuis tous les postes du cabinet par navigateur.
+
+1. PRÉREQUIS
+- Un serveur (VPS) Debian 12 ou Ubuntu 22.04+, 1 vCPU / 1 Go RAM / 10 Go, acces root (ssh).
+- Facultatif : un domaine (ex. oraclek-moncabinet.com) dont le DNS pointe vers
+  l'adresse du serveur — nécessaire pour le HTTPS automatique.
+
+2. INSTALLATION (3 commandes)
+   scp ORACLEK-Serveur-Linux-x64.tar.gz root@VOTRE-SERVEUR:/root/
+   ssh root@VOTRE-SERVEUR
+   tar -xzf ORACLEK-Serveur-Linux-x64.tar.gz && cd ORACLEK-serveur && sudo bash installer.sh oraclek-moncabinet.com
+   (sans domaine : sudo bash installer.sh — l'application répond sur le port 3000)
+L'installateur crée l'utilisateur « oraclek », installe l'application dans
+/opt/oraclek, les données dans /var/lib/oraclek, le service systemd
+(redémarrage automatique), la sauvegarde nocturne et, si vous donnez un
+domaine, Caddy avec HTTPS automatique.
+
+3. PREMIÈRE UTILISATION
+Ouvrez https://votre-domaine (ou http://ip:3000) : la page de création du
+compte s'affiche. Ce compte est celui de l'oracle ; il gère clients,
+consultations, référentiel et sauvegardes.
+
+4. DONNÉES ET SAUVEGARDES
+- Tout vit dans /var/lib/oraclek (base SQLite, images, rapports).
+- Sauvegarde automatique chaque nuit à 02h30 dans /var/lib/oraclek/sauvegardes
+  (base copiée à chaud, 14 jours conservés).
+- Copie hors site recommandée : installez rclone, configurez un stockage
+  (Backblaze B2 gratuit, sans carte ; ou S3), puis ajoutez dans
+  /etc/cron.d/oraclek-sauvegarde : RCLONE_REMOTE=b2:mon-bucket/oraclek
+  (et rechargez la ligne). Ou copiez simplement le dossier sur une clé USB.
+- Restauration : Administration → Sauvegarde → restaurer un ZIP exporté,
+  ou arrêtez le service et remplacez oraclek.db par une sauvegarde.
+
+5. MISE À JOUR
+   scp ORACLEK-Serveur-Linux-x64.tar.gz root@SERVEUR:/root/ && ssh root@SERVEUR
+   tar -xzf ORACLEK-Serveur-Linux-x64.tar.gz && cd ORACLEK-serveur && sudo bash installer.sh [domaine]
+Les données (/var/lib/oraclek) ne sont pas touchées.
+
+6. SÉCURITÉ (recommandé)
+- Pare-feu : ufw allow 22,80,443/tcp && ufw enable
+- SSH par clé, mot de passe root désactivé.
+- HTTPS obligatoire dès que le serveur est accessible hors réseau local.
+- Le serveur n'écoute que sur 127.0.0.1 : seul Caddy (ou un proxy local)
+  est exposé.
+
+7. DÉPANNAGE
+- journalctl -u oraclek -n 50        (journaux de l'application)
+- journalctl -u caddy -n 50          (proxy/HTTPS)
+- systemctl restart oraclek
+- Port 3000 occupé : l'application tourne déjà (ou vérifiez ss -ltnp | grep 3000)

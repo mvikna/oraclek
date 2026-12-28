@@ -1,0 +1,28 @@
+# Dépendances et artefacts de build
+/app/node_modules/
+/app/.next/
+/app/out/
+*.tsbuildinfo
+
+# Données d'exécution (base SQLite, images, rapports, sauvegardes)
+/app/data/
+/app/uploads/
+/app/reports/
+/sauvegardes/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+*.sqlite3-*
+
+# Runtime embarqué et archives générées
+/bin/node
+*.tar.gz
+*.zip
+
+# Captures de développement
+app/_*.png
+
+# Variables d'environnement
+.env
+.env.*
