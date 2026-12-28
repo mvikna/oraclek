@@ -85,7 +85,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "3 à 4 jours",
       remarque: "Retirer le cataplasme si la peau chauffe.",
     },
-    precautions: "Cataplasme : ne pas poser sur une plaie du cuir chevelu ; menthe : arrêter si la peau rougit. Céphalée brutale « en coup de tonnerre », raideur de nuque, fièvre et vomissements, ou céphalée avec trouble de la vue et de la parole : URGENCE-PRATICIEN (hémorragie, méningite, hypertension). Céphalée qui revient avec la règle ou au réveil : reprendre l'examen.",
+    precautions: "Il ne faut pas poser le cataplasme sur une plaie du cuir chevelu, et il faut arrêter la menthe si la peau rougit. Une céphalée brutale « en coup de tonnerre », une raideur de nuque, de la fièvre et des vomissements, ou une céphalée accompagnée d'un trouble de la vue et de la parole est une urgence : il faut adresser d'urgence la personne au praticien, car il peut s'agir d'une hémorragie, d'une méningite ou d'une hypertension. Si la céphalée revient avec les règles ou au réveil, il faut reprendre l'examen.",
   },
   "F-002": {
     code: "F-002",
@@ -110,7 +110,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "14 jours",
       remarque: "Un lin chaud posé après le massage prolonge la chaleur.",
     },
-    precautions: "Ne jamais masser une articulation rouge, chaude et gonflée (arthrite aiguë, infection) ni un mollet dur et douloureux (phlébite) — renvoyer. Traumatisme avec déformation ou impotence : radiographie. Peau lésée : pas de massage.",
+    precautions: "Il ne faut jamais masser une articulation rouge, chaude et gonflée (arthrite aiguë, infection) ni un mollet dur et douloureux (phlébite) : il faut adresser la personne au praticien. En cas de traumatisme avec déformation ou impotence, il faut faire une radiographie. Il ne faut pas masser une peau lésée.",
   },
   "F-003": {
     code: "F-003",
@@ -134,7 +134,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Selon l'évolution",
       remarque: "Mains propres et peau sèche avant la pose.",
     },
-    precautions: "Peau lésée, anesthésiée ou irradiée : pas de massage vigoureux ; douleur avec perte de force progressive, troubles sphinctériens ou fonte musculaire : lésion nerveuse ou médullaire — renvoyer au praticien.",
+    precautions: "Il ne faut pas masser vigoureusement une peau lésée, anesthésiée ou irradiée. Une douleur accompagnée d'une perte de force progressive, de troubles sphinctériens ou d'une fonte musculaire fait craindre une lésion nerveuse ou médullaire : il faut adresser la personne au praticien.",
   },
   "F-004": {
     code: "F-004",
@@ -158,7 +158,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "7 jours",
       remarque: "Ne jamais interrompre la potion au milieu de la cure.",
     },
-    precautions: "Pendant la crise : protéger la tête, éloigner les objets dangereux, ne rien introduire dans la bouche, position latérale de sécurité.",
+    precautions: "Pendant la crise, il faut protéger la tête, éloigner les objets dangereux, ne rien introduire dans la bouche et placer la personne en position latérale de sécurité.",
   },
   "F-005": {
     code: "F-005",
@@ -181,7 +181,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Matin et soir",
       duree: "Selon l'évolution",
     },
-    precautions: "Rééducation en quatre volets : mobilisation passive quotidienne, bains thermaux avec décoctions de plantes, applications stimulantes (huile de ricin et moutarde), rééducation active.",
+    precautions: "La rééducation comporte quatre volets : une mobilisation passive quotidienne, des bains thermaux avec des décoctions de plantes, des applications stimulantes à base d'huile de ricin et de moutarde, et une rééducation active.",
   },
   "F-006": {
     code: "F-006",
@@ -205,7 +205,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "7 jours",
       remarque: "Repos au calme pendant toute la cure.",
     },
-    precautions: "Variantes documentées : battements irréguliers — coriandre, miel et vin (calmant, régulateur) ; cœur fatigué — fenugrec, miel, huile d'olive (tonique, nutritif).",
+    precautions: "Variantes documentées : pour des battements irréguliers, on utilise la coriandre, le miel et le vin, qui calment et régulent le cœur ; pour un cœur fatigué, on utilise le fenugrec, le miel et l'huile d'olive, qui tonifient et nourrissent.",
   },
   "F-007": {
     code: "F-007",
@@ -229,7 +229,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Le temps des accès, puis 3 jours",
       remarque: "Purge d'huile de ricin le matin d'un jour sans fièvre ; dormir sous la fumigation.",
     },
-    precautions: "En zone d'endémie, tout accès fébrile suppose un test rapide de paludisme ; fièvre avec trouble de la conscience, convulsions, urine noire, ictère ou hémorragie : paludisme grave — URGENCE. Absinthe : adulte seulement, jamais pendant grossesse et allaitement, deux semaines au plus. Purge de ricin : jamais chez la femme enceinte ni le jeune enfant.",
+    precautions: "En zone d'endémie, tout accès fébrile suppose un test rapide de paludisme. Une fièvre avec trouble de la conscience, convulsions, urine noire, ictère ou hémorragie correspond à un paludisme grave : c'est une urgence, il faut adresser d'urgence la personne au praticien. L'absinthe est réservée à l'adulte, jamais pendant la grossesse ni l'allaitement, et pendant deux semaines au plus. La purge de ricin est interdite chez la femme enceinte et chez le jeune enfant.",
   },
   "F-010": {
     code: "F-010",
@@ -251,7 +251,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Jusqu'à cicatrisation (3 à 7 jours)",
       remarque: "Nettoyer à l'eau bouillie refroidie avant chaque pansement.",
     },
-    precautions: "Nettoyer à l'eau bouillie refroidie avant chaque pansement ; plaie profonde, puncture, morsure, bords excoriés ou signes d'infection (rougeur qui s'étend, pus, fièvre, douleur croissante) : renvoyer. Vérifier la vaccination antitétanique.",
+    precautions: "Il faut nettoyer la plaie à l'eau bouillie refroidie avant chaque pansement. Une plaie profonde, une piqûre, une morsure, des bords excoriés ou des signes d'infection (rougeur qui s'étend, pus, fièvre, douleur croissante) nécessitent d'adresser la personne au praticien. Il faut vérifier la vaccination antitétanique.",
   },
   "F-011": {
     code: "F-011",
@@ -276,7 +276,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "7 jours",
       remarque: "Rougeur qui grandit autour de la plaie, fièvre : praticien.",
     },
-    precautions: "Plaie qui s'étend, fièvre, ganglions douloureux, douleur disproportionnée ou odeur fétide : infection profonde (abcès, fasciite, gangrène) — URGENCE ; le pansement miellé ne remplace pas le débridement d'une plaie nécrotique. Diabétique : réévaluer à chaque pansement.",
+    precautions: "Une plaie qui s'étend, une fièvre, des ganglions douloureux, une douleur disproportionnée ou une odeur fétide évoquent une infection profonde (abcès, fasciite, gangrène) : c'est une urgence et il faut adresser d'urgence la personne au praticien. Le pansement miellé ne remplace pas le débridement d'une plaie nécrotique. Chez une personne diabétique, il faut réévaluer la plaie à chaque pansement.",
   },
   "F-012": {
     code: "F-012",
@@ -298,7 +298,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Jusqu'à cicatrisation",
       remarque: "Ne jamais percer la cloque ; brûlure étendue : praticien.",
     },
-    precautions: "Brûlure étendue (plus de la paume du patient), profonde (blanche, insensible), du visage, des mains, des organes génitaux ou de l'enfant : URGENCE. Refroidir à l'eau courante quinze minutes avant la pose. Brûlure électrique ou chimique : praticien.",
+    precautions: "Une brûlure étendue (plus de la paume du patient), profonde (blanche, insensible), du visage, des mains, des organes génitaux ou de l'enfant est une urgence : il faut adresser d'urgence la personne au praticien. Il faut refroidir la brûlure à l'eau courante pendant quinze minutes avant la pose. En cas de brûlure électrique ou chimique, il faut consulter le praticien.",
   },
   "F-013": {
     code: "F-013",
@@ -323,7 +323,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Selon l'évolution",
       remarque: "Grattage : couper les ongles du malade pour épargner la peau.",
     },
-    precautions: "Pas de cataplasme d'argile sur une peau infectée (suintement, pus, croûtes jaunes) ; dermatose avec fièvre, atteinte des muqueuses ou décollement : URGENCE (Lyell, Stevens-Johnson). Eczéma du nourrisson : adapter la posologie ; allergie à la gomme d'acacia ou aux résines : arrêter.",
+    precautions: "Il ne faut pas appliquer de cataplasme d'argile sur une peau infectée (suintement, pus, croûtes jaunes). Une dermatose avec fièvre, atteinte des muqueuses ou décollement est une urgence (Lyell, Stevens-Johnson) : il faut adresser d'urgence la personne au praticien. Pour un eczéma du nourrisson, il faut adapter la posologie, et il faut arrêter le traitement en cas d'allergie à la gomme d'acacia ou aux résines.",
   },
   "F-014": {
     code: "F-014",
@@ -335,7 +335,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
     ],
     modeComposition: [
       "Broyer le soufre très fin.",
-      "Mélanger à la graisse fondue tiède — pommade à un cinquième.",
+      "Mélangez le soufre à la graisse fondue tiède : vous obtenez une pommade au cinquième.",
     ],
     modePrise: {
       voie: "Application sur les zones atteintes après lavage",
@@ -344,7 +344,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "5 jours",
       remarque: "Laver draps et vêtements au grand chaud le même jour, pour ne pas reprendre le parasite.",
     },
-    precautions: "Peau du visage et du nourrisson : pommade plus faible ; gale étendue à tout le corps : praticien. Traiter toute la famille en même temps et laver literie et vêtements à chaud ; démangeaisons qui persistent deux semaines après la seconde application : renvoyer. Soufre : ne pas poser sur les muqueuses.",
+    precautions: "Pour la peau du visage et celle du nourrisson, il faut une pommade plus faible ; pour une gale étendue à tout le corps, il faut consulter le praticien. Il faut traiter toute la famille en même temps et laver la literie et les vêtements à chaud. Si les démangeaisons persistent deux semaines après la seconde application, il faut adresser la personne au praticien. Il ne faut pas poser de soufre sur les muqueuses.",
   },
   "F-015": {
     code: "F-015",
@@ -367,9 +367,9 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       dose: "Une couche épaisse sur l'ulcère",
       frequence: "Changement quotidien du pansement",
       duree: "Jusqu'à cicatrisation",
-      remarque: "Surveiller la granulation : ulcère qui s'enfonce ou suinte noir — praticien.",
+      remarque: "Surveillez la granulation : si l'ulcère s'enfonce ou suinte noir, il faut adresser la personne au praticien.",
     },
-    precautions: "Ulcère artériel (pied froid, pouls abolis, douleur nocturne), ulcère avec atteinte de l'os (os visible, son creux à la sonde) ou bord perlé et induré (cancer) : renvoyer. Lavage au sel : solution faible ; ne jamais laisser le sel en dépôt sur la plaie.",
+    precautions: "Un ulcère artériel (pied froid, pouls abolis, douleur nocturne), un ulcère avec atteinte de l'os (os visible, son creux à la sonde) ou un bord perlé et induré (cancer) nécessitent d'adresser la personne au praticien. Pour le lavage au sel, il faut une solution faible et il ne faut jamais laisser le sel en dépôt sur la plaie.",
   },
   "F-016": {
     code: "F-016",
@@ -392,7 +392,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Urgence — praticien",
       remarque: "Immobiliser le membre mordu, ne pas faire saigner, évacuer vers le praticien.",
     },
-    precautions: "Conduite d'urgence : immobiliser le membre, ne pas faire saigner, évacuer vers le praticien. Morsure au cou, à la tête ou chez l'enfant, trouble de la conscience, saignements des gencives ou urine noire : envenimation grave — évacuation immédiate. Retirer bagues et bracelets avant le gonflement ; jamais d'alcool ni de garrot.",
+    precautions: "En cas d'urgence, il faut immobiliser le membre, ne pas faire saigner et évacuer la personne vers le praticien. Une morsure au cou, à la tête ou chez l'enfant, un trouble de la conscience, des saignements des gencives ou une urine noire signalent une envenimation grave : il faut évacuer immédiatement la personne. Il faut retirer bagues et bracelets avant le gonflement, et ne jamais donner d'alcool ni poser de garrot.",
   },
   "F-020": {
     code: "F-020",
@@ -415,7 +415,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "1 fois après chaque repas",
       duree: "5 jours",
     },
-    precautions: "Dyspepsie avec amaigrissement, dysphagie, vomissements répétés, selles noires ou anémie : URGENCE (ulcère, cancer) — endoscopie. Cumin et coriandre : aucune contre-indication aux doses du formulaire.",
+    precautions: "Une dyspepsie avec amaigrissement, dysphagie, vomissements répétés, selles noires ou anémie est une urgence (ulcère, cancer) : il faut adresser d'urgence la personne au praticien pour une endoscopie. Le cumin et la coriandre n'ont aucune contre-indication aux doses du formulaire.",
   },
   "F-021": {
     code: "F-021",
@@ -438,7 +438,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "3 jours",
       remarque: "Selles sanglantes ou fièvre : renvoyer au praticien.",
     },
-    precautions: "Diarrhée avec sang, fièvre, déshydratation (soif, yeux cernés, pli cutané, urines rares) ou plus de trois jours : réhydrater (sels de réhydratation orale) et renvoyer. Nourrisson : pesée quotidienne ; la potion ne remplace pas la réhydratation.",
+    precautions: "En cas de diarrhée avec sang, fièvre, déshydratation (soif, yeux cernés, pli cutané, urines rares) ou durant plus de trois jours, il faut réhydrater la personne avec des sels de réhydratation orale et l'adresser au praticien. Pour un nourrisson, il faut le peser chaque jour ; la potion ne remplace pas la réhydratation.",
   },
   "F-022": {
     code: "F-022",
@@ -459,9 +459,9 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "1 fois par jour",
       moment: "À jeun, au lever",
       duree: "2 jours",
-      remarque: "Inefficace à 48 heures : ne pas répéter la purge — réévaluer l'examen (occlusion, fécalome, cause médicale).",
+      remarque: "Si le remède reste inefficace à 48 heures, ne répétez pas la purge : il faut réévaluer l'examen, car une occlusion, un fécalome ou une cause médicale peut se cacher derrière la constipation.",
     },
-    precautions: "Constipation récente avec vomissements, ventre gonflé et dur, ou arrêt des gaz : occlusion — URGENCE. Huile de ricin : jamais chez la femme enceinte, le nourrisson ni le sujet avec douleur abdominale inexpliquée. Ne pas dépasser deux jours.",
+    precautions: "Une constipation récente avec vomissements, ventre gonflé et dur, ou arrêt des gaz évoque une occlusion : c'est une urgence et il faut adresser d'urgence la personne au praticien. L'huile de ricin est interdite chez la femme enceinte, le nourrisson et la personne présentant une douleur abdominale inexpliquée. Il ne faut pas dépasser deux jours de traitement.",
   },
   "F-023": {
     code: "F-023",
@@ -485,7 +485,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "3 jours consécutifs",
       remarque: "Dose enfant = moitié ; purgatif ensuite pour évacuer les vers morts.",
     },
-    precautions: "Variantes documentées : absinthe (Artemisia) en décoction, graines de courge écrasées ; purgatif ensuite pour évacuer les vers morts ; prévention : lavage des aliments, éviter l'eau stagnante.",
+    precautions: "Variantes documentées : l'absinthe (Artemisia) en décoction et les graines de courge écrasées. Il faut ensuite un purgatif pour évacuer les vers morts. En prévention, il faut laver les aliments et éviter l'eau stagnante.",
   },
   "F-024": {
     code: "F-024",
@@ -507,7 +507,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "7 jours",
       remarque: "Diététique kémite en même temps : pain frais, bière douce, ni gras ni fermenté.",
     },
-    precautions: "Ictère, urines noires, selles décolorées, fièvre, confusion ou hémorragie : hépatite, cirrhose ou abcès — URGENCE (test rapide des hépatites). Dans l'affection du foie, faire bouillir la décoction (l'alcool s'évapore) ou substituer l'eau à la bière.",
+    precautions: "Un ictère, des urines noires, des selles décolorées, de la fièvre, une confusion ou une hémorragie évoquent une hépatite, une cirrhose ou un abcès : c'est une urgence et il faut adresser d'urgence la personne au praticien pour un test rapide des hépatites. Dans l'affection du foie, il faut faire bouillir la décoction pour que l'alcool s'évapore, ou remplacer la bière par de l'eau.",
   },
   "F-025": {
     code: "F-025",
@@ -530,7 +530,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "5 jours",
       remarque: "Ni gras ni fermenté pendant la cure.",
     },
-    precautions: "Sang dans les selles avec fièvre, déshydratation (soif, pli cutané, urines rares), selles glairo-sanglantes abondantes ou plus de 48 heures : dysenterie bacillaire ou amibiase — URGENCE, réhydrater (sels de réhydratation orale) et renvoyer. Nourrisson et femme enceinte : renvoyer d'emblée. La potion ne remplace pas la réhydratation.",
+    precautions: "Du sang dans les selles avec fièvre, déshydratation (soif, pli cutané, urines rares), des selles glairo-sanglantes abondantes ou plus de 48 heures de diarrhée évoquent une dysenterie bacillaire ou une amibiase : c'est une urgence, il faut réhydrater la personne avec des sels de réhydratation orale et l'adresser au praticien. Pour un nourrisson ou une femme enceinte, il faut adresser la personne au praticien dès le premier examen. La potion ne remplace pas la réhydratation.",
   },
   "F-030": {
     code: "F-030",
@@ -554,7 +554,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "4 fois par jour",
       duree: "7 jours",
     },
-    precautions: "Toux avec essoufflement, respiration rapide (30 par minute ou plus), douleur de poitrine, crachats sanglants, fièvre élevée ou cyanose : URGENCE (pneumonie). Nourrisson : tirage, geignement, refus de téter — URGENCE. Toux de plus de trois semaines : rechercher la tuberculose.",
+    precautions: "Une toux avec essoufflement, respiration rapide (30 par minute ou plus), douleur de poitrine, crachats sanglants, fièvre élevée ou cyanose est une urgence (pneumonie) : il faut adresser d'urgence la personne au praticien. Chez un nourrisson, un tirage, un geignement ou un refus de téter est aussi une urgence. Pour une toux de plus de trois semaines, il faut rechercher la tuberculose.",
   },
   "F-031": {
     code: "F-031",
@@ -576,7 +576,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Selon l'évolution",
       remarque: "Yeux fermés, sans approcher la vapeur brûlante du visage.",
     },
-    precautions: "Inhalation : eau chaude non bouillante, à distance du visage, jamais sans surveillance chez l'enfant (brûlure). Rhinite avec fièvre élevée, douleur pulsatile du visage, œdème de l'orbite ou trouble de la vue : sinusite compliquée — URGENCE.",
+    precautions: "Pour l'inhalation, il faut utiliser de l'eau chaude non bouillante, à distance du visage, et jamais sans surveillance chez l'enfant en raison du risque de brûlure. Une rhinite avec fièvre élevée, douleur pulsatile du visage, œdème de l'orbite ou trouble de la vue évoque une sinusite compliquée : c'est une urgence et il faut adresser d'urgence la personne au praticien.",
   },
   "F-032": {
     code: "F-032",
@@ -590,7 +590,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
     modeComposition: [
       "Poser l'encens sur les charbons pour la fumigation.",
       "Chauffer l'huile de ricin et préparer l'inhalation de vapeur.",
-      "En crise dure : une cuillerée de shepen miellé — dose unique.",
+      "En crise dure, prenez une cuillerée de shepen miellé, en dose unique.",
     ],
     modePrise: {
       voie: "Inhalations pendant les crises",
@@ -599,7 +599,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Selon les crises",
       remarque: "Le pavot : dose unique et faible, jamais chez l'enfant.",
     },
-    precautions: "Détresse respiratoire (respiration rapide, tirage, lèvres bleues, parole impossible), fièvre élevée avec douleur de poitrine, ou crise qui dure malgré la fumigation : URGENCE-PRATICIEN. Fumigation : pièce aérée, durée brève ; jamais chez l'asthmatique en crise ni le nourrisson. Pavot : une seule prise par crise, jamais chez l'enfant.",
+    precautions: "Une détresse respiratoire (respiration rapide, tirage, lèvres bleues, parole impossible), une fièvre élevée avec douleur de poitrine ou une crise qui dure malgré la fumigation est une urgence : il faut adresser d'urgence la personne au praticien. La fumigation se fait dans une pièce aérée et dure peu de temps ; elle est interdite chez l'asthmatique en crise et chez le nourrisson. Le pavot se prend en une seule prise par crise et jamais chez l'enfant.",
   },
   "F-040": {
     code: "F-040",
@@ -621,9 +621,9 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       dose: "112 mL (1/4 hin) par prise",
       frequence: "Matin et soir",
       duree: "7 jours",
-      remarque: "Boire de l'eau entre les prises — ne jamais retenir l'eau.",
+      remarque: "Buvez de l'eau entre les prises et ne retenez jamais l'eau.",
     },
-    precautions: "Fièvre, douleur lombaire, frissons, vomissements ou urine trouble et fétide : pyélonéphrite — URGENCE. Homme, femme enceinte, enfant : renvoyer. Sang dans les urines ou rétention : pratiquer un examen.",
+    precautions: "Une fièvre, une douleur lombaire, des frissons, des vomissements ou une urine trouble et fétide évoquent une pyélonéphrite : c'est une urgence et il faut adresser d'urgence la personne au praticien. Chez un homme, une femme enceinte ou un enfant, il faut adresser la personne au praticien. En cas de sang dans les urines ou de rétention, il faut pratiquer un examen.",
   },
   "F-041": {
     code: "F-041",
@@ -644,7 +644,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Matin et soir",
       duree: "10 jours",
     },
-    precautions: "Œdèmes des deux jambes avec essoufflement, prise de poids rapide, urines rares : insuffisance cardiaque ou rénale — URGENCE. Cure de dix jours au plus ; reins faibles : renvoyer.",
+    precautions: "Des œdèmes des deux jambes avec essoufflement, une prise de poids rapide ou des urines rares évoquent une insuffisance cardiaque ou rénale : c'est une urgence et il faut adresser d'urgence la personne au praticien. La cure ne dépasse pas dix jours, et en cas de reins faibles il faut adresser la personne au praticien.",
   },
   "F-042": {
     code: "F-042",
@@ -668,7 +668,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Matin et soir",
       duree: "7 jours",
     },
-    precautions: "Sang abondant, caillots, fièvre, douleur lombaire ou vomissements : URGENCE-PRATICIEN. Hématurie qui persiste après la cure, ou urines rouges sans douleur après 50 ans : rechercher la bilharziose (test) et une tumeur de la vessie — renvoyer. Grossesse : renvoyer.",
+    precautions: "Un sang abondant, des caillots, de la fièvre, une douleur lombaire ou des vomissements constituent une urgence : il faut adresser d'urgence la personne au praticien. Si l'hématurie persiste après la cure, ou si les urines sont rouges sans douleur après 50 ans, il faut rechercher une bilharziose par un test et une tumeur de la vessie, en adressant la personne au praticien. En cas de grossesse, il faut adresser la personne au praticien.",
   },
   "F-043": {
     code: "F-043",
@@ -691,7 +691,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       moment: "Repos allongé au calme après chaque prise",
       duree: "10 jours",
     },
-    precautions: "Fièvre élevée avec frissons, confusion, vomissements, douleur lombaire d'un côté ou urine fétide : pyélonéphrite aiguë — URGENCE (antibiothérapie à décider par le praticien). Enfant, femme enceinte, homme, diabétique : renvoyer. Cure de dix jours au plus ; ail cru : brûlure d'estomac — donner au cours du repas.",
+    precautions: "Une fièvre élevée avec frissons, confusion, vomissements, douleur lombaire d'un côté ou urine fétide évoque une pyélonéphrite aiguë : c'est une urgence et il faut adresser d'urgence la personne au praticien, qui décidera de l'antibiothérapie. Chez un enfant, une femme enceinte, un homme ou une personne diabétique, il faut adresser la personne au praticien. La cure ne dépasse pas dix jours ; l'ail cru peut brûler l'estomac, il faut donc le donner au cours du repas.",
   },
   "F-044": {
     code: "F-044",
@@ -718,7 +718,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Crise ponctuelle ; fond 14 jours",
       remarque: "Boire plus d'un litre d'eau par jour pour laver les voies.",
     },
-    precautions: "Le pavot ne dépasse pas trois jours consécutifs (dépression respiratoire à forte dose). Rétention aiguë d'urine : URGENCE-PRATICIEN.",
+    precautions: "Le pavot ne doit pas être pris plus de trois jours consécutifs, car une forte dose provoque une dépression respiratoire. Une rétention aiguë d'urine est une urgence : il faut adresser d'urgence la personne au praticien.",
   },
   "F-045": {
     code: "F-045",
@@ -738,9 +738,9 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       dose: "Une mèche fine, introduite délicatement",
       frequence: "Mèche renouvelée chaque jour",
       duree: "7 jours",
-      remarque: "Ne jamais enfoncer la mèche — s'arrêter à la résistance.",
+      remarque: "N'enfoncez jamais la mèche : arrêtez-vous dès que vous sentez une résistance.",
     },
-    precautions: "Suspicion de tympan percé (douleur vive, baisse d'audition, écoulement après un rhume) : pas de mèche huileuse — renvoyer. Fièvre, douleur intense, rougeur derrière l'oreille, vertiges ou paralysie faciale : mastoïdite — URGENCE.",
+    precautions: "En cas de suspicion de tympan percé (douleur vive, baisse d'audition, écoulement après un rhume), il ne faut pas poser de mèche huileuse et il faut adresser la personne au praticien. Une fièvre, une douleur intense, une rougeur derrière l'oreille, des vertiges ou une paralysie faciale évoquent une mastoïdite : c'est une urgence et il faut adresser d'urgence la personne au praticien.",
   },
   "F-046": {
     code: "F-046",
@@ -762,7 +762,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Matin et soir",
       duree: "Selon l'évolution",
     },
-    precautions: "Le natron dissout le cérumen (action céruménolytique) ; surdité après un coup sur la tête : renvoyer au praticien.",
+    precautions: "Le natron dissout le cérumen (action céruménolytique). En cas de surdité après un coup sur la tête, il faut adresser la personne au praticien.",
   },
   "F-047": {
     code: "F-047",
@@ -784,7 +784,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "2 poses de 30 minutes par jour",
       duree: "Selon l'évolution",
     },
-    precautions: "Pas d'application sur la peau lésée ni sur l'œil ; sinusite avec fièvre élevée, œdème de l'orbite, vision double ou confusion : complication orbitaire ou cérébrale — URGENCE. Enfant : application courte.",
+    precautions: "Il ne faut pas appliquer la pâte sur une peau lésée ni sur l'œil. Une sinusite avec fièvre élevée, œdème de l'orbite, vision double ou confusion évoque une complication orbitaire ou cérébrale : c'est une urgence et il faut adresser d'urgence la personne au praticien. Chez l'enfant, l'application doit être courte.",
   },
   "F-048": {
     code: "F-048",
@@ -807,7 +807,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       moment: "Tête penchée en avant",
       duree: "Jusqu'à l'hémostase",
     },
-    precautions: "Saignement qui ne s'arrête pas après 20 minutes de compression, répété chaque jour, des deux narines, avec ecchymoses ou sous anticoagulants : URGENCE-PRATICIEN (trouble de l'hémostase). Ne jamais introduire la mèche à l'aveugle ; faire mesurer la tension. Ne pas se moucher pendant 24 heures.",
+    precautions: "Un saignement qui ne s'arrête pas après 20 minutes de compression, qui se répète chaque jour, qui touche les deux narines, qui s'accompagne d'ecchymoses ou qui survient sous anticoagulants est une urgence : il faut adresser d'urgence la personne au praticien, car il peut s'agir d'un trouble de l'hémostase. Il ne faut jamais introduire la mèche à l'aveugle et il faut faire mesurer la tension. Il ne faut pas se moucher pendant 24 heures.",
   },
   "F-049": {
     code: "F-049",
@@ -831,7 +831,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "5 jours",
       remarque: "Repos de la voix : ne pas parler pendant le traitement.",
     },
-    precautions: "Voix éteinte avec bruit respiratoire aigu (stridor), tirage, difficulté à avaler ou à respirer, fièvre élevée, salivation abondante : épiglottite ou laryngite compliquée — URGENCE, ne rien faire avaler. Enrouement de plus de trois semaines : laryngoscopie.",
+    precautions: "Une voix éteinte avec bruit respiratoire aigu (stridor), un tirage, une difficulté à avaler ou à respirer, une fièvre élevée ou une salivation abondante évoquent une épiglottite ou une laryngite compliquée : c'est une urgence, il faut adresser d'urgence la personne au praticien et ne rien lui faire avaler. Un enrouement de plus de trois semaines nécessite une laryngoscopie.",
   },
   "F-050": {
     code: "F-050",
@@ -854,7 +854,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "5 jours",
       remarque: "Ne pas avaler le gargarisme.",
     },
-    precautions: "Alternative documentée : cataplasme chaud d'oignon cuit appliqué sur la gorge externe. Ne peut avaler sa salive : URGENCE-PRATICIEN.",
+    precautions: "Alternative documentée : un cataplasme chaud d'oignon cuit appliqué sur la gorge externe. Si la personne ne peut plus avaler sa salive, c'est une urgence : il faut adresser d'urgence la personne au praticien.",
   },
   "F-051": {
     code: "F-051",
@@ -876,9 +876,9 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       dose: "3 à 4 gouttes tièdes",
       frequence: "2 fois par jour",
       duree: "7 jours",
-      remarque: "Tympan percé ou oreille qui coule : ne rien verser — praticien.",
+      remarque: "Si le tympan est percé ou si l'oreille coule, ne versez rien et adressez la personne au praticien.",
     },
-    precautions: "Tympan percé ou suspicion : pas de gouttes — renvoyer. Fièvre élevée, douleur intense, rougeur ou gonflement derrière l'oreille, vertiges, paralysie faciale : URGENCE. Nourrisson irritable avec fièvre : examen.",
+    precautions: "En cas de tympan percé ou suspecté, il ne faut pas mettre de gouttes et il faut adresser la personne au praticien. Une fièvre élevée, une douleur intense, une rougeur ou un gonflement derrière l'oreille, des vertiges ou une paralysie faciale constituent une urgence : il faut adresser d'urgence la personne au praticien. Chez un nourrisson irritable avec fièvre, il faut pratiquer un examen.",
   },
   "F-052": {
     code: "F-052",
@@ -899,7 +899,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Renouvelée après chaque repas",
       duree: "Jusqu'à soulagement",
     },
-    precautions: "Bain de bouche antiseptique : miel 112 mL (1/4 hin), bière 225 mL (1/2 hin), natron 28 mL (2 ro), myrrhe 28 mL (2 ro), se rincer 3 fois par jour pendant 5 jours. Dent irrécupérable : extraction au forceps après anesthésie à l'encens et au pavot, compression de l'alvéole au miel, bain de bouche 3 jours.",
+    precautions: "Pour le bain de bouche antiseptique, il faut du miel (112 mL, 1/4 hin), de la bière (225 mL, 1/2 hin), du natron (28 mL, 2 ro) et de la myrrhe (28 mL, 2 ro), et se rincer 3 fois par jour pendant 5 jours. Pour une dent irrécupérable, l'extraction se fait au forceps après une anesthésie à l'encens et au pavot, avec compression de l'alvéole au miel et bain de bouche pendant 3 jours.",
   },
   "F-053": {
     code: "F-053",
@@ -925,7 +925,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "5 à 7 jours",
       remarque: "Ne pas avaler le bain de bouche.",
     },
-    precautions: "Saignement des gencives avec purpura, fièvre, ulcérations ou altération de l'état général : maladie systémique ou hémorragique — URGENCE. Bain de bouche : ne pas avaler ; rincer à l'eau claire après (émail). Grossesse : myrrhe en bain de bouche seulement, jamais avalée.",
+    precautions: "Un saignement des gencives avec purpura, fièvre, ulcérations ou altération de l'état général évoque une maladie systémique ou hémorragique : c'est une urgence et il faut adresser d'urgence la personne au praticien. Il ne faut pas avaler le bain de bouche et il faut rincer la bouche à l'eau claire ensuite pour protéger l'émail. Pendant la grossesse, la myrrhe s'utilise en bain de bouche seulement et ne doit jamais être avalée.",
   },
   "F-054": {
     code: "F-054",
@@ -952,7 +952,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       moment: "Cataplasme 30 minutes sous lin chaud",
       duree: "10 jours",
     },
-    precautions: "Douleur irradiant dans la jambe avec faiblesse ou perte de sensibilité : lésion vertébrale possible, renvoyer au praticien.",
+    precautions: "Une douleur irradiant dans la jambe avec faiblesse ou perte de sensibilité peut relever d'une lésion vertébrale : il faut adresser la personne au praticien.",
   },
   "F-055": {
     code: "F-055",
@@ -976,7 +976,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Matin et soir",
       duree: "20 jours",
     },
-    precautions: "La myrrhe est à éviter en cas de grossesse (stimulant utérin). Articulation rouge, chaude et gonflée avec fièvre : arthrite infectieuse — URGENCE, ne pas masser. Polyarthrite avec amaigrissement, fièvre ou atteinte des yeux : maladie systémique — renvoyer.",
+    precautions: "La myrrhe est à éviter en cas de grossesse, car elle stimule l'utérus. Une articulation rouge, chaude et gonflée avec fièvre évoque une arthrite infectieuse : c'est une urgence, il faut adresser d'urgence la personne au praticien et ne pas la masser. Une polyarthrite avec amaigrissement, fièvre ou atteinte des yeux évoque une maladie systémique : il faut adresser la personne au praticien.",
   },
   "F-056": {
     code: "F-056",
@@ -999,7 +999,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Selon la fièvre",
       remarque: "Pendant la crise : allonger l'enfant sur le côté, éloigner les objets dangereux, ne rien introduire dans la bouche, ne pas le maintenir de force, mesurer la durée.",
     },
-    precautions: "Si la crise dure plus de 5 minutes ou se répète, le pronostic est incertain (« C'est une maladie que je combattrai ») : praticien responsable.",
+    precautions: "Si la crise dure plus de 5 minutes ou se répète, le pronostic est incertain (« C'est une maladie que je combattrai ») : il faut en référer au praticien responsable.",
   },
   "F-057": {
     code: "F-057",
@@ -1022,7 +1022,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       moment: "Au doigt propre ou à la mèche de lin",
       duree: "Jusqu'à amélioration",
     },
-    precautions: "Si l'enfant ne s'améliore pas en 24 heures, le pronostic est réservé : praticien responsable. Fontanelle déprimée : déshydratation grave.",
+    precautions: "Si l'enfant ne s'améliore pas en 24 heures, le pronostic est réservé : il faut en référer au praticien responsable. Une fontanelle déprimée signale une déshydratation grave.",
   },
   "F-058": {
     code: "F-058",
@@ -1044,7 +1044,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Selon l'éruption",
       remarque: "Repos au lit, hydratation régulière (eau miellée), bouillie d'orge, bain tiède quotidien.",
     },
-    precautions: "Isolement des autres enfants — la contagiosité est reconnue par la source. Fièvre élevée avec cou raide, somnolence, purpura (taches qui ne s'effacent pas à la pression), déshydratation ou convulsions : URGENCE-PRATICIEN. Nourrisson de moins de trois mois avec fièvre : URGENCE. Ne pas percer les vésicules ; couper les ongles de l'enfant.",
+    precautions: "Il faut isoler l'enfant des autres enfants, car la contagiosité est reconnue par la source. Une fièvre élevée avec cou raide, somnolence, purpura (taches qui ne s'effacent pas à la pression), déshydratation ou convulsions est une urgence : il faut adresser d'urgence la personne au praticien. Chez un nourrisson de moins de trois mois avec fièvre, c'est aussi une urgence. Il ne faut pas percer les vésicules et il faut couper les ongles de l'enfant.",
   },
   "F-059": {
     code: "F-059",
@@ -1070,7 +1070,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Pommade matin et soir après la selle ; siège 2 fois par jour",
       duree: "Selon l'évolution",
     },
-    precautions: "Saignement anal abondant ou répété, amaigrissement, modification du transit : cancer du côlon à écarter — coloscopie. Hémorroïde étranglée (dure, bleue, très douloureuse), fièvre, thrombose : URGENCE. Grossesse : myrrhe en application locale seulement.",
+    precautions: "Un saignement anal abondant ou répété, un amaigrissement ou une modification du transit imposent d'écarter un cancer du côlon par une coloscopie. Une hémorroïde étranglée (dure, bleue, très douloureuse), une fièvre ou une thrombose constituent une urgence : il faut adresser d'urgence la personne au praticien. Pendant la grossesse, la myrrhe s'utilise en application locale seulement.",
   },
   "F-060": {
     code: "F-060",
@@ -1094,7 +1094,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "5 jours",
       remarque: "Poser au pinceau d'ibis, masser doucement les paupières, bandage de lin la nuit.",
     },
-    precautions: "Usage externe uniquement ; ne jamais ingérer le sulfate de cuivre. Application au collyre : plume d'ibis, massage doux des paupières, protection par bandage de lin.",
+    precautions: "Le sulfate de cuivre est réservé à un usage externe et ne doit jamais être ingéré. Pour appliquer le collyre, il faut une plume d'ibis, un massage doux des paupières et une protection par un bandage de lin.",
   },
   "F-061": {
     code: "F-061",
@@ -1116,7 +1116,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Jusqu'à cicatrisation",
       remarque: "Fistule rebelle : séton de lin maintenu dans le trajet pour drainer et cicatriser, changé tous les 3 jours.",
     },
-    precautions: "Fistule rebelle : séton documenté — fil de lin maintenu dans le trajet pour drainer et cicatriser, changé tous les 3 jours. Abcès chaud : drainage par le praticien.",
+    precautions: "Pour une fistule rebelle, le séton documenté consiste en un fil de lin maintenu dans le trajet pour drainer et cicatriser, changé tous les 3 jours. Un abcès chaud doit être drainé par le praticien.",
   },
   "F-062": {
     code: "F-062",
@@ -1139,7 +1139,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Jusqu'à cicatrisation",
       remarque: "Éviter la constipation pendant toute la cure.",
     },
-    precautions: "Prévention documentée : régime riche en fibres et hydratation pour supprimer la cause mécanique (l'effort de défécation).",
+    precautions: "En prévention documentée, il faut un régime riche en fibres et une bonne hydratation pour supprimer la cause mécanique, c'est-à-dire l'effort de défécation.",
   },
   "F-063": {
     code: "F-063",
@@ -1161,7 +1161,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Une fois, renouveler si la douleur revient",
       duree: "Urgence — praticien",
     },
-    precautions: "Convulsions chez l'enfant, palpitations fortes ou respiration difficile : URGENCE-PRATICIEN. Rassurer le patient, immobiliser le membre piqué, retirer bagues et bracelets ; pas d'alcool. Enfant de moins de cinq ans, piqûre au cou ou à la tête, ou signes généraux dans les deux heures : évacuation immédiate. Ne pas inciser ni faire de garrot.",
+    precautions: "Des convulsions chez l'enfant, des palpitations fortes ou une respiration difficile constituent une urgence : il faut adresser d'urgence la personne au praticien. Il faut rassurer le patient, immobiliser le membre piqué, retirer bagues et bracelets et ne pas donner d'alcool. Chez un enfant de moins de cinq ans, en cas de piqûre au cou ou à la tête, ou de signes généraux dans les deux heures, il faut évacuer immédiatement la personne. Il ne faut ni inciser ni poser de garrot.",
   },
   "F-064": {
     code: "F-064",
@@ -1182,7 +1182,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Une fois",
       duree: "Urgence — praticien",
     },
-    precautions: "Somnolence marquée avec respiration lente (pavot) ou battements irréguliers (colchique, if) : URGENCE-PRATICIEN.",
+    precautions: "Une somnolence marquée avec respiration lente (pavot) ou battements irréguliers (colchique, if) est une urgence : il faut adresser d'urgence la personne au praticien.",
   },
   "F-070": {
     code: "F-070",
@@ -1203,7 +1203,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Avant le rapport",
       duree: "Selon besoin",
     },
-    precautions: "Grossesse suspectée ou confirmée (retard de règles) : aucun pessaire — renvoyer à la praticienne. Irritation, brûlure ou écoulement après la pose : retirer le pessaire, changer de matière (miel et natron sans gomme, autre recette traditionnelle) et renvoyer si les signes persistent. Méthode traditionnelle : elle ne protège pas des infections transmises lors du rapport et son efficacité n'est pas garantie — informer la patiente.",
+    precautions: "En cas de grossesse suspectée ou confirmée (retard de règles), il ne faut poser aucun pessaire et il faut adresser la personne à la praticienne. En cas d'irritation, de brûlure ou d'écoulement après la pose, il faut retirer le pessaire, changer de matière (miel et natron sans gomme, autre recette traditionnelle) et adresser la personne à la praticienne si les signes persistent. Cette méthode traditionnelle ne protège pas des infections transmises lors du rapport et son efficacité n'est pas garantie : il faut en informer la patiente.",
   },
   "F-071": {
     code: "F-071",
@@ -1224,7 +1224,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "2 fois par jour",
       duree: "Selon besoin",
     },
-    precautions: "Diabétique sous traitement : surveiller la glycémie (potentialisation). Pas de bière alcoolisée pendant l'allaitement : faire bouillir la décoction ou substituer l'eau. Enfant qui ne prend pas de poids : consulter.",
+    precautions: "Chez une personne diabétique sous traitement, il faut surveiller la glycémie en raison du risque de potentialisation. Il ne faut pas boire de bière alcoolisée pendant l'allaitement : il faut faire bouillir la décoction ou remplacer la bière par de l'eau. Si l'enfant ne prend pas de poids, il faut consulter.",
   },
   "F-072": {
     code: "F-072",
@@ -1249,11 +1249,11 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "7 jours",
       remarque: "La fumigation se fait au bord du lit, jamais sur la peau.",
     },
-    precautions: "Fièvre ou douleurs pelviennes fortes : praticienne. Pessaires et fumigations restent d'usage traditionnel, sous contrôle de la praticienne.",
+    precautions: "En cas de fièvre ou de douleurs pelviennes fortes, il faut consulter la praticienne. Les pessaires et les fumigations restent d'usage traditionnel, sous le contrôle de la praticienne.",
   },
   "F-073": {
     code: "F-073",
-    indication: "Fécondité, grossesse — suivi du Kahun",
+    indication: "Fécondité et grossesse, suivi du Kahun",
     source: "Kahun cas 18–19",
     elements: [
       { key: "acacia", nom: "Gomme d'acacia", role: "Co-actif", quantite: "42 mL (3 ro)", note: "Gel du pessaire nourrissant." },
@@ -1271,7 +1271,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Selon besoin",
       remarque: "Tests documentés à l'appui : test à l'ail (cas 18), test vomitif à la bière et à la plante khenemet (cas 19), test des deux sachets (orge et épeautre humidifiés d'urine).",
     },
-    precautions: "Grossesse confirmée : suivi du praticien — la fumigation cesse et aucun pessaire ne se pose. Saignement, douleur pelvienne ou fièvre pendant la cure : renvoyer. Fumigation : pièce aérée, jamais pendant la grossesse.",
+    precautions: "En cas de grossesse confirmée, il faut un suivi du praticien : la fumigation cesse et aucun pessaire ne se pose. En cas de saignement, de douleur pelvienne ou de fièvre pendant la cure, il faut adresser la personne au praticien. La fumigation se fait dans une pièce aérée, jamais pendant la grossesse.",
   },
   "F-080": {
     code: "F-080",
@@ -1293,7 +1293,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       frequence: "Au coucher ou en cas de crise d'angoisse",
       duree: "Selon besoin",
     },
-    precautions: "Angoisse avec douleur de poitrine, essoufflement, palpitations prolongées ou malaise : éliminer une cause somatique — URGENCE. Idées noires, perte de poids, insomnie totale : dépression — renvoyer. Lotus : somnolence, pas de conduite après la prise.",
+    precautions: "Une angoisse avec douleur de poitrine, essoufflement, palpitations prolongées ou malaise est une urgence : il faut éliminer une cause somatique et adresser d'urgence la personne au praticien. Des idées noires, une perte de poids ou une insomnie totale évoquent une dépression : il faut adresser la personne au praticien. Le lotus provoque une somnolence et il ne faut pas conduire après la prise.",
   },
   "F-081": {
     code: "F-081",
@@ -1316,7 +1316,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "21 jours minimum",
       remarque: "Mesures non médicamenteuses prescrites en même temps (Ebers 698) : promenade quotidienne au bord du Nil, musique et chant (harpe, flûte, percussions), compagnie des proches (ne pas laisser le patient seul), bains parfumés à l'huile de lotus et à la myrrhe, activité occupationnelle (jardinage, artisanat).",
     },
-    precautions: "Idées de mort, projet suicidaire, isolement complet, refus de se nourrir : URGENCE — ne pas laisser le patient seul. Tristesse de plus de deux semaines avec amaigrissement : dépression — renvoyer. Lotus : pas d'enfant.",
+    precautions: "Des idées de mort, un projet suicidaire, un isolement complet ou un refus de se nourrir constituent une urgence : il faut adresser d'urgence la personne au praticien et ne pas laisser le patient seul. Une tristesse de plus de deux semaines avec amaigrissement évoque une dépression : il faut adresser la personne au praticien. Le lotus est interdit chez l'enfant.",
   },
   "F-090": {
     code: "F-090",
@@ -1340,7 +1340,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "Urgence — praticien",
       remarque: "Soins locaux d'abord : nettoyer, inciser légèrement si venin coagulant, aspirer, bandage compressif.",
     },
-    precautions: "Soins d'urgence : rassurer le patient (l'anxiété aggrave l'envenimation), immobiliser le membre mordu, nettoyer à l'eau et au natron, inciser légèrement si venin coagulant, aspirer le venin, pansement compressif. Venin hémotoxique de vipère : fiche F-016.",
+    precautions: "Les soins d'urgence consistent à rassurer le patient (l'anxiété aggrave l'envenimation), à immobiliser le membre mordu, à nettoyer à l'eau et au natron, à inciser légèrement si le venin est coagulant, à aspirer le venin et à poser un pansement compressif. Pour un venin hémotoxique de vipère, voir la fiche F-016.",
   },
   /* ————— Chapitre 18 : chirurgie crânienne et urgences vitales ————— */
   "F-091": {
@@ -1363,9 +1363,9 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       dose: "Une couche épaisse, recouverte de lin",
       frequence: "1 fois par jour",
       duree: "5 à 7 jours",
-      remarque: "Surveiller 48 heures : fièvre, raideur de nuque, somnolence, vomissements — renvoyer.",
+      remarque: "Surveillez pendant 48 heures : si une fièvre, une raideur de nuque, une somnolence ou des vomissements apparaît, il faut adresser la personne au praticien.",
     },
-    precautions: "Os intact seulement : tout enfoncement, écoulement clair par la plaie, le nez ou l'oreille, perte de conscience ou pupilles inégales est une urgence (fiche F-093). Vérifier la vaccination antitétanique ; ne pas donner de saule ni de plante qui fluidifie le sang.",
+    precautions: "Ce traitement ne s'applique que si l'os est intact : tout enfoncement, écoulement clair par la plaie, le nez ou l'oreille, perte de conscience ou pupilles inégales est une urgence (fiche F-093). Il faut vérifier la vaccination antitétanique et ne pas donner de saule ni de plante qui fluidifie le sang.",
   },
   "F-092": {
     code: "F-092",
@@ -1389,11 +1389,11 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "48 heures de surveillance",
       remarque: "Surveiller chaque heure : conscience, pupilles, motricité des quatre membres, respiration.",
     },
-    precautions: "Somnolence croissante, vomissements répétés, pupilles inégales, écoulement clair par le nez ou l'oreille, paralysie d'un côté : URGENCE-PRATICIEN (fiche F-093). Rien par la bouche si le patient somnole ; pas de saule ni de pavot. Scanner ou avis chirurgical selon le praticien.",
+    precautions: "Une somnolence croissante, des vomissements répétés, des pupilles inégales, un écoulement clair par le nez ou l'oreille ou une paralysie d'un côté constituent une urgence : il faut adresser d'urgence la personne au praticien (fiche F-093). Il ne faut rien donner par la bouche si le patient somnole, ni de saule ni de pavot. Un scanner ou un avis chirurgical est décidé selon le praticien.",
   },
   "F-093": {
     code: "F-093",
-    indication: "Urgence crânienne ou vitale — gestes qui sauvent avant tout remède",
+    indication: "Urgence crânienne ou vitale : les gestes qui sauvent avant tout remède",
     source: "Chapitre 18 (degrés 3 et 4 ; règle ABC)",
     elements: [
       { key: "eau", nom: "Eau bouillie refroidie", role: "Véhicule", quantite: "q.s.p. — environ 225 mL (1/2 hin)", note: "Nettoie la peau autour de la plaie, jamais dans une plaie pénétrante." },
@@ -1405,13 +1405,13 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       "Comprimer toute hémorragie avec un linge propre ; couvrir la plaie sans toucher un enfoncement ; ne rien introduire dans la plaie.",
     ],
     modePrise: {
-      voie: "Gestes d'urgence — pas de remède avant la règle ABC",
+      voie: "Gestes d'urgence, sans remède avant la règle ABC",
       dose: "Une fois, jusqu'à l'arrivée des secours",
       frequence: "Une fois",
       duree: "Urgence — transport sans délai",
       remarque: "Appeler à l'aide ; ne pas déplacer sauf nécessité ; ne rien donner à boire à un patient inconscient.",
     },
-    precautions: "La trépanation est un geste de chirurgie moderne (neurochirurgien, anesthésie, imagerie) : aucune pratique traditionnelle ne doit l'imiter. Les plantes, les prières et les gestes traditionnels viennent après la règle ABC, jamais avant.",
+    precautions: "La trépanation est un geste de chirurgie moderne (neurochirurgien, anesthésie, imagerie) qu'aucune pratique traditionnelle ne doit imiter. Les plantes, les prières et les gestes traditionnels viennent après la règle ABC, jamais avant.",
   },
   /* ————— Chapitre 27 : médecine vétérinaire ————— */
   "F-094": {
@@ -1434,7 +1434,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "3 jours",
       remarque: "Ne pas faire boire de force une bête qui ne déglutit pas (fausse route).",
     },
-    precautions: "Fièvre très élevée, avortement, bête qui ne se lève plus, diarrhée sanglante : peste bovine, péripneumonie ou trypanosomiase possibles — vétérinaire et signalement. Vérifier la vaccination du troupeau ; laver mains et bottes entre les animaux.",
+    precautions: "Une fièvre très élevée, un avortement, une bête qui ne se lève plus ou une diarrhée sanglante peuvent évoquer la peste bovine, la péripneumonie ou la trypanosomiase : il faut faire appel au vétérinaire et procéder au signalement. Il faut vérifier la vaccination du troupeau et laver les mains et les bottes entre les animaux.",
   },
   "F-095": {
     code: "F-095",
@@ -1458,7 +1458,7 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "5 à 7 jours",
       remarque: "Contenir la bête sans cruauté ; porter des gants.",
     },
-    precautions: "Abcès fluctuant : ne pas inciser sans le vétérinaire. Fièvre, abcès multiples, ganglions enflés, maigreur : maladie générale — vétérinaire. Hygiène de l'aidant (mains, lait, bottes).",
+    precautions: "Il ne faut pas inciser un abcès fluctuant sans le vétérinaire. Une fièvre, des abcès multiples, des ganglions enflés ou une maigreur évoquent une maladie générale : il faut faire appel au vétérinaire. Il faut respecter l'hygiène de l'aidant (mains, lait, bottes).",
   },
   "F-096": {
     code: "F-096",
@@ -1482,19 +1482,27 @@ const FICHES_BRUTES: Record<string, MedFicheBrute> = {
       duree: "5 jours",
       remarque: "Vérifier la ferrure avec le maréchal-ferrant ; ne pas bander trop serré.",
     },
-    precautions: "Corps étranger profond, jambe enflée et chaude, fièvre ou boiterie qui dure au-delà de trois jours : vétérinaire. Ne pas faire travailler l'animal pendant la cure.",
+    precautions: "Un corps étranger profond, une jambe enflée et chaude, une fièvre ou une boiterie qui dure au-delà de trois jours nécessitent l'intervention du vétérinaire. Il ne faut pas faire travailler l'animal pendant la cure.",
   },
 };
 
 /* ————— Dérivation des textes du scribe (composition, preparation,
  * administration, duree) à partir des éléments structurés. ————— */
 
+/* Une quantité de fiche, dite en clair : « q.s.p. — environ 225 mL » se lit
+ * « quantité suffisante, soit environ 225 mL ». */
+function quantiteDite(quantite: string): string {
+  return quantite
+    .replace(/^q\.s\.p\.\s*[—–]\s*/i, "quantité suffisante, soit ")
+    .replace(/\s*[—–]\s*/g, ", soit ");
+}
+
 function compositionDe(elements: MedFicheElement[]): string {
   const groupes = new Map<string, string[]>();
   for (const el of elements) {
     const cle = el.groupe ?? "";
     if (!groupes.has(cle)) groupes.set(cle, []);
-    groupes.get(cle)!.push(el.quantite ? `${el.nom} ${el.quantite}` : el.nom);
+    groupes.get(cle)!.push(el.quantite ? `${el.nom} : ${quantiteDite(el.quantite)}` : el.nom);
   }
   return [...groupes.entries()]
     .map(([groupe, items]) => (groupe ? `${groupe} : ${items.join(", ")}` : items.join(", ")))
@@ -1504,7 +1512,8 @@ function compositionDe(elements: MedFicheElement[]): string {
 function administrationDe(prise: MedPrise): string {
   /* Les segments de prise passent en minuscule quand ils se joignent en une phrase. */
   const bas = (texte: string) => (texte ? texte.charAt(0).toLocaleLowerCase("fr") + texte.slice(1) : "");
-  const corps = [prise.voie, bas(prise.dose), bas(prise.frequence), prise.moment ? bas(prise.moment) : ""]
+  const dose = quantiteDite(prise.dose);
+  const corps = [prise.voie, bas(dose), bas(prise.frequence), prise.moment ? bas(prise.moment) : ""]
     .filter(Boolean)
     .join(", ");
   return `${corps}.${prise.remarque ? ` ${prise.remarque}` : ""}`;

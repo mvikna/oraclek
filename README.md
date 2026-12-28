@@ -1,4 +1,6 @@
-# ORACLEK — Assistant de consultation (Maison de Vie IKNA)
+# ORACLEK — Assistant à la Pratique Oraculaire Animiste
+
+**Maison de Vie IKNA**
 
 Application web d'aide à la pratique oraculaire kémite, destinée au praticien
 et à son cabinet. Elle réunit en un seul poste (ou un seul serveur accessible

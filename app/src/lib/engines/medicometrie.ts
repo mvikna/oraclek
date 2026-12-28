@@ -10,6 +10,7 @@
 
 const P = "/img/pictos";
 
+import { capPhrase } from "./stellometrie-rituels";
 import {
   pharmacopeeCiblee,
   PHARMACOPEE_SOURCE,
@@ -28,7 +29,7 @@ export type MedVerdict = {
 export const MED_VERDICTS: MedVerdict[] = [
   {
     key: "A1",
-    label: "Ahâ em kherou — favorable",
+    label: "Ahâ em kherou, favorable",
     formule: "« C'est une maladie que je traiterai. »",
     seuil: "G < 0,3",
     conduite: "traitement curatif possible",
@@ -36,7 +37,7 @@ export const MED_VERDICTS: MedVerdict[] = [
   },
   {
     key: "A2",
-    label: "Ahâ em âha — incertain",
+    label: "Ahâ em âha, incertain",
     formule: "« C'est une maladie que je combattrai. »",
     seuil: "0,3 ≤ G < 0,6",
     conduite: "traitement avec réserve, surveillance rapprochée",
@@ -44,7 +45,7 @@ export const MED_VERDICTS: MedVerdict[] = [
   },
   {
     key: "A3",
-    label: "Ahâ em djered — défavorable",
+    label: "Ahâ em djered, défavorable",
     formule: "« C'est une maladie que je ne traiterai pas. »",
     seuil: "G ≥ 0,6",
     conduite: "abstention thérapeutique, renvoi au praticien responsable",
@@ -61,8 +62,8 @@ export type MedDomain = {
 
 /* Les spécialités du manuel (chapitres 4 à 21). */
 export const MED_DOMAINS: MedDomain[] = [
-  { key: "traumatologie", label: "Traumatologie — plaies et brûlures", note: "chapitre 4 (Papyrus Edwin Smith, cas 1 à 48)", picto: `${P}/med_plaie.png` },
-  { key: "fractures", label: "Chirurgie osseuse — fractures et luxations", note: "chapitre 5 (réduction, attelle sekhem, bandage teb)", picto: `${P}/med_osteo.png` },
+  { key: "traumatologie", label: "Traumatologie, plaies et brûlures", note: "chapitre 4 (Papyrus Edwin Smith, cas 1 à 48)", picto: `${P}/med_plaie.png` },
+  { key: "fractures", label: "Chirurgie osseuse, fractures et luxations", note: "chapitre 5 (réduction, attelle sekhem, bandage teb)", picto: `${P}/med_osteo.png` },
   { key: "neurologie", label: "Neurologie et neurochirurgie", note: "chapitre 10 (céphalées, convulsions, paralysies)", picto: `${P}/med_cephalee.png` },
   { key: "digestif", label: "Maladies digestives", note: "chapitre 7 (Ebers 1 à 130 : estomac, ventre, vers)", picto: `${P}/med_digestif.png` },
   { key: "cardiorespiratoire", label: "Maladies cardiorespiratoires", note: "chapitre 8 (seret, shewet nedjem, sekhen)", picto: `${P}/med_toux.png` },
@@ -115,9 +116,9 @@ export type MedGravityItem = { key: string; label: string; kemit?: string; weigh
 
 export const MED_GENERAL_EXAM: MedExamItem[] = [
   { key: "pouls_normal", label: "Pouls régulier, perçu aux vaisseaux", kemit: "sekhen" },
-  { key: "pouls_rapide", label: "Pouls rapide — plus de 100 battements", kemit: "sekhen âa" },
+  { key: "pouls_rapide", label: "Pouls rapide, plus de 100 battements", kemit: "sekhen âa" },
   { key: "pouls_faible", label: "Pouls faible, amplitude diminuée", kemit: "sekhen ouâh" },
-  { key: "peau_chaude", label: "Peau chaude — fièvre locale ou générale", kemit: "sekhet" },
+  { key: "peau_chaude", label: "Peau chaude, fièvre locale ou générale", kemit: "sekhet" },
   { key: "peau_pale", label: "Peau pâle ou jaunâtre", kemit: "kenem" },
   { key: "secretion_anormale", label: "Sécrétion pathologique : pus verdâtre, urine trouble, selles noires" },
 ];
@@ -147,14 +148,14 @@ export const MED_POSOLOGIES: MedPosologie[] = [
  * la prescription les nomme sans les retirer — la décision reste au praticien
  * responsable. Les mentions s'appuient sur les précautions des monographies. */
 export const MED_CONTRE_INDICATIONS: Record<string, { grossesse?: string; allaitement?: string }> = {
-  myrrhe: { grossesse: "stimulant utérin — à éviter" },
-  absinthe: { grossesse: "neurotoxique (thuyone) — proscrite", allaitement: "passe dans le lait — proscrite" },
-  ricin: { grossesse: "purgatif — contre-indiqué", allaitement: "effet laxatif transmissible — éviter" },
-  pavot: { grossesse: "alcaloïdes opiacés — proscrit", allaitement: "passe dans le lait — proscrit" },
+  myrrhe: { grossesse: "stimulant utérin, à éviter" },
+  absinthe: { grossesse: "neurotoxique (thuyone), proscrite", allaitement: "passe dans le lait, proscrite" },
+  ricin: { grossesse: "purgatif, contre-indiqué", allaitement: "effet laxatif transmissible, à éviter" },
+  pavot: { grossesse: "alcaloïdes opiacés, proscrit", allaitement: "passe dans le lait, proscrit" },
   grenade: { grossesse: "écorce de racine proscrite (alcaloïdes) ; jus et écorce du fruit sans objection" },
-  reglisse: { grossesse: "hypertension et œdèmes possibles — éviter" },
-  lotus: { grossesse: "données insuffisantes — éviter par prudence" },
-  menthe: { allaitement: "peut diminuer la sécrétion lactée — éviter en cure" },
+  reglisse: { grossesse: "hypertension et œdèmes possibles, à éviter" },
+  lotus: { grossesse: "données insuffisantes, à éviter par prudence" },
+  menthe: { allaitement: "peut diminuer la sécrétion lactée, à éviter en cure" },
 };
 
 /** Contre-indications d'une posologie (grossesse, allaitement) parmi les
@@ -223,16 +224,16 @@ export const MED_CASES: MedCase[] = [
     source: "Smith 1–10 ; cas 1",
     description: "« Si tu examines un homme qui a une plaie ouverte à la tête, pénétrant jusqu'à l'os : palper la plaie, constater ses bords, sonder la profondeur jusqu'à l'os, vérifier la fracture. »",
     exam: [
-      { key: "superficielle", label: "Plaie superficielle — la peau seulement", kemit: "ouâh en her" },
-      { key: "penetrante", label: "Plaie pénétrante — tissus sous-cutanés", kemit: "ouâh âa", traitement: "Fermeture par suture (sekhet) : fil de lin passé à l'aiguille, points séparés, puis pansement." },
-      { key: "profonde", label: "Plaie profonde — muscles, tendons ou os", kemit: "ouâh âa em âa" },
-      { key: "perforante", label: "Plaie perforante — traversée complète d'un membre ou d'une paroi", kemit: "ouâh sekhet" },
+      { key: "superficielle", label: "Plaie superficielle, la peau seulement", kemit: "ouâh en her" },
+      { key: "penetrante", label: "Plaie pénétrante, les tissus sous-cutanés atteints", kemit: "ouâh âa", traitement: "Fermeture par suture (sekhet) : fil de lin passé à l'aiguille, points séparés, puis pansement." },
+      { key: "profonde", label: "Plaie profonde, muscles, tendons ou os", kemit: "ouâh âa em âa" },
+      { key: "perforante", label: "Plaie perforante, traversée complète d'un membre ou d'une paroi", kemit: "ouâh sekhet" },
       { key: "lineaire", label: "Bords nets, plaie en ligne", kemit: "ouâh setchet" },
       { key: "dechiquetee", label: "Bords irréguliers, déchirure", kemit: "ouâh shes" },
       { key: "corps_etranger", label: "Corps étranger dans la plaie (éclat, pointe de flèche)", traitement: "Extraction en cinq temps : sondage pour localiser, retrait à la pince (maâa), lavage abondant, pansement imprégné d'huile et de miel, surveillance quotidienne." },
-      { key: "air_sortant", label: "Air qui sort de la plaie avec un bruit — poitrine (cas 39)", kemit: "shewet", traitement: "Fermer la plaie par suture immédiate et pansement de linge frais (plaie thoracique soufflante)." },
+      { key: "air_sortant", label: "Air qui sort de la plaie avec un bruit, poitrine (cas 39)", kemit: "shewet", traitement: "Fermer la plaie par suture immédiate et pansement de linge frais (plaie thoracique soufflante)." },
       { key: "sondage_os", label: "Sondage jusqu'à l'os, os intact", kemit: "cas 1" },
-      { key: "visage", label: "Plaie du visage — joues, front (cas 22)", traitement: "Suture systématique pour minimiser la cicatrice, approximation précise des bords, surveillance de la symétrie faciale." },
+      { key: "visage", label: "Plaie du visage, joues, front (cas 22)", traitement: "Suture systématique pour minimiser la cicatrice, approximation précise des bords, surveillance de la symétrie faciale." },
     ],
     gravity: [
       { key: "fievre_locale", label: "Fièvre locale (sekhet)", weight: 0.2 },
@@ -247,7 +248,7 @@ export const MED_CASES: MedCase[] = [
     baseline: "A1",
     fiche: "F-010",
     switch: { purulence: "F-011" },
-    geste: "Nettoyage de la plaie avant tout pansement : eau, eau salée, bière (henket) ou vinaigre ; hémostase par compression directe, bandage compressif (teb), surélévation du membre, pansement hémostatique (alun, résine) ; cautérisation dans les cas graves.",
+    geste: "Nettoyez la plaie avant tout pansement avec de l'eau, de l'eau salée, de la bière (henket) ou du vinaigre. Arrêtez le saignement par compression directe, bandage compressif (teb), surélévation du membre ou pansement hémostatique (alun, résine). Cautérisation dans les cas graves.",
     amulette: "oudjat",
   },
   {
@@ -262,7 +263,7 @@ export const MED_CASES: MedCase[] = [
       { key: "rougeur", label: "Rougeur simple sans vésicule" },
       { key: "vesicules", label: "Vésicules en surface" },
       { key: "noircie", label: "Peau noircie, brûlure profonde" },
-      { key: "etendue", label: "Étendue large — plus grande que la paume de la main" },
+      { key: "etendue", label: "Étendue large, plus grande que la paume de la main" },
       { key: "solaire", label: "Brûlure solaire" },
     ],
     gravity: [
@@ -286,25 +287,25 @@ export const MED_CASES: MedCase[] = [
     description: "« Si tu examines un homme qui a une fracture de la clavicule, tu constates que son épaule est tombante et que la fracture est raccourcie et séparée de sa position. Tu poses ta main sur la fracture, tu constates qu'elle est déplacée. » La fonction de diagnostic du manuel confirme la fracture si D(P) ≥ 1,0.",
     exam: [
       { key: "douleur", label: "Douleur locale intense au foyer", kemit: "merer", dweight: 0.3 },
-      { key: "deformation", label: "Déformation — axe ou contour modifié", kemit: "sekher", dweight: 0.4 },
+      { key: "deformation", label: "Déformation, axe ou contour modifié", kemit: "sekher", dweight: 0.4 },
       { key: "marche_impossible", label: "Impossibilité de marcher ou d'utiliser le membre", dweight: 0.2 },
       { key: "crepitation", label: "Crépitation à la palpation", kemit: "sedjem", dweight: 0.5 },
       { key: "oedeme", label: "Œdème localisé", kemit: "fetfet", dweight: 0.1 },
-      { key: "ecchymose", label: "Ecchymose — coloration bleutée", kemit: "desher" },
+      { key: "ecchymose", label: "Ecchymose, coloration bleutée", kemit: "desher" },
       { key: "deplacee", label: "Fragments déplacés", kemit: "sedjhem ouâh shena" },
       { key: "comminutive", label: "Os brisé en plusieurs fragments", kemit: "sedjhem ouâh shes" },
-      { key: "clavicule", label: "Fracture de la clavicule — épaule tombante (cas 30)", traitement: "Bras en écharpe, bandage tirant l'épaule en arrière et en haut, immobilisation de trois à quatre semaines." },
-      { key: "luxation_epaule", label: "Luxation de l'épaule — tête humérale sortie (cas 29)", traitement: "Réduction par traction vers le bas et rotation, puis remise de la tête de l'os dans sa cavité." },
+      { key: "clavicule", label: "Fracture de la clavicule, épaule tombante (cas 30)", traitement: "Bras en écharpe, bandage tirant l'épaule en arrière et en haut, immobilisation de trois à quatre semaines." },
+      { key: "luxation_epaule", label: "Luxation de l'épaule, tête humérale sortie (cas 29)", traitement: "Réduction par traction vers le bas et rotation, puis remise de la tête de l'os dans sa cavité." },
     ],
     gravity: [
-      { key: "ouverte", label: "Fracture ouverte — os traversant la peau", kemit: "peteh", weight: 0.6 },
+      { key: "ouverte", label: "Fracture ouverte, os traversant la peau", kemit: "peteh", weight: 0.6 },
       { key: "cervicales", label: "Atteinte des vertèbres cervicales ou du cou", weight: 0.9 },
       { key: "paralysie_aval", label: "Paralysie en aval du foyer", weight: 0.6 },
       { key: "raccourcissement", label: "Raccourcissement du membre", weight: 0.3 },
     ],
     baseline: "A1",
     fiche: "F-002",
-    geste: "Réduction en quatre temps (traction longitudinale, correction du déplacement, maintien, palpation de contrôle) puis immobilisation : attelle (sekhem), bandage rigide (teb) ou écharpe ; consolidation clinique ≈ 3 semaines à 6 semaines (tc ≈ 3τ).",
+    geste: "Réduisez la fracture en quatre temps (traction longitudinale, correction du déplacement, maintien, palpation de contrôle), puis immobilisez le membre : attelle (sekhem), bandage rigide (teb) ou écharpe. La consolidation clinique demande environ 3 semaines à 6 semaines (tc ≈ 3τ).",
     amulette: "djed",
   },
   {
@@ -316,16 +317,16 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers 625–640",
     description: "« Si tu examines un homme qui souffre d'une douleur dans sa tête, dont les tempes battent, dont la nuque est raide. »",
     exam: [
-      { key: "globale", label: "Céphalée globale — douleur de toute la tête", kemit: "cas 625" },
-      { key: "hemicranie", label: "Hémicrânie — douleur d'un seul côté", kemit: "cas 628" },
+      { key: "globale", label: "Céphalée globale, douleur de toute la tête", kemit: "cas 625" },
+      { key: "hemicranie", label: "Hémicrânie, douleur d'un seul côté", kemit: "cas 628" },
       { key: "tempes", label: "Tempes qui battent" },
       { key: "raideur", label: "Raideur de nuque", kemit: "cas 631" },
-      { key: "aura", label: "Troubles visuels — migraine ophtalmique", kemit: "cas 640" },
+      { key: "aura", label: "Troubles visuels, migraine ophtalmique", kemit: "cas 640" },
     ],
     gravity: [
       { key: "fievre", label: "Céphalée fébrile", kemit: "cas 635", weight: 0.3 },
       { key: "lancinante", label: "Douleur lancinante", weight: 0.15 },
-      { key: "meningisme", label: "Raideur de nuque — méningisme", weight: 0.6 },
+      { key: "meningisme", label: "Raideur de nuque, méningisme", weight: 0.6 },
     ],
     baseline: "A1",
     fiche: "F-001",
@@ -341,15 +342,15 @@ export const MED_CASES: MedCase[] = [
     description: "« Si tu examines un homme qui tombe soudainement, dont les membres tremblent, dont les yeux sont révulsés, dont la bouche écume. »",
     exam: [
       { key: "debut_brutal", label: "Début brutal" },
-      { key: "generalisee", label: "Crise généralisée — tout le corps tremble" },
-      { key: "partielle", label: "Crise partielle motrice — un seul membre tremble" },
-      { key: "absence", label: "Crise d'absence — immobile, ne répond pas" },
+      { key: "generalisee", label: "Crise généralisée, tout le corps tremble" },
+      { key: "partielle", label: "Crise partielle motrice, un seul membre tremble" },
+      { key: "absence", label: "Crise d'absence, immobile, ne répond pas" },
       { key: "revulsion", label: "Révulsion oculaire, écume buccale" },
       { key: "morsure_langue", label: "Morsure de langue, perte d'urines" },
-      { key: "post_critique", label: "Période post-critique — fatigue, confusion" },
+      { key: "post_critique", label: "Période post-critique, fatigue, confusion" },
     ],
     gravity: [
-      { key: "etat_mal", label: "État de mal — les tremblements ne cessent pas", weight: 0.6 },
+      { key: "etat_mal", label: "État de mal, les tremblements ne cessent pas", weight: 0.6 },
       { key: "fievre", label: "Convulsions fébriles", weight: 0.3 },
       { key: "blessure_crise", label: "Blessure survenue pendant la crise", weight: 0.3 },
     ],
@@ -388,13 +389,13 @@ export const MED_CASES: MedCase[] = [
     source: "Smith 31–48 ; Ebers 661–685",
     description: "« Si tu examines un homme dont les mains tremblent, dont la tête branle, et qui marche penché en avant. » Les paralysies post-traumatiques relèvent des cas 31 à 48 du Papyrus Edwin Smith.",
     exam: [
-      { key: "hemiplegie", label: "Hémiplégie — son bras et sa jambe du même côté ne bougent pas" },
-      { key: "monoplegie", label: "Monoplégie — son bras ne bouge pas" },
-      { key: "faciale", label: "Paralysie faciale — un côté du visage est immobile" },
-      { key: "paraparesie", label: "Paraparésie — ses deux jambes ne le portent pas" },
-      { key: "tetraplegie", label: "Tétraplégie — bras et jambes ne bougent pas" },
+      { key: "hemiplegie", label: "Hémiplégie, son bras et sa jambe du même côté ne bougent pas" },
+      { key: "monoplegie", label: "Monoplégie, son bras ne bouge pas" },
+      { key: "faciale", label: "Paralysie faciale, un côté du visage est immobile" },
+      { key: "paraparesie", label: "Paraparésie, ses deux jambes ne le portent pas" },
+      { key: "tetraplegie", label: "Tétraplégie, bras et jambes ne bougent pas" },
       { key: "tremblement", label: "Tremblement de repos, tête qui branle, posture penchée", kemit: "cas 661–670" },
-      { key: "score_moteur", label: "Force musculaire relevée — chaque groupe noté de 0 à 5", kemit: "SM" },
+      { key: "score_moteur", label: "Force musculaire relevée, chaque groupe noté de 0 à 5", kemit: "SM" },
     ],
     gravity: [
       { key: "post_traumatique", label: "Paralysie après un traumatisme", weight: 0.6 },
@@ -439,10 +440,10 @@ export const MED_CASES: MedCase[] = [
     description: "Les selles sont observées selon la table des sécrétions : pathologiques si noires, liquides ou sanguinolentes. Le sang dans les selles signe la dysenterie.",
     exam: [
       { key: "selles_liquides", label: "Selles liquides fréquentes" },
-      { key: "selles_noires", label: "Selles noires ou liquides — pathologiques" },
-      { key: "sang_selles", label: "Sang dans les selles — dysenterie", kemit: "senef em pedjat", traitement: "Antiseptique intestinal documenté : miel, encens, résine de térébinthe (fiche F-025)." },
+      { key: "selles_noires", label: "Selles noires ou liquides, pathologiques" },
+      { key: "sang_selles", label: "Sang dans les selles, dysenterie", kemit: "senef em pedjat", traitement: "Antiseptique intestinal documenté : miel, encens, résine de térébinthe (fiche F-025)." },
       { key: "vers_selles", label: "Vers visibles dans les selles", traitement: "Protocole vermifuge du manuel : écorce de grenadier dans la bière, absinthe en décoction, graines de courge écrasées (fiche F-023)." },
-      { key: "deshydratation", label: "Déshydratation — yeux creux, peau sèche" },
+      { key: "deshydratation", label: "Déshydratation, yeux creux, peau sèche" },
     ],
     gravity: [
       { key: "sang_selles_g", label: "Sang dans les selles avec fièvre", weight: 0.4 },
@@ -494,7 +495,7 @@ export const MED_CASES: MedCase[] = [
       { key: "sommeil", label: "Troubles du sommeil" },
     ],
     gravity: [
-      { key: "anemie", label: "Pâleur et fatigue marquées — anémie", weight: 0.3 },
+      { key: "anemie", label: "Pâleur et fatigue marquées, anémie", weight: 0.3 },
       { key: "fievre", label: "Fièvre", weight: 0.2 },
     ],
     baseline: "A1",
@@ -542,8 +543,8 @@ export const MED_CASES: MedCase[] = [
       { key: "amaigrissement", label: "Amaigrissement", kemit: "ouâh en khat" },
     ],
     gravity: [
-      { key: "crachats_sang_g", label: "Crachats de sang — hémoptysie", weight: 0.5 },
-      { key: "tuberculose", label: "Fièvre vespérale, sueurs nocturnes et amaigrissement — tuberculose", weight: 0.4 },
+      { key: "crachats_sang_g", label: "Crachats de sang, hémoptysie", weight: 0.5 },
+      { key: "tuberculose", label: "Fièvre vespérale, sueurs nocturnes et amaigrissement, tuberculose", weight: 0.4 },
       { key: "detresse", label: "Détresse respiratoire", weight: 0.6 },
     ],
     baseline: "A1",
@@ -566,7 +567,7 @@ export const MED_CASES: MedCase[] = [
     ],
     gravity: [
       { key: "detresse", label: "Détresse respiratoire", weight: 0.6 },
-      { key: "cyanose", label: "Lèvres bleues — cyanose", weight: 0.45 },
+      { key: "cyanose", label: "Lèvres bleues, cyanose", weight: 0.45 },
       { key: "parole", label: "Ne peut finir une phrase d'un souffle", weight: 0.6 },
     ],
     baseline: "A2",
@@ -582,8 +583,8 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers (remèdes cardiaques)",
     description: "Le praticien kémite palpe le pouls aux vaisseaux : tachycardie (sekhen âa) si plus de 100 battements, pouls faible (sekhen ouâh) si l'amplitude tombe sous le seuil — le signe d'un ib en difficulté.",
     exam: [
-      { key: "pouls_rapide", label: "Pouls rapide — plus de 100 battements", kemit: "sekhen âa" },
-      { key: "pouls_faible", label: "Pouls faible — amplitude diminuée", kemit: "sekhen ouâh" },
+      { key: "pouls_rapide", label: "Pouls rapide, plus de 100 battements", kemit: "sekhen âa" },
+      { key: "pouls_faible", label: "Pouls faible, amplitude diminuée", kemit: "sekhen ouâh" },
       { key: "irreguliers", label: "Battements irréguliers", traitement: "Remède pour les battements irréguliers : coriandre, miel, vin — calmant et régulateur." },
       { key: "coeur_fatigue", label: "Cœur fatigué, lassitude au moindre effort", traitement: "Remède pour le cœur fatigué : fenugrec, miel, huile d'olive — tonique et nutritif." },
       { key: "douleur_thoracique", label: "Douleur thoracique" },
@@ -606,7 +607,7 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers (accès fébriles)",
     description: "Les accès dessinent le cycle : fièvre périodique par cycles de 48 h (tierce) ou 72 h (quarte), frissons (ked) au début, sueurs (fa) à la fin.",
     exam: [
-      { key: "fievre_periode", label: "Fièvre par accès réguliers — tous les 2 ou 3 jours" },
+      { key: "fievre_periode", label: "Fièvre par accès réguliers, tous les 2 ou 3 jours" },
       { key: "frissons", label: "Frissons au début de l'accès", kemit: "ked" },
       { key: "sueurs", label: "Sueurs à la fin de l'accès", kemit: "fa" },
       { key: "cephalees", label: "Céphalées pendant les accès", kemit: "merer en tep" },
@@ -654,9 +655,9 @@ export const MED_CASES: MedCase[] = [
     source: "Kahun",
     description: "Examen documenté du Papyrus Kahun : interrogatoire sur les menstruations, inspection externe, observation des écoulements (couleur, consistance, odeur), test olfactif.",
     exam: [
-      { key: "ecoulement", label: "Écoulement anormal — couleur, consistance" },
+      { key: "ecoulement", label: "Écoulement anormal, couleur, consistance" },
       { key: "odeur", label: "Odeur détectée au test olfactif" },
-      { key: "demangeaisons", label: "Démangeaisons — vaginite", traitement: "Lavage antiseptique documenté (table du Kahun)." },
+      { key: "demangeaisons", label: "Démangeaisons, vaginite", traitement: "Lavage antiseptique documenté (table du Kahun)." },
       { key: "douleur_bas_ventre", label: "Douleur du bas-ventre", traitement: "Fumigation et application documentées (table du Kahun)." },
       { key: "menstruations", label: "Menstruations perturbées ou douloureuses" },
     ],
@@ -671,16 +672,16 @@ export const MED_CASES: MedCase[] = [
   },
   {
     key: "fertilite",
-    label: "Grossesse, fécondité — tests du Kahun",
+    label: "Grossesse, fécondité, tests du Kahun",
     kemit: "tests du Kahun",
     domain: "gynecologie",
     picto: `${P}/med_taweret.png`,
     source: "Kahun cas 18–19",
     description: "Les examens documentés sont les tests eux-mêmes : le test à l'ail (cas 18), le test vomitif (cas 19) et le test des deux sachets (orge et épeautre).",
     exam: [
-      { key: "test_ail", label: "Test à l'ail — odeur d'ail dans l'haleine le matin" },
-      { key: "test_vomition", label: "Test vomitif — bière et plante amère" },
-      { key: "deux_sachets", label: "Test des deux sachets — orge et épeautre humidifiés d'urine" },
+      { key: "test_ail", label: "Test à l'ail, odeur d'ail dans l'haleine le matin" },
+      { key: "test_vomition", label: "Test vomitif, bière et plante amère" },
+      { key: "deux_sachets", label: "Test des deux sachets, orge et épeautre humidifiés d'urine" },
       { key: "cycles", label: "Cycles irréguliers, absence de grossesse attendue" },
     ],
     gravity: [
@@ -701,10 +702,10 @@ export const MED_CASES: MedCase[] = [
     description:
       "Examen documenté du Papyrus Kahun : interrogatoire sur les cycles et le délai depuis le dernier rapport, vérification qu'aucune grossesse n'est suspectée (retard de règles), puis choix de la matière du pessaire — gomme d'acacia, miel et natron, la gomme fermentant en acide lactique qui arrête les semences.",
     exam: [
-      { key: "cycles_reguliers", label: "Cycles réguliers — femme en âge de procréer" },
+      { key: "cycles_reguliers", label: "Cycles réguliers, femme en âge de procréer" },
       { key: "demande_espacement", label: "Demande d'espacement des naissances", traitement: "Pessaire contraceptif (fiche F-070) : gomme d'acacia, miel et natron, posé avant le rapport." },
-      { key: "rapport_recent", label: "Rapport récent sans protection — délai à préciser" },
-      { key: "intolerance", label: "Irritation ou brûlure après un pessaire — intolérance connue", traitement: "Changer de matière : pessaire au miel et au natron sans gomme (autre recette du Kahun) ; irritation persistante : renvoyer à la praticienne." },
+      { key: "rapport_recent", label: "Rapport récent sans protection, délai à préciser" },
+      { key: "intolerance", label: "Irritation ou brûlure après un pessaire, intolérance connue", traitement: "Changer de matière : pessaire au miel et au natron sans gomme (autre recette du Kahun) ; irritation persistante : renvoyer à la praticienne." },
     ],
     gravity: [
       { key: "grossesse_suspendue", label: "Retard de règles ou grossesse suspectée", weight: 0.6 },
@@ -724,7 +725,7 @@ export const MED_CASES: MedCase[] = [
     description: "Le lait est observé selon la table des sécrétions : pathologique s'il devient jaune ou grumeleux.",
     exam: [
       { key: "insuffisante", label: "Lait en quantité insuffisante" },
-      { key: "lait_anormal", label: "Lait jaune ou grumeleux — pathologique" },
+      { key: "lait_anormal", label: "Lait jaune ou grumeleux, pathologique" },
       { key: "douleur_sein", label: "Douleur au sein" },
       { key: "crevasses", label: "Crevasses du mamelon" },
     ],
@@ -749,9 +750,9 @@ export const MED_CASES: MedCase[] = [
       { key: "larmoiement", label: "Larmoiement" },
       { key: "ecoulement", label: "Écoulement de l'œil", kemit: "fa en irt" },
       { key: "demangeaison", label: "Démangeaison oculaire", kemit: "ked en irt" },
-      { key: "paupiere", label: "Paupière gonflée — orgelet", kemit: "shep en irt" },
-      { key: "granulations", label: "Granulations conjonctivales — trachome", kemit: "aat en irt", traitement: "Collyre au sulfate de cuivre (hesmen) broyé et au miel, appliqué quotidiennement." },
-      { key: "obscurcissement", label: "Obscurcissement de la vue — cataracte", kemit: "ouhem en irt", traitement: "Collyre documenté pour chasser l'obscurcissement : sulfate de cuivre broyé très fin et miel pur." },
+      { key: "paupiere", label: "Paupière gonflée, orgelet", kemit: "shep en irt" },
+      { key: "granulations", label: "Granulations conjonctivales, trachome", kemit: "aat en irt", traitement: "Collyre au sulfate de cuivre (hesmen) broyé et au miel, appliqué quotidiennement." },
+      { key: "obscurcissement", label: "Obscurcissement de la vue, cataracte", kemit: "ouhem en irt", traitement: "Collyre documenté pour chasser l'obscurcissement : sulfate de cuivre broyé très fin et miel pur." },
       { key: "douleur", label: "Douleur oculaire", kemit: "merer en irt" },
     ],
     gravity: [
@@ -799,10 +800,10 @@ export const MED_CASES: MedCase[] = [
       { key: "prurit_nocturne", label: "Démangeaisons surtout la nuit" },
       { key: "sillons", label: "Petits sillons entre les doigts" },
       { key: "boutons", label: "Petits boutons, croûtes" },
-      { key: "entourage", label: "Cas similaires dans l'entourage — contagion" },
+      { key: "entourage", label: "Cas similaires dans l'entourage, contagion" },
     ],
     gravity: [
-      { key: "surinfection", label: "Zones surinfectées — pus", weight: 0.4 },
+      { key: "surinfection", label: "Zones surinfectées, pus", weight: 0.4 },
       { key: "fievre", label: "Fièvre", weight: 0.3 },
     ],
     baseline: "A1",
@@ -826,7 +827,7 @@ export const MED_CASES: MedCase[] = [
     gravity: [],
     baseline: "A3",
     fiche: "F-014",
-    abstention: "Verdict défavorable : aucun remède — abstention thérapeutique et isolement des malades, information du patient et de sa famille.",
+    abstention: "Aucun remède ne s'administre : abstention thérapeutique et isolement des malades, information du patient et de sa famille.",
     amulette: "ankh",
   },
   {
@@ -864,14 +865,14 @@ export const MED_CASES: MedCase[] = [
     exam: [
       { key: "brulure_mictionnelle", label: "Brûlure en urinant" },
       { key: "pollakiurie", label: "Il urine souvent, peu à la fois", kemit: "pollakiurie" },
-      { key: "urine_trouble", label: "Urine trouble ou purulente — « comme du pus »" },
+      { key: "urine_trouble", label: "Urine trouble ou purulente, « comme du pus »" },
       { key: "douleur_suspubienne", label: "Douleur dans le bas du ventre" },
       { key: "urine_chaude", label: "Urine chaude" },
     ],
     gravity: [
-      { key: "fievre", label: "Fièvre — corps chaud", weight: 0.3 },
+      { key: "fievre", label: "Fièvre, corps chaud", weight: 0.3 },
       { key: "urine_sanglante", label: "Urine sanglante", weight: 0.4 },
-      { key: "douleur_lombaire", label: "Douleur des reins — pyélonéphrite", weight: 0.6 },
+      { key: "douleur_lombaire", label: "Douleur des reins, pyélonéphrite", weight: 0.6 },
     ],
     baseline: "A1",
     fiche: "F-040",
@@ -910,14 +911,14 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers 261–275 ; 265 ; 270",
     description: "« Si tu examines un homme qui souffre d'une douleur aiguë dans son bas-ventre, qui urine difficilement et dont l'urine est parfois sanglante. »",
     exam: [
-      { key: "douleur_paroxystique", label: "Douleur aiguë par poussées — colique" },
+      { key: "douleur_paroxystique", label: "Douleur aiguë par poussées, colique" },
       { key: "irradiation", label: "Douleur irradiant vers les organes génitaux" },
       { key: "jet_intermittent", label: "Jet urinaire intermittent, difficile" },
       { key: "urine_sanglante", label: "Urine sanglante" },
-      { key: "retention", label: "Rétention d'urine — impossibilité d'uriner" },
+      { key: "retention", label: "Rétention d'urine, impossibilité d'uriner" },
     ],
     gravity: [
-      { key: "retention_aigue", label: "Rétention aiguë d'urine — calcul enclavé", weight: 0.6 },
+      { key: "retention_aigue", label: "Rétention aiguë d'urine, calcul enclavé", weight: 0.6 },
       { key: "fievre", label: "Infection urinaire associée avec fièvre", weight: 0.4 },
     ],
     baseline: "A1",
@@ -958,12 +959,12 @@ export const MED_CASES: MedCase[] = [
     exam: [
       { key: "douleur_profonde", label: "Douleur profonde à l'oreille" },
       { key: "ouie_diminuee", label: "Ouïe diminuée" },
-      { key: "otorrhee", label: "Écoulement purulent par l'oreille — otorrhée", traitement: "Pansement auriculaire documenté (fiche F-045) : mèche de lin imprégnée d'huile de moringa, myrrhe et miel, renouvelée chaque jour." },
-      { key: "retroauriculaire", label: "Douleur derrière l'oreille — mastoïdite" },
+      { key: "otorrhee", label: "Écoulement purulent par l'oreille, otorrhée", traitement: "Pansement auriculaire documenté (fiche F-045) : mèche de lin imprégnée d'huile de moringa, myrrhe et miel, renouvelée chaque jour." },
+      { key: "retroauriculaire", label: "Douleur derrière l'oreille, mastoïdite" },
       { key: "fievre_locale", label: "Fièvre" },
     ],
     gravity: [
-      { key: "mastoidite", label: "Douleur rétro-auriculaire avec fièvre élevée — mastoïdite", weight: 0.6 },
+      { key: "mastoidite", label: "Douleur rétro-auriculaire avec fièvre élevée, mastoïdite", weight: 0.6 },
       { key: "otorrhee_persistante", label: "Écoulement persistant au-delà de sept jours", weight: 0.3 },
       { key: "fievre", label: "Fièvre", weight: 0.3 },
     ],
@@ -981,12 +982,12 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers 305–310 ; 308",
     description: "L'audition était évaluée par quatre tests empiriques documentés : voix chuchotée, voix normale, claquement de mains, son du sistre — le score A va de 0 (surdité totale) à 4 (audition normale).",
     exam: [
-      { key: "test_chuchotee", label: "Test 1 — réponse à la voix chuchotée" },
-      { key: "test_voix", label: "Test 2 — réponse à la voix normale" },
-      { key: "test_claquement", label: "Test 3 — réponse au claquement de mains" },
-      { key: "test_sistre", label: "Test 4 — réponse au sistre ou à la clochette" },
+      { key: "test_chuchotee", label: "Test 1, réponse à la voix chuchotée" },
+      { key: "test_voix", label: "Test 2, réponse à la voix normale" },
+      { key: "test_claquement", label: "Test 3, réponse au claquement de mains" },
+      { key: "test_sistre", label: "Test 4, réponse au sistre ou à la clochette" },
       { key: "bouchées", label: "Sensation d'oreilles comme bouchées", traitement: "Le natron dissout le cérumen — action céruménolytique documentée (fiche F-046)." },
-      { key: "acouphenes", label: "Bruits qui n'existent pas — acouphènes" },
+      { key: "acouphenes", label: "Bruits qui n'existent pas, acouphènes" },
     ],
     gravity: [
       { key: "post_traumatique", label: "Après un coup sur la tête", weight: 0.4 },
@@ -1027,8 +1028,8 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers 325",
     description: "« Si tu examines un homme dont le visage est douloureux sous les yeux, dont le front est lourd et dont le nez est bouché. »",
     exam: [
-      { key: "douleur_sous_orbites", label: "Douleur du visage sous les yeux — sinus maxillaires" },
-      { key: "cephalee_frontale", label: "Céphalée frontale — sinus frontaux" },
+      { key: "douleur_sous_orbites", label: "Douleur du visage sous les yeux, sinus maxillaires" },
+      { key: "cephalee_frontale", label: "Céphalée frontale, sinus frontaux" },
       { key: "obstruction", label: "Obstruction nasale" },
       { key: "mucosites", label: "Mucosités purulentes" },
       { key: "haleine", label: "Fétidité de l'haleine" },
@@ -1074,11 +1075,11 @@ export const MED_CASES: MedCase[] = [
     description: "« Si tu examines un homme dont la gorge est rouge et douloureuse, qui a de la fièvre et qui ne peut avaler. »",
     exam: [
       { key: "gorge_rouge", label: "Gorge rouge et douloureuse" },
-      { key: "dysphagie", label: "Ne peut avaler — dysphagie" },
+      { key: "dysphagie", label: "Ne peut avaler, dysphagie" },
       { key: "fievre", label: "Fièvre" },
       { key: "ganglions", label: "Ganglions du cou gonflés" },
       { key: "voix", label: "Voix modifiée" },
-      { key: "enduit", label: "Enduit blanc sur les amygdales — angine blanche" },
+      { key: "enduit", label: "Enduit blanc sur les amygdales, angine blanche" },
     ],
     gravity: [
       { key: "salive", label: "Ne peut plus avaler sa salive", weight: 0.5 },
@@ -1099,9 +1100,9 @@ export const MED_CASES: MedCase[] = [
     description: "« Si tu examines un homme dont la voix est éteinte ou enrouée. » Le traitement impose le silence : ne pas parler pendant le traitement.",
     exam: [
       { key: "enrouement", label: "Voix enrouée après froid ou effort vocal" },
-      { key: "rauque", label: "Voix rauque persistante — laryngite chronique" },
-      { key: "aphonie", label: "Perte totale de la voix — aphonie" },
-      { key: "profession", label: "Orateur ou chanteur — surmenage de la voix" },
+      { key: "rauque", label: "Voix rauque persistante, laryngite chronique" },
+      { key: "aphonie", label: "Perte totale de la voix, aphonie" },
+      { key: "profession", label: "Orateur ou chanteur, surmenage de la voix" },
     ],
     gravity: [
       { key: "respiration", label: "Difficulté à respirer", weight: 0.6 },
@@ -1121,8 +1122,8 @@ export const MED_CASES: MedCase[] = [
     exam: [
       { key: "tache", label: "Tâche brune ou noire sur la dent" },
       { key: "chaud_froid", label: "Douleur au chaud, au froid, au sucré" },
-      { key: "spontanee", label: "Douleur spontanée — pulpite" },
-      { key: "gencive_gonflee", label: "Gencive adjacente gonflée — abcès" },
+      { key: "spontanee", label: "Douleur spontanée, pulpite" },
+      { key: "gencive_gonflee", label: "Gencive adjacente gonflée, abcès" },
       { key: "fistule", label: "Fistule avec écoulement purulent" },
       { key: "halitose", label: "Mauvaise haleine" },
       { key: "mobile", label: "Dent très mobile" },
@@ -1130,7 +1131,7 @@ export const MED_CASES: MedCase[] = [
     gravity: [
       { key: "abces_fievre", label: "Abcès avec fièvre", weight: 0.4 },
       { key: "fistule_g", label: "Fistule purulente installée", weight: 0.3 },
-      { key: "mobile_g", label: "Dent très mobile — extraction probable", weight: 0.3 },
+      { key: "mobile_g", label: "Dent très mobile, extraction probable", weight: 0.3 },
     ],
     baseline: "A1",
     fiche: "F-052",
@@ -1148,9 +1149,9 @@ export const MED_CASES: MedCase[] = [
       { key: "rouges", label: "Gencives rouges et œdémateuses" },
       { key: "saignement", label: "Saignement au brossage ou au toucher" },
       { key: "halitose", label: "Mauvaise haleine" },
-      { key: "recession", label: "Dents qui semblent plus longues — récession" },
+      { key: "recession", label: "Dents qui semblent plus longues, récession" },
       { key: "mobilité", label: "Mobilité dentaire" },
-      { key: "pus", label: "Pus au niveau du collet — poche parodontale" },
+      { key: "pus", label: "Pus au niveau du collet, poche parodontale" },
     ],
     gravity: [
       { key: "pus_g", label: "Pus au collet des dents", weight: 0.3 },
@@ -1163,7 +1164,7 @@ export const MED_CASES: MedCase[] = [
   },
   {
     key: "arthrose",
-    label: "Articulations raides — usure",
+    label: "Articulations raides, usure",
     kemit: "genoux raides le matin",
     domain: "rhumatologie",
     picto: `${P}/med_arthrose.png`,
@@ -1177,12 +1178,12 @@ export const MED_CASES: MedCase[] = [
       { key: "localisation", label: "Genoux, hanches, colonne ou mains atteintes" },
     ],
     gravity: [
-      { key: "gonflement_chaud", label: "Articulation chaude et gonflée — inflammation", weight: 0.3 },
+      { key: "gonflement_chaud", label: "Articulation chaude et gonflée, inflammation", weight: 0.3 },
       { key: "fievre", label: "Fièvre", weight: 0.4 },
     ],
     baseline: "A1",
     fiche: "F-002",
-    geste: "Recommandations documentées (Ebers 385) : exercices de mobilisation douce, bains chauds, repos articulaire en période de douleur aiguë.",
+    geste: "Appliquez les recommandations documentées (Ebers 385) : exercices de mobilisation douce, bains chauds, repos articulaire en période de douleur aiguë.",
     amulette: "djed",
   },
   {
@@ -1197,12 +1198,12 @@ export const MED_CASES: MedCase[] = [
       { key: "douleur_bas_dos", label: "Douleur du bas du dos" },
       { key: "pencher", label: "Ne peut se pencher" },
       { key: "marche_courbé", label: "Marche courbé" },
-      { key: "irradiation", label: "Douleur irradiant dans la jambe — sciatique", kemit: "cas 42" },
+      { key: "irradiation", label: "Douleur irradiant dans la jambe, sciatique", kemit: "cas 42" },
       { key: "port_charge", label: "Après un port de charge ou un faux mouvement" },
     ],
     gravity: [
       { key: "faiblesse_membre", label: "Faiblesse ou paralysie d'une jambe", weight: 0.6 },
-      { key: "sensibilite_perdue", label: "Perte de sensibilité des jambes — atteinte vertébrale", kemit: "Smith 29–33", weight: 0.6 },
+      { key: "sensibilite_perdue", label: "Perte de sensibilité des jambes, atteinte vertébrale", kemit: "Smith 29–33", weight: 0.6 },
     ],
     baseline: "A1",
     fiche: "F-054",
@@ -1217,7 +1218,7 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers 400–410 ; 405",
     description: "« Si tu examines un homme dont les mains et les pieds sont gonflés et douloureux, dont les articulations sont raides le matin. »",
     exam: [
-      { key: "symetrique", label: "Petites articulations atteintes symétriquement — mains, poignets, pieds" },
+      { key: "symetrique", label: "Petites articulations atteintes symétriquement, mains, poignets, pieds" },
       { key: "raideur_prolongee", label: "Raideur matinale de plus d'une heure" },
       { key: "chaudes", label: "Articulations gonflées, chaudes et douloureuses" },
       { key: "deviations", label: "Déviations progressives des doigts" },
@@ -1226,7 +1227,7 @@ export const MED_CASES: MedCase[] = [
     ],
     gravity: [
       { key: "fievre", label: "Fièvre", weight: 0.3 },
-      { key: "articulation_rouge", label: "Une articulation rouge, très chaude — goutte", weight: 0.4 },
+      { key: "articulation_rouge", label: "Une articulation rouge, très chaude, goutte", weight: 0.4 },
     ],
     baseline: "A2",
     fiche: "F-055",
@@ -1242,16 +1243,16 @@ export const MED_CASES: MedCase[] = [
     description: "« Si tu examines un homme dont le cœur est triste, qui ne veut plus rien faire, qui ne mange pas, qui ne dort pas, qui ne veut voir personne. »",
     exam: [
       { key: "coeur_triste", label: "Son cœur est triste", kemit: "kherou-ib" },
-      { key: "anhedonie", label: "Il ne trouve de plaisir à rien — anhédonie" },
+      { key: "anhedonie", label: "Il ne trouve de plaisir à rien, anhédonie" },
       { key: "anorexie", label: "Il ne mange pas, sa nourriture n'a pas de goût" },
-      { key: "sommeil", label: "Il ne dort pas la nuit — ou dort tout le temps" },
+      { key: "sommeil", label: "Il ne dort pas la nuit, ou dort tout le temps" },
       { key: "repli", label: "Il ne veut voir personne" },
       { key: "pensees_lentes", label: "Ses pensées sont lentes" },
-      { key: "corps_lourd", label: "Son corps est lourd — fatigue" },
+      { key: "corps_lourd", label: "Son corps est lourd, fatigue" },
       { key: "idees_noires", label: "Il désire mourir" },
     ],
     gravity: [
-      { key: "idees_noires_g", label: "Il désire mourir — idées noires", weight: 0.6 },
+      { key: "idees_noires_g", label: "Il désire mourir, idées noires", weight: 0.6 },
       { key: "anorexie_g", label: "Ne mange plus du tout", weight: 0.4 },
       { key: "isolement_g", label: "Isolement complet depuis plusieurs jours", weight: 0.3 },
     ],
@@ -1268,7 +1269,7 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers 699",
     description: "« Si tu examines un homme dont le cœur bat fort, qui a peur sans raison, qui tremble et qui a des sueurs. » Le score d'anxiété SA du manuel : palpitations 0,25 ; tremblements 0,20 ; sueurs 0,15 ; peur intense 0,25 ; oppression 0,15.",
     exam: [
-      { key: "palpitations", label: "Palpitations — le cœur bat très fort", dweight: 0.25 },
+      { key: "palpitations", label: "Palpitations, le cœur bat très fort", dweight: 0.25 },
       { key: "tremblements", label: "Tremblements des mains, de la voix", dweight: 0.2 },
       { key: "sueurs", label: "Sueurs excessives", dweight: 0.15 },
       { key: "peur_intense", label: "Peur intense sans raison, sensation de mourir", dweight: 0.25 },
@@ -1292,14 +1293,14 @@ export const MED_CASES: MedCase[] = [
     source: "Ebers 415–420",
     description: "« Si tu examines un enfant qui tremble, qui a chaud, dont les yeux se révulsent et qui écume. » Posologie pédiatrique : moitié de dose pour l'enfant.",
     exam: [
-      { key: "fievre_elevee", label: "Fièvre élevée — plus de 39°" },
+      { key: "fievre_elevee", label: "Fièvre élevée, plus de 39°" },
       { key: "convulsions", label: "Convulsions généralisées" },
       { key: "revulsion", label: "Révulsion oculaire, écume" },
       { key: "perte_brève", label: "Perte de connaissance brève" },
       { key: "somnolence", label: "Somnolence après la crise" },
     ],
     gravity: [
-      { key: "crise_longue", label: "Crise de plus de 5 minutes ou répétée — pronostic incertain", weight: 0.6 },
+      { key: "crise_longue", label: "Crise de plus de 5 minutes ou répétée, pronostic incertain", weight: 0.6 },
     ],
     baseline: "A1",
     fiche: "F-056",
@@ -1315,13 +1316,13 @@ export const MED_CASES: MedCase[] = [
     description: "« Si tu examines un enfant dont le ventre coule, qui maigrit et qui ne tète plus. » Posologie du nourrisson : quart de la dose adulte.",
     exam: [
       { key: "selles_frequentes", label: "Selles liquides fréquentes" },
-      { key: "perte_poids", label: "Il maigrit — perte de poids" },
+      { key: "perte_poids", label: "Il maigrit, perte de poids" },
       { key: "refus_tetee", label: "Refus de tétée" },
       { key: "fievre", label: "Fièvre possible" },
       { key: "deshydratation", label: "Yeux creux, peau sèche, fontanelle déprimée" },
     ],
     gravity: [
-      { key: "fontanelle", label: "Fontanelle déprimée — déshydratation grave", weight: 0.5 },
+      { key: "fontanelle", label: "Fontanelle déprimée, déshydratation grave", weight: 0.5 },
       { key: "refus_boire", label: "Refuse aussi de boire", weight: 0.5 },
       { key: "pas_amelioration", label: "Pas d'amélioration en 24 heures", weight: 0.4 },
     ],
@@ -1339,10 +1340,10 @@ export const MED_CASES: MedCase[] = [
     description: "« Si tu examines un enfant dont la peau est couverte de boutons rouges, qui a chaud et qui tousse. » L'isolement des autres enfants est consigné par la source — la contagiosité est reconnue.",
     exam: [
       { key: "boutons", label: "Boutons rouges sur tout le corps" },
-      { key: "toux_fievre", label: "Fièvre, toux et éruption — rougeole" },
-      { key: "vesicules", label: "Vésicules à différents stades — varicelle" },
-      { key: "langue_rouge", label: "Fièvre élevée, langue rouge rugueuse — scarlatine" },
-      { key: "ganglions_retro", label: "Ganglions derrière les oreilles — rubéole" },
+      { key: "toux_fievre", label: "Fièvre, toux et éruption, rougeole" },
+      { key: "vesicules", label: "Vésicules à différents stades, varicelle" },
+      { key: "langue_rouge", label: "Fièvre élevée, langue rouge rugueuse, scarlatine" },
+      { key: "ganglions_retro", label: "Ganglions derrière les oreilles, rubéole" },
     ],
     gravity: [
       { key: "convulsions", label: "Convulsions", weight: 0.6 },
@@ -1363,10 +1364,10 @@ export const MED_CASES: MedCase[] = [
     description: "« Si tu examines un homme qui a une douleur à l'anus en allant à la selle, qui sent des boules au toucher. »",
     exam: [
       { key: "saignement_rouge", label: "Sang rouge vif à la selle" },
-      { key: "boules", label: "Boules senties au toucher — prolapsus" },
+      { key: "boules", label: "Boules senties au toucher, prolapsus" },
       { key: "tumefactions", label: "Tuméfactions visibles à la marge anale" },
       { key: "douleur_defecation", label: "Douleur exacerbée par la défécation" },
-      { key: "thrombose", label: "Tuméfaction bleutée dure et douloureuse — thrombose" },
+      { key: "thrombose", label: "Tuméfaction bleutée dure et douloureuse, thrombose" },
       { key: "prurit", label: "Démangeaisons de la marge" },
     ],
     gravity: [
@@ -1395,7 +1396,7 @@ export const MED_CASES: MedCase[] = [
     ],
     gravity: [
       { key: "fievre", label: "Fièvre installée", weight: 0.4 },
-      { key: "abces_chaud", label: "Gonflement chaud et très douloureux — abcès à drainer", weight: 0.5 },
+      { key: "abces_chaud", label: "Gonflement chaud et très douloureux, abcès à drainer", weight: 0.5 },
     ],
     baseline: "A2",
     fiche: "F-061",
@@ -1432,22 +1433,22 @@ export const MED_CASES: MedCase[] = [
     source: "Brooklyn (traitement des morsures)",
     description: "Le Papyrus Brooklyn classe les venins : neurotoxiques (cobra), hémotoxiques (vipères) et cytotoxiques. Les soins d'urgence précèdent le remède.",
     exam: [
-      { key: "cobra", label: "Cobra identifié — venin neurotoxique" },
-      { key: "vipere", label: "Vipère identifiée — venin hémotoxique, saignements", traitement: "Antihémorragique documenté du Brooklyn (fiche F-016) : gomme d'acacia, miel, natron — appliquer sur la morsure et boire 112 mL (1/4 hin)." },
+      { key: "cobra", label: "Cobra identifié, venin neurotoxique" },
+      { key: "vipere", label: "Vipère identifiée, venin hémotoxique, saignements", traitement: "Antihémorragique documenté du Brooklyn (fiche F-016) : gomme d'acacia, miel, natron — appliquer sur la morsure et boire 112 mL (1/4 hin)." },
       { key: "douleur_locale", label: "Douleur et gonflement au point de morsure" },
       { key: "saignement", label: "Saignement prolongé au point de morsure" },
       { key: "somnolence", label: "Somnolence, vision trouble" },
       { key: " especie_inconnue", label: "Serpent non identifié" },
     ],
     gravity: [
-      { key: "neurotoxique", label: "Somnolence, vision double, membres mollets — venin neurotoxique", weight: 0.6 },
-      { key: "saignement_incoercible", label: "Saignement incoercible — venin hémotoxique", weight: 0.6 },
+      { key: "neurotoxique", label: "Somnolence, vision double, membres mollets, venin neurotoxique", weight: 0.6 },
+      { key: "saignement_incoercible", label: "Saignement incoercible, venin hémotoxique", weight: 0.6 },
       { key: "choc", label: "Abattement extrême, pouls filant", weight: 0.6 },
     ],
     baseline: "A2",
     fiche: "F-090",
     switch: { saignement_incoercible: "F-016" },
-    geste: "Soins d'urgence du Papyrus Brooklyn, dans l'ordre : rassurer le patient (l'anxiété aggrave l'envenimation), immobiliser le membre mordu, nettoyer à l'eau et au natron, inciser légèrement si venin coagulant, aspirer le venin (bouche ou ventouse), pansement compressif.",
+    geste: "Appliquez les soins d'urgence du Papyrus Brooklyn, dans l'ordre : rassurez le patient (l'anxiété aggrave l'envenimation), immobilisez le membre mordu, nettoyez à l'eau et au natron, incisez légèrement si le venin est coagulant, aspirez le venin (bouche ou ventouse), puis posez un pansement compressif.",
     amulette: "ouas",
   },
   {
@@ -1468,7 +1469,7 @@ export const MED_CASES: MedCase[] = [
     ],
     gravity: [
       { key: "convulsions_g", label: "Convulsions", weight: 0.6 },
-      { key: "oedeme_pulmonaire", label: "Respiration très difficile — œdème pulmonaire", weight: 0.6 },
+      { key: "oedeme_pulmonaire", label: "Respiration très difficile, œdème pulmonaire", weight: 0.6 },
       { key: "palpitations_g", label: "Palpitations fortes et prolongées", weight: 0.4 },
     ],
     baseline: "A2",
@@ -1485,14 +1486,14 @@ export const MED_CASES: MedCase[] = [
     description: "« La dose fait le poison, la préparation élimine la toxicité, l'identification précise de la plante est essentielle » — trois principes de la toxicologie kémite. L'émétique du papyrus ouvre la conduite à tenir.",
     exam: [
       { key: "ingestion_recente", label: "Ingestion récente d'une plante ou d'une substance" },
-      { key: "plante_identifiee", label: "Plante identifiée — pavot, colchique, ricin cru, mandragore, if, jonquille" },
+      { key: "plante_identifiee", label: "Plante identifiée, pavot, colchique, ricin cru, mandragore, if, jonquille" },
       { key: "nausees_vomissements", label: "Nausées et vomissements" },
       { key: "douleurs_abdominales", label: "Douleurs abdominales" },
       { key: "somnolence", label: "Somnolence, respiration lente" },
       { key: "battements_irreguliers", label: "Battements du cœur irréguliers" },
     ],
     gravity: [
-      { key: "respiration_lente", label: "Respiration très lente — dépression respiratoire (pavot)", weight: 0.6 },
+      { key: "respiration_lente", label: "Respiration très lente, dépression respiratoire (pavot)", weight: 0.6 },
       { key: "battements_g", label: "Battements du cœur très irréguliers (colchique, if)", weight: 0.6 },
       { key: "grande_quantite", label: "Ingestion en grande quantité", weight: 0.4 },
     ],
@@ -1571,11 +1572,11 @@ export const MED_CASES: MedCase[] = [
     fiche: "F-093",
     geste: "Règle ABC : libérer les voies aériennes, vérifier la respiration, comprimer les hémorragies ; position latérale de sécurité ; couvrir la plaie d'un linge propre sans toucher l'enfoncement ; transport sans délai.",
     amulette: "oudjat",
-    abstention: "Degrés 3 et 4 : urgence vitale — ne pas tenter de relever le fragment, ne rien introduire dans la plaie, ne pas nettoyer en profondeur. La trépanation est un geste de chirurgie moderne (neurochirurgien, anesthésie, imagerie) : aucune pratique traditionnelle ne doit l'imiter. En cas de traumatisme crânien, l'urgence est le transport, pas l'intervention.",
+    abstention: "Degrés 3 et 4 : c'est une urgence vitale. Ne tentez pas de relever le fragment, n'introduisez rien dans la plaie, ne nettoyez pas en profondeur. La trépanation est un geste de chirurgie moderne (neurochirurgien, anesthésie, imagerie) : aucune pratique traditionnelle ne doit l'imiter. En cas de traumatisme crânien, l'urgence est le transport, pas l'intervention.",
   },
   {
     key: "urgence_vitale",
-    label: "Blessé inconscient — urgence vitale (règle ABC)",
+    label: "Blessé inconscient, urgence vitale (règle ABC)",
     kemit: "l'homme gît sans répondre",
     domain: "neurochirurgie",
     picto: `${P}/med_convulsions_enfant.png`,
@@ -1595,7 +1596,7 @@ export const MED_CASES: MedCase[] = [
     fiche: "F-093",
     geste: "Appeler à l'aide ; ABC ; position latérale de sécurité si le patient respire ; comprimer toute hémorragie ; couvrir, ne pas donner à boire ; transport.",
     amulette: "ankh",
-    abstention: "Urgence vitale : la règle ABC précède tout geste traditionnel — dégager les voies aériennes, appeler à l'aide, comprimer l'hémorragie, position latérale de sécurité, transport. Les plantes, les prières et les gestes traditionnels viennent après, jamais avant.",
+    abstention: "C'est une urgence vitale : la règle ABC précède tout geste traditionnel. Dégagez les voies aériennes, appelez à l'aide, comprimez l'hémorragie, mettez en position latérale de sécurité, puis transportez. Les plantes, les prières et les gestes traditionnels viennent après, jamais avant.",
   },
   /* ————— Chapitre 27 : médecine vétérinaire et Héka ————— */
   {
@@ -1742,10 +1743,31 @@ export type MedInput = {
  * reste calculé (structure du résultat) mais ne paraît pas dans le texte. */
 function verdictDit(key: "A1" | "A2" | "A3"): string {
   return key === "A1"
-    ? "favorable : le traitement peut être entrepris"
+    ? "Le verdict est favorable : le traitement peut être entrepris."
     : key === "A2"
-      ? "incertain : traiter avec réserve et surveiller de près"
-      : "défavorable : ne pas entreprendre le traitement, renvoyer au praticien responsable";
+      ? "Le verdict est incertain : il faut traiter avec réserve et surveiller de près."
+      : "Le verdict est défavorable : il ne faut pas entreprendre le traitement et il faut renvoyer au praticien responsable.";
+}
+
+/* Un libellé d'alerte se lit « Myrrhe : stimulant utérin, à éviter » ; dans une
+ * phrase, on l'écrit « Myrrhe (stimulant utérin, à éviter) ». */
+function alerteDite(alerte: string): string {
+  const i = alerte.indexOf(" : ");
+  return i > 0 ? `${alerte.slice(0, i)} (${alerte.slice(i + 3)})` : alerte;
+}
+
+/* La durée d'une fiche, dite en phrase complète — « pendant 7 jours »,
+ * « selon l'évolution », ou la conduite d'urgence. */
+function dureePhrase(duree: string): string {
+  const bas = duree.charAt(0).toLocaleLowerCase("fr") + duree.slice(1);
+  if (/urgence/i.test(duree)) {
+    const suite = duree.replace(/^urgence\s*[—–-]\s*/i, "").trim();
+    if (/praticien/i.test(suite)) return "C'est une urgence : adressez la personne au praticien.";
+    if (/transport/i.test(suite)) return "C'est une urgence : le transport se fait sans délai.";
+    return `C'est une urgence : ${suite}.`;
+  }
+  if (/^[\d]/.test(duree) || /^le temps/i.test(duree)) return `Poursuivez ce traitement pendant ${bas}.`;
+  return `Poursuivez ce traitement ${bas}.`;
 }
 
 /** Lecture médicale par l'oracle : examen adapté consigné, verdict lu dans
@@ -1830,84 +1852,98 @@ export function readMedicométrie(input: MedInput): MedReading {
      score consigné : la lecture rend les réponses pour les cas examinés. */
   const diagnosticParts: string[] = [
     reads.length
-      ? `Diagnostic : ${affections.join(" ; ")}.`
-      : "Aucun cas coché : aucune affection ne peut être identifiée — reprendre l'examen adapté.",
+      ? `Les affections identifiées par l'examen sont les suivantes : ${affections.map((affection) => `« ${affection} »`).join(", ")}.`
+      : "Aucun cas n'a été coché : aucune affection ne peut être identifiée. Reprenez l'examen adapté.",
   ];
   for (const read of reads) {
-    const signes = read.examConsignes.map((item) => item.label).join(" ; ");
-    const parties: string[] = [`${read.cas.label}`];
-    if (signes) parties.push(`signes relevés : ${signes}`);
+    const signes = read.examConsignes.map((item) => `« ${item.label} »`).join(", ");
+    diagnosticParts.push(
+      signes
+        ? `Pour « ${read.cas.label} », l'examen a relevé les signes suivants : ${signes}.`
+        : `Pour « ${read.cas.label} », aucun signe n'a été relevé.`,
+    );
     if (read.incertain) {
-      parties.push("aucun signe relevé pour ce cas : le verdict reste indécidable — reprendre l'examen");
-    } else {
-      parties.push(`verdict ${read.verdict.key}, ${verdictDit(read.verdict.key)} — ${read.verdict.formule}`);
-    }
-    if (read.dScore !== null && !read.incertain)
-      parties.push(
-        read.dScore >= 1
-          ? "les signes relevés confirment ce diagnostic"
-          : "les signes relevés ne confirment pas encore ce diagnostic",
+      diagnosticParts.push(
+        "Sans signe relevé, le verdict reste indécidable pour ce cas. Reprenez l'examen adapté.",
       );
-    diagnosticParts.push(parties.join(" — ") + ".");
+    } else {
+      diagnosticParts.push(`${verdictDit(read.verdict.key)} ${read.verdict.formule}`);
+      if (read.dScore !== null) {
+        diagnosticParts.push(
+          read.dScore >= 1
+            ? "Les signes relevés confirment ce diagnostic."
+            : "Les signes relevés ne confirment pas encore ce diagnostic.",
+        );
+      }
+    }
   }
   if (general.length)
     diagnosticParts.push(
-      `Examen général relevé : ${general.map((item) => item.label).join(" ; ")}.`,
+      `L'examen général a relevé les signes suivants : ${general.map((item) => `« ${item.label} »`).join(", ")}.`,
     );
-  if (saison)
-    diagnosticParts.push(`Saison : ${saison.label} — ${saison.note}.`);
+  if (saison) {
+    const [nomSaison, sousSaison] = saison.label.split(" — ");
+    diagnosticParts.push(
+      `La saison en cours est ${nomSaison}${sousSaison ? `, ${sousSaison}` : ""}. Les affections qu'elle porte surtout sont les suivantes : ${saison.note}.`,
+    );
+  }
 
   /* Prescription : volet physique (remèdes et gestes) puis volet rituel —
      les deux plans agissent en même temps. */
   const prescriptionParts: string[] = [];
   if (fiches.length) {
-    prescriptionParts.push(
-      "Ce qu'il faut faire — " +
-        fiches
-          .map(
-            (fiche) =>
-              `${fiche.code} — ${fiche.indication}. Composition : ${fiche.composition}. Mode de composition : ${fiche.preparation} Mode de prise : ${fiche.administration} Durée : ${fiche.duree}.${fiche.precautions ? ` Précautions : ${fiche.precautions}.` : ""}`,
-          )
-          .join(" "),
-    );
+    for (const fiche of fiches) {
+      prescriptionParts.push(
+        `Pour « ${fiche.indication} », la fiche ${fiche.code} donne la préparation suivante. Elle comprend les éléments suivants. ${fiche.composition.charAt(0).toLocaleUpperCase("fr") + fiche.composition.slice(1)}. Voici comment la préparer. ${fiche.preparation} Voici comment l'utiliser : ${fiche.administration} ${dureePhrase(fiche.duree)}${fiche.precautions ? ` Précautions à respecter : ${fiche.precautions}` : ""}`,
+      );
+    }
     if (pharmacopee.length) {
       prescriptionParts.push(
-        `Complément ciblé du remède — ${pharmacopee
-          .map(
-            (plante) =>
-              `${plante.nom} : ${plante.retenir}`,
-          )
-          .join(" ; ")}.`,
+        `Complément ciblé du remède. ${pharmacopee
+          .map((plante) => `Pour ${plante.nom}, voici l'essentiel. ${plante.retenir}`)
+          .join(" ")}`,
       );
     }
     if (posologie.key !== "adulte") {
-      prescriptionParts.push(`Posologie ajustée — ${posologie.label} : ${posologie.note}.`);
+      prescriptionParts.push(
+        posologie.key === "enfant"
+          ? "Pour un enfant, la posologie est diminuée de moitié par rapport à la dose de l'adulte : c'est la règle pédiatrique appliquée systématiquement."
+          : posologie.key === "nourrisson"
+            ? "Pour un nourrisson, la posologie est réduite au quart de la dose de l'adulte : c'est la règle pédiatrique appliquée systématiquement."
+            : posologie.key === "grossesse"
+              ? "La posologie est adaptée à la grossesse : les éléments du remède déconseillés pendant la grossesse sont signalés ci-dessous."
+              : "La posologie est adaptée à l'allaitement : les éléments du remède déconseillés pendant l'allaitement sont signalés ci-dessous.",
+      );
     }
     if (alertes.length) {
       prescriptionParts.push(
-        `Précaution ${posologie.label.split(" — ")[0].toLowerCase()} — ${alertes.join(" ; ")} : ne pas dispenser ces éléments sans l'avis du praticien responsable.`,
+        `Précaution particulière${posologie.key === "grossesse" ? " pendant la grossesse" : " pendant l'allaitement"} : ${alertes.map(alerteDite).join(", ")}. Ne dispensez pas ces éléments sans l'avis du praticien responsable.`,
       );
     }
   } else if (reads.length) {
     prescriptionParts.push(
-      "Aucune prescription ne se déduit : les signes de l'examen adapté ne sont pas encore relevés.",
+      "Aucune prescription ne peut être déduite : les signes de l'examen adapté ne sont pas encore relevés.",
     );
   }
   for (const read of reads) {
     if (read.variantes.length) {
       prescriptionParts.push(
-        `Traitements propres aux formes relevées de « ${read.cas.label} » : ${read.variantes.join(" ")}`,
+        `Voici les traitements propres aux formes relevées de « ${read.cas.label} ». ${read.variantes.join(" ")}`,
       );
     }
     if (read.cas.geste) {
-      prescriptionParts.push(`Geste pour « ${read.cas.label} » : ${read.cas.geste}`);
+      prescriptionParts.push(
+        `Pour « ${read.cas.label} », voici le geste à faire. ${capPhrase(read.cas.geste)}`,
+      );
     }
     if (read.cas.abstention) {
-      prescriptionParts.push(`Abstention pour « ${read.cas.label} » : ${read.cas.abstention}`);
+      prescriptionParts.push(
+        `Pour « ${read.cas.label} », il faut s'abstenir. ${capPhrase(read.cas.abstention)}`,
+      );
     }
     if (read.verdict.key === "A3" && !read.incertain && !read.cas.abstention) {
       prescriptionParts.push(
-        `Verdict défavorable pour « ${read.cas.label} » : ne pas entreprendre le traitement — informer le patient et sa famille, renvoyer au praticien responsable.`,
+        `Pour « ${read.cas.label} », le verdict est défavorable : n'entreprenez pas le traitement. Informez le patient et sa famille, et renvoyez-les au praticien responsable.`,
       );
     }
   }
@@ -1922,22 +1958,25 @@ export function readMedicométrie(input: MedInput): MedReading {
   const incantation = casDirecteur ? casDirecteur.cas.incantation ?? MED_INCANTATION_REMEDE : MED_INCANTATION_REMEDE;
   if (reads.some((read) => !read.incertain)) {
     prescriptionParts.push(
-      "Le rite — " +
-        "1. purifier le soignant et le patient (bain, natron) ; " +
-        `2. réciter pendant la préparation du remède : ${incantation} ; ` +
-        "3. donner le remède ; " +
-        "4. faire une offrande (encens, eau versée) ; " +
-        `5. porter en protection l'amulette ${amuletteDef.label.replace(/\s*\([^)]*\)\s*$/, "")} en ${amuletteDef.matiere.replace(", ", " ou ")} — ${amuletteDef.fonction}.`,
+      "Le rite accompagne le remède, dans cet ordre. Purifiez le soignant et le patient par le bain et le natron. Pendant la préparation du remède, récitez : " +
+        incantation +
+        " Donnez ensuite le remède. Faites une offrande d'encens et d'eau versée. Enfin, portez en protection l'amulette " +
+        amuletteDef.label.replace(/\s*\([^)]*\)\s*$/, "") +
+        " en " +
+        amuletteDef.matiere.replace(", ", " ou ") +
+        ". Elle apporte " +
+        amuletteDef.fonction.split(", ").join(" et ") +
+        ".",
     );
   }
   if (incertains.length) {
     prescriptionParts.push(
-      "Cas sans signes relevés : aucun remède ni rite ne se déduit — reprendre l'examen adapté.",
+      "Pour les cas sans signe relevé, aucun remède ni rite ne peut être déduit. Reprenez l'examen adapté.",
     );
   }
   if (verdictGlobal.key === "A3" && !incertains.length) {
     prescriptionParts.push(
-      "Verdict défavorable dominant : ne pas entreprendre le traitement jugé vain — informer le patient et renvoyer au praticien responsable.",
+      "Le verdict dominant est défavorable : n'entreprenez pas le traitement jugé vain. Informez le patient et renvoyez-le au praticien responsable.",
     );
   }
 
@@ -1947,13 +1986,13 @@ export function readMedicométrie(input: MedInput): MedReading {
   const conseilParts: string[] = [];
   if (!reads.some((read) => !read.incertain)) {
     conseilParts.push(
-      "Aucun verdict ne se lit : relever les signes de l'examen adapté avant de conduire le traitement.",
+      "Aucun verdict ne peut être lu : relevez les signes de l'examen adapté avant de conduire le traitement.",
     );
   } else {
     const casRefuses = reads.filter((read) => !read.incertain && read.verdict.key === "A3");
     if (casRefuses.length) {
       conseilParts.push(
-        `Pour ${casRefuses.map((read) => `« ${read.cas.label} »`).join(" et ")}, le traitement jugé vain ne se commence pas : dites-le au patient et à sa famille avec des mots simples, et gardez la porte ouverte — un cas relu plus tard avec de nouveaux signes peut changer de verdict.`,
+        `Pour ${casRefuses.map((read) => `« ${read.cas.label} »`).join(" et ")}, le traitement jugé vain ne se commence pas : dites-le au patient et à sa famille avec des mots simples, et gardez la porte ouverte. Un cas relu plus tard avec de nouveaux signes peut changer de verdict.`,
       );
     }
     if (verdictGlobal.key === "A2") {
@@ -1962,32 +2001,46 @@ export function readMedicométrie(input: MedInput): MedReading {
       );
     }
     if (fiches.length) {
-      const durees = fiches.map((fiche) => fiche.duree).filter(Boolean).join(" ; ");
+      const durees = fiches
+        .map((fiche) => fiche.duree)
+        .filter(Boolean)
+        .map((duree) => {
+          if (/urgence/i.test(duree)) return "en urgence, sans attendre";
+          return duree.charAt(0).toLocaleLowerCase("fr") + duree.slice(1).replace(/\s*[—–]\s*/g, " ");
+        })
+        .join(", ");
       conseilParts.push(
-        `Le traitement de ${affections.map((affection) => `« ${affection} »`).join(" et ")} se mène jusqu'au bout de la durée indiquée${durees ? ` (${durees})` : ""} même si l'amélioration vient vite : un traitement coupé tôt laisse la charge revenir. Chaque jour, notez sur la fiche du malade ce qui change — douleur, sommeil, appétit, fièvre.`,
+        `Le traitement de ${affections.map((affection) => `« ${affection} »`).join(" et ")} se mène jusqu'au bout de la durée indiquée${durees ? `, ${durees},` : ""} même si l'amélioration vient vite : un traitement coupé tôt laisse la charge revenir. Chaque jour, notez sur la fiche du malade ce qui change : douleur, sommeil, appétit, fièvre.`,
       );
     } else if (!casRefuses.length && verdictGlobal.key !== "A2") {
       conseilParts.push(
-        "Conduisez avec réserve et surveillez de près : si les signes s'aggravent, reprenez l'examen — le traitement ne se prolonge pas à l'aveugle.",
+        "Conduisez avec réserve et surveillez de près : si les signes s'aggravent, reprenez l'examen. Le traitement ne se prolonge pas à l'aveugle.",
       );
     }
     if (posologie.key !== "adulte") {
       conseilParts.push(
-        `Posologie ${posologie.label.toLowerCase()} : ${posologie.note} — jamais la dose de l'adulte pour un corps plus petit.`,
+        posologie.key === "enfant"
+          ? "La posologie d'un enfant est diminuée de moitié par rapport à la dose de l'adulte. N'appliquez jamais la dose de l'adulte à un corps plus petit."
+          : posologie.key === "nourrisson"
+            ? "La posologie d'un nourrisson est réduite au quart de la dose de l'adulte. N'appliquez jamais la dose de l'adulte à un corps plus petit."
+            : posologie.key === "grossesse"
+              ? "Pendant la grossesse, les éléments du remède déconseillés sont signalés : ne les dispensez pas sans l'avis du praticien responsable."
+              : "Pendant l'allaitement, les éléments du remède déconseillés sont signalés : ne les dispensez pas sans l'avis du praticien responsable.",
       );
     }
     if (alertes.length) {
       conseilParts.push(
-        `${posologie.label.split(" — ")[0]} : ${alertes.join(" ; ")} — ces éléments ne se dispensent pas sans l'avis du praticien responsable.`,
+        `${posologie.key === "grossesse" ? "Pendant la grossesse" : "Pendant l'allaitement"}, certains éléments de ce remède demandent précaution : ${alertes.map(alerteDite).join(", ")}. Ne les dispensez pas sans l'avis du praticien responsable.`,
       );
     }
     if (saison) {
+      const [nomSaison, sousSaison] = saison.label.split(" — ");
       conseilParts.push(
-        `La saison du moment (${saison.label.toLowerCase()}) porte ses maladies : ${saison.note}.`,
+        `La saison du moment est ${nomSaison}${sousSaison ? `, ${sousSaison}` : ""}. Les affections qu'elle porte surtout sont les suivantes : ${saison.note}.`,
       );
     }
     conseilParts.push(
-      "Au premier signe qui s'aggrave — fièvre qui monte, douleur qui s'accroît, force qui baisse — renvoyez sans délai à l'agent de santé : le remède sert ce qui est bénin, il ne remplace ni le praticien ni la santé publique.",
+      "Au premier signe qui s'aggrave (fièvre qui monte, douleur qui s'accroît, force qui baisse), renvoyez sans délai à l'agent de santé : le remède sert ce qui est bénin, il ne remplace ni le praticien ni la santé publique.",
     );
   }
 

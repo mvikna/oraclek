@@ -26,59 +26,59 @@ export type Decan = {
 };
 
 export const DECANS: Decan[] = [
-  { no: 1, nom: "Sopdet", entite: "Isis", periode: "1–10", influence: 3, influenceTexte: "Renaissance, crue", plain: "Le ciel de votre naissance vous donne un art des recommencements : quand quelque chose s'achève, vous savez repartir à neuf.", vie: "une période où l'on repart à neuf : ce qui était clos peut se rouvrir, et les commencements portent", picto: `${P}/decan_sopdet.png` },
-  { no: 2, nom: "Sah", entite: "Osiris", periode: "11–20", influence: 2, influenceTexte: "Mort, renaissance", plain: "Le ciel de votre naissance vous donne de traverser les pertes et de rebondir : ce qui tombe en vous se relève.", vie: "une période où l'on traverse des fins et des reprises : ce qui tombe se relève, si on l'accompagne jusqu'au bout", picto: `${P}/decan_sah.png` },
-  { no: 3, nom: "Soped", entite: "Horus", periode: "21–30", influence: 2, influenceTexte: "Protection, frontière", plain: "Le ciel de votre naissance vous donne le sens des limites et l'instinct de protéger ce qui vous appartient.", vie: "une période où il faut tenir ses limites : protéger les siens, défendre ce qui est juste, garder les portes", picto: `${P}/decan_soped.png` },
-  { no: 4, nom: "Khenem", entite: "Rê", periode: "31–40", influence: 2, influenceTexte: "Création, fécondité", plain: "Le ciel de votre naissance vous donne le goût de créer et de faire grandir les choses autour de vous.", vie: "une période fertile : créez, lancez, faites grandir — les projets trouvent terre", picto: `${P}/decan_khenem.png` },
-  { no: 5, nom: "Tepy-a", entite: "Nout", periode: "41–50", influence: 1, influenceTexte: "Ciel, étoiles", plain: "Le ciel de votre naissance vous donne la tête haute et l'envie de viser loin, au-dessus des querelles du jour.", vie: "une période pour prendre de la hauteur : viser loin, soigner votre nom et votre réputation", picto: `${P}/decan_tepy_a.png` },
-  { no: 6, nom: "Kherty", entite: "Geb", periode: "51–60", influence: 1, influenceTexte: "Terre, nourriture", plain: "Le ciel de votre naissance vous donne les pieds sur terre : le sens du concret et du travail qui nourrit.", vie: "une période de mise en ordre du quotidien : maison, terres, ressources — le solide d'abord", picto: `${P}/decan_kherty.png` },
-  { no: 7, nom: "Hery-ib-wy", entite: "Hathor", periode: "61–70", influence: 2, influenceTexte: "Amour, beauté", plain: "Le ciel de votre naissance vous donne le goût de l'harmonie : aimer, embellir, mettre la paix dans les relations.", vie: "une période où les liens comptent : unions, familles, réconciliations et beaux projets partagés", picto: `${P}/decan_hery_ib_wy.png` },
-  { no: 8, nom: "Khenty", entite: "Osiris", periode: "71–80", influence: 2, influenceTexte: "Royauté, pouvoir", plain: "Le ciel de votre naissance vous donne une dignité naturelle : on vous suit quand vous prenez la parole.", vie: "une période où vous pouvez prendre des responsabilités : dirigez, décidez, assumez ce qui vous revient", picto: `${P}/decan_khenty.png` },
-  { no: 9, nom: "Tepy-a-akht", entite: "Isis", periode: "81–90", influence: 2, influenceTexte: "Héka, protection", plain: "Le ciel de votre naissance vous donne un art de vous protéger et de protéger les vôtres, avec des ressources cachées qui ressortent au bon moment.", vie: "une période de protection active : soignez ce qui est sensible, gardez vos forces et vos secrets", picto: `${P}/decan_tepy_a_akht.png` },
-  { no: 10, nom: "Her-wer", entite: "Horus", periode: "91–100", influence: 2, influenceTexte: "Force, victoire", plain: "Le ciel de votre naissance vous donne de la force dans les épreuves et l'envie de gagner.", vie: "une période de combat assumé : les efforts engagés franchement portent des victoires", picto: `${P}/decan_her_wer.png` },
-  { no: 11, nom: "Semdet", entite: "Thot", periode: "101–110", influence: 2, influenceTexte: "Sagesse, écriture", plain: "Le ciel de votre naissance vous donne le goût d'apprendre, de comprendre et de consigner par écrit.", vie: "une période d'étude et de clarté : apprenez, écrivez, mettez vos comptes et vos idées en ordre", picto: `${P}/decan_semdet.png` },
-  { no: 12, nom: "Wepwawet", entite: "Anubis", periode: "111–120", influence: -1, influenceTexte: "Mort, transition", plain: "Le ciel de votre naissance vous donne l'art des passages : savoir tourner la page au bon moment.", vie: "une période de transitions : laissez partir ce qui est fini, ouvrez proprement ce qui vient", picto: `${P}/decan_wepwawet.png` },
-  { no: 13, nom: "Ihy", entite: "Hathor", periode: "121–130", influence: 2, influenceTexte: "Musique, joie", plain: "Le ciel de votre naissance vous donne la joie facile et le talent de détendre les maisons.", vie: "une période où la joie travaille pour vous : célébrez, chantez, réunissez les vôtres", picto: `${P}/decan_ihy.png` },
-  { no: 14, nom: "Sopdou", entite: "Sokar", periode: "131–140", influence: 0, influenceTexte: "Frontière orientale", plain: "Le ciel de votre naissance vous donne la ténacité : ce qui est dur, vous le portez jusqu'au bout.", vie: "une période d'obstacles à franchir un à un : la persévérance paie, la précipitation non", picto: `${P}/decan_sopdou.png` },
-  { no: 15, nom: "Kheper", entite: "Khepri", periode: "141–150", influence: 2, influenceTexte: "Transformation, aube", plain: "Le ciel de votre naissance vous donne l'art de transformer : ce que vous touchez change de forme et progresse.", vie: "une période de changement profond : laissez les choses se transformer, accompagnez plutôt que de forcer", picto: `${P}/decan_kheper.png` },
-  { no: 16, nom: "Sed", entite: "Bastet", periode: "151–160", influence: 1, influenceTexte: "Protection, guérison", plain: "Le ciel de votre naissance vous donne la douceur qui soigne et l'instinct de garder le foyer.", vie: "une période de soin et de garde : réparez, apaisez, entretenez le corps et la maison", picto: `${P}/decan_sed.png` },
-  { no: 17, nom: "Nemty", entite: "Seth", periode: "161–170", influence: -2, influenceTexte: "Conflit, chaos", plain: "Le ciel de votre naissance vous donne une force vive et tempétueuse : apprivoisée, elle devient courage ; laissée brute, elle blesse.", vie: "une période d'orages : tenez vos positions sans blesser — la tempête passe et vous restez", picto: `${P}/decan_nemty.png` },
-  { no: 18, nom: "Weret", entite: "Nekhbet", periode: "171–180", influence: 1, influenceTexte: "Royauté, protection", plain: "Le ciel de votre naissance vous donne l'instinct de couvrir les vôtres : on se sent en sécurité avec vous.", vie: "une période où vous portez les vôtres : protégez sans étouffer, gardez haut les bras", picto: `${P}/decan_weret.png` },
-  { no: 19, nom: "Sekhmet", entite: "Sekhmet", periode: "181–190", influence: 1, influenceTexte: "Guerre, guérison", plain: "Le ciel de votre naissance vous donne une ardeur qui soigne comme elle frappe : coupez le mal net, soignez à chaud.", vie: "une période où l'on coupe et l'on soigne : tranchez ce qui brûle, prenez les traitements à temps", picto: `${P}/decan_sekhmet.png` },
-  { no: 20, nom: "Ptah", entite: "Ptah", periode: "191–200", influence: 2, influenceTexte: "Création, artisanat", plain: "Le ciel de votre naissance vous donne les mains qui font : construire, réparer, mettre au net.", vie: "une période d'ouvrage : mesurez deux fois, faites bien — ce qui est bien fait tient", picto: `${P}/decan_ptah.png` },
-  { no: 21, nom: "Nefertem", entite: "Nefertem", periode: "201–210", influence: 1, influenceTexte: "Beauté, lotus", plain: "Le ciel de votre naissance vous donne le goût de l'apaisement : la beauté et la douceur sont vos armes.", vie: "une période douce à mériter : embellissez, apaisez, prenez soin des corps et des mots", picto: `${P}/decan_nefertem.png` },
-  { no: 22, nom: "Imhotep", entite: "Imhotep", periode: "211–220", influence: 2, influenceTexte: "Sagesse, médecine", plain: "Le ciel de votre naissance vous donne la mesure : le sens du juste soin, du bon dosage et du conseil posé.", vie: "une période de construction réfléchie : soignez, bâtissez, mesurez — la patience fait l'œuvre", picto: `${P}/decan_imhotep.png` },
-  { no: 23, nom: "Maa", entite: "Maât", periode: "221–230", influence: 2, influenceTexte: "Justice, équilibre", plain: "Le ciel de votre naissance vous donne le sens du juste : la balance travaille en vous, on vient vous arbitrer.", vie: "une période où l'équilibre se construit : rendez à chacun le sien, réglez ce qui penche", picto: `${P}/decan_maa.png` },
-  { no: 24, nom: "Henqet", entite: "Isis", periode: "231–240", influence: 1, influenceTexte: "Protection, naissance", plain: "Le ciel de votre naissance vous donne l'art de garder et de faire naître : projets et personnes poussent sous votre aile.", vie: "une période qui fait naître : accueillez ce qui vient — enfants, projets, commencements", picto: `${P}/decan_henqet.png` },
-  { no: 25, nom: "Bès", entite: "Bès", periode: "241–250", influence: 1, influenceTexte: "Protection, foyer", plain: "Le ciel de votre naissance vous donne la gaieté qui chasse la peur et l'instinct de garder les petits.", vie: "une période de garde joyeuse : riez, veillez sur les enfants, gardez la maison légère", picto: `${P}/decan_bes.png` },
-  { no: 26, nom: "Taweret", entite: "Taweret", periode: "251–260", influence: 1, influenceTexte: "Maternité, protection", plain: "Le ciel de votre naissance vous donne l'instinct de porter : grossesses, projets et personnes avancent sous votre garde.", vie: "une période de grossesses et d'arrivants à garder de près : couvrez les mères et ceux qui viennent", picto: `${P}/decan_taweret.png` },
-  { no: 27, nom: "Hâpy", entite: "Hâpy", periode: "261–270", influence: 2, influenceTexte: "Crue, abondance", plain: "Le ciel de votre naissance vous donne l'abondance : ce que vous touchez déborde et nourrit les autres.", vie: "une période de ressources qui montent : semez large, gérez bien, laissez la crue porter", picto: `${P}/decan_hapy.png` },
-  { no: 28, nom: "Min", entite: "Min", periode: "271–280", influence: 1, influenceTexte: "Fertilité, virilité", plain: "Le ciel de votre naissance vous donne la force de semer et de faire porter : dans le champ comme dans la vie.", vie: "une période de semences : ce que vous plantez maintenant porte ses fruits dans les années qui suivent", picto: `${P}/decan_min.png` },
-  { no: 29, nom: "Renpet", entite: "Renpet", periode: "281–290", influence: 1, influenceTexte: "Année, temps", plain: "Le ciel de votre naissance vous donne le sens du temps : les saisons de la vie vous parlent, vous savez attendre.", vie: "une période de cadres et d'anniversaires : ouvrez et fermez proprement vos cycles", picto: `${P}/decan_renpet.png` },
-  { no: 30, nom: "Heh", entite: "Heh", periode: "291–300", influence: 1, influenceTexte: "Éternité, infini", plain: "Le ciel de votre naissance vous donne la patience longue : vous pensez en années, et ce que vous posez dure.", vie: "une période pour construire ce qui doit durer : fondez loin, écrivez pour longtemps", picto: `${P}/decan_heh.png` },
-  { no: 31, nom: "Shou", entite: "Shou", periode: "301–310", influence: 0, influenceTexte: "Air, séparation", plain: "Le ciel de votre naissance vous donne le souffle et la clarté : vous séparez le vrai du faux sans effort apparent.", vie: "une période de mises à distance : faites de l'air, séparez ce qui se mêle trop", picto: `${P}/decan_shou.png` },
-  { no: 32, nom: "Tefnout", entite: "Tefnout", periode: "311–320", influence: 0, influenceTexte: "Eau, humidité", plain: "Le ciel de votre naissance vous donne la sensibilité fine : vous sentez ce qui s'infiltre et ce qui assèche.", vie: "une période d'humidité et de nuances : séchez ce qui moisit, nourrissez ce qui s'assèche", picto: `${P}/decan_tefnout.png` },
-  { no: 33, nom: "Khonsou", entite: "Khonsou", periode: "321–330", influence: 1, influenceTexte: "Lune, temps", plain: "Le ciel de votre naissance vous donne le sens du bon moment : vous savez quand frapper et quand attendre.", vie: "une période rythmée : suivez le tempo des choses, chaque étape a son heure", picto: `${P}/decan_khonsou.png` },
-  { no: 34, nom: "Mout", entite: "Mout", periode: "331–340", influence: 1, influenceTexte: "Mère, création", plain: "Le ciel de votre naissance vous donne le cœur de mère : porter, nourrir et réparer sont des réflexes chez vous.", vie: "une période où l'on fonde un foyer : recevez, nourrissez, réparez autour de vous", picto: `${P}/decan_mout.png` },
-  { no: 35, nom: "Amon", entite: "Amon", periode: "341–350", influence: 2, influenceTexte: "Caché, création", plain: "Le ciel de votre naissance vous donne des forces cachées : ce que vous préparez en silence éclate au bon moment.", vie: "une période d'invisible fécond : préparez en silence — la création arrive cachée, puis paraît", picto: `${P}/decan_amon.png` },
-  { no: 36, nom: "Aten", entite: "Aten", periode: "351–360", influence: 2, influenceTexte: "Soleil, disque solaire", plain: "Le ciel de votre naissance vous donne la lumière franche : vous mettez les choses au grand jour et avancez visage découvert.", vie: "une période de pleine lumière : agissez à visage découvert, la clarté est votre alliée", picto: `${P}/decan_aten.png` },
+  { no: 1, nom: "Sopdet", entite: "Isis", periode: "1–10", influence: 3, influenceTexte: "Renaissance, crue", plain: "Le ciel de votre naissance vous donne un art des recommencements. Quand quelque chose s'achève, vous savez repartir à neuf.", vie: "Dans cette période, repartez à neuf : ce qui était fermé peut se rouvrir, et ce que vous commencez porte ses fruits.", picto: `${P}/decan_sopdet.png` },
+  { no: 2, nom: "Sah", entite: "Osiris", periode: "11–20", influence: 2, influenceTexte: "Mort, renaissance", plain: "Le ciel de votre naissance vous donne la capacité de traverser les pertes et de rebondir. Ce qui tombe en vous se relève.", vie: "Dans cette période, vous traversez des fins et des reprises. Ce qui tombe peut se relever si vous l'accompagnez jusqu'au bout.", picto: `${P}/decan_sah.png` },
+  { no: 3, nom: "Soped", entite: "Horus", periode: "21–30", influence: 2, influenceTexte: "Protection, frontière", plain: "Le ciel de votre naissance vous donne le sens des limites. Vous avez l'instinct de protéger ce qui vous appartient.", vie: "Dans cette période, tenez vos limites : protégez les vôtres, défendez ce qui est juste et gardez vos portes.", picto: `${P}/decan_soped.png` },
+  { no: 4, nom: "Khenem", entite: "Rê", periode: "31–40", influence: 2, influenceTexte: "Création, fécondité", plain: "Le ciel de votre naissance vous donne le goût de créer. Vous aimez faire grandir les choses autour de vous.", vie: "Dans cette période, créez, lancez et faites grandir : les projets trouvent de la terre pour pousser.", picto: `${P}/decan_khenem.png` },
+  { no: 5, nom: "Tepy-a", entite: "Nout", periode: "41–50", influence: 1, influenceTexte: "Ciel, étoiles", plain: "Le ciel de votre naissance vous donne la tête haute et l'envie de viser loin. Vous gardez le regard au-dessus des querelles du jour.", vie: "Dans cette période, prenez de la hauteur : visez loin et prenez soin de votre nom et de votre réputation.", picto: `${P}/decan_tepy_a.png` },
+  { no: 6, nom: "Kherty", entite: "Geb", periode: "51–60", influence: 1, influenceTexte: "Terre, nourriture", plain: "Le ciel de votre naissance vous donne les pieds sur terre. Vous avez le sens du concret et du travail qui nourrit.", vie: "Dans cette période, remettez de l'ordre dans votre quotidien : la maison, la terre et les ressources passent avant le reste.", picto: `${P}/decan_kherty.png` },
+  { no: 7, nom: "Hery-ib-wy", entite: "Hathor", periode: "61–70", influence: 2, influenceTexte: "Amour, beauté", plain: "Le ciel de votre naissance vous donne le goût de l'harmonie. Vous aimez embellir et mettre la paix dans les relations.", vie: "Dans cette période, les liens comptent : les unions, les familles, les réconciliations et les beaux projets partagés sont au centre.", picto: `${P}/decan_hery_ib_wy.png` },
+  { no: 8, nom: "Khenty", entite: "Osiris", periode: "71–80", influence: 2, influenceTexte: "Royauté, pouvoir", plain: "Le ciel de votre naissance vous donne une dignité naturelle. On vous suit quand vous prenez la parole.", vie: "Dans cette période, prenez des responsabilités : dirigez, décidez et assumez ce qui vous revient.", picto: `${P}/decan_khenty.png` },
+  { no: 9, nom: "Tepy-a-akht", entite: "Isis", periode: "81–90", influence: 2, influenceTexte: "Héka, protection", plain: "Le ciel de votre naissance vous donne un art de vous protéger et de protéger les vôtres. Des ressources cachées ressortent au bon moment.", vie: "Dans cette période, protégez ce qui est sensible : gardez vos forces et vos secrets.", picto: `${P}/decan_tepy_a_akht.png` },
+  { no: 10, nom: "Her-wer", entite: "Horus", periode: "91–100", influence: 2, influenceTexte: "Force, victoire", plain: "Le ciel de votre naissance vous donne de la force dans les épreuves. Vous avez l'envie de gagner.", vie: "Dans cette période, engagez vos combats franchement : les efforts faits avec courage portent des victoires.", picto: `${P}/decan_her_wer.png` },
+  { no: 11, nom: "Semdet", entite: "Thot", periode: "101–110", influence: 2, influenceTexte: "Sagesse, écriture", plain: "Le ciel de votre naissance vous donne le goût d'apprendre et de comprendre. Vous aimez consigner ce que vous savez par écrit.", vie: "Dans cette période, apprenez et écrivez : mettez vos comptes et vos idées en ordre.", picto: `${P}/decan_semdet.png` },
+  { no: 12, nom: "Wepwawet", entite: "Anubis", periode: "111–120", influence: -1, influenceTexte: "Mort, transition", plain: "Le ciel de votre naissance vous donne l'art des passages. Vous savez tourner la page au bon moment.", vie: "Dans cette période, laissez partir ce qui est fini et ouvrez proprement ce qui vient.", picto: `${P}/decan_wepwawet.png` },
+  { no: 13, nom: "Ihy", entite: "Hathor", periode: "121–130", influence: 2, influenceTexte: "Musique, joie", plain: "Le ciel de votre naissance vous donne la joie facile. Vous avez le talent de détendre les maisons.", vie: "Dans cette période, célébrez, chantez et réunissez les vôtres : la joie travaille pour vous.", picto: `${P}/decan_ihy.png` },
+  { no: 14, nom: "Sopdou", entite: "Sokar", periode: "131–140", influence: 0, influenceTexte: "Frontière orientale", plain: "Le ciel de votre naissance vous donne la ténacité. Ce qui est dur, vous le portez jusqu'au bout.", vie: "Dans cette période, franchissez les obstacles un à un : la persévérance paie, la précipitation non.", picto: `${P}/decan_sopdou.png` },
+  { no: 15, nom: "Kheper", entite: "Khepri", periode: "141–150", influence: 2, influenceTexte: "Transformation, aube", plain: "Le ciel de votre naissance vous donne l'art de transformer. Ce que vous touchez change de forme et progresse.", vie: "Dans cette période, laissez les choses se transformer : accompagnez-les plutôt que de forcer.", picto: `${P}/decan_kheper.png` },
+  { no: 16, nom: "Sed", entite: "Bastet", periode: "151–160", influence: 1, influenceTexte: "Protection, guérison", plain: "Le ciel de votre naissance vous donne la douceur qui soigne. Vous avez l'instinct de garder le foyer.", vie: "Dans cette période, réparez et apaisez : prenez soin de votre corps et de votre maison.", picto: `${P}/decan_sed.png` },
+  { no: 17, nom: "Nemty", entite: "Seth", periode: "161–170", influence: -2, influenceTexte: "Conflit, chaos", plain: "Le ciel de votre naissance vous donne une force vive et tempétueuse. Apprivoisée, elle devient courage ; laissée brute, elle blesse.", vie: "Dans cette période, tenez vos positions sans blesser : la tempête passe et vous restez debout.", picto: `${P}/decan_nemty.png` },
+  { no: 18, nom: "Weret", entite: "Nekhbet", periode: "171–180", influence: 1, influenceTexte: "Royauté, protection", plain: "Le ciel de votre naissance vous donne l'instinct de couvrir les vôtres. On se sent en sécurité avec vous.", vie: "Dans cette période, portez les vôtres : protégez sans étouffer et gardez les bras ouverts.", picto: `${P}/decan_weret.png` },
+  { no: 19, nom: "Sekhmet", entite: "Sekhmet", periode: "181–190", influence: 1, influenceTexte: "Guerre, guérison", plain: "Le ciel de votre naissance vous donne une ardeur qui soigne comme elle frappe. Vous coupez le mal net et soignez à chaud.", vie: "Dans cette période, tranchez ce qui brûle et soignez sans attendre : prenez les traitements à temps.", picto: `${P}/decan_sekhmet.png` },
+  { no: 20, nom: "Ptah", entite: "Ptah", periode: "191–200", influence: 2, influenceTexte: "Création, artisanat", plain: "Le ciel de votre naissance vous donne les mains qui font. Vous construisez, réparez et mettez au net.", vie: "Dans cette période, mesurez deux fois avant d'agir et faites bien : ce qui est bien fait tient.", picto: `${P}/decan_ptah.png` },
+  { no: 21, nom: "Nefertem", entite: "Nefertem", periode: "201–210", influence: 1, influenceTexte: "Beauté, lotus", plain: "Le ciel de votre naissance vous donne le goût de l'apaisement. La beauté et la douceur sont vos armes.", vie: "Dans cette période, embellissez et apaisez : prenez soin des corps et des mots.", picto: `${P}/decan_nefertem.png` },
+  { no: 22, nom: "Imhotep", entite: "Imhotep", periode: "211–220", influence: 2, influenceTexte: "Sagesse, médecine", plain: "Le ciel de votre naissance vous donne la mesure. Vous avez le sens du juste soin, du bon dosage et du conseil posé.", vie: "Dans cette période, soignez, bâtissez et mesurez : la patience fait l'œuvre.", picto: `${P}/decan_imhotep.png` },
+  { no: 23, nom: "Maa", entite: "Maât", periode: "221–230", influence: 2, influenceTexte: "Justice, équilibre", plain: "Le ciel de votre naissance vous donne le sens du juste. La balance travaille en vous, on vient vous arbitrer.", vie: "Dans cette période, rendez à chacun le sien et réglez ce qui penche.", picto: `${P}/decan_maa.png` },
+  { no: 24, nom: "Henqet", entite: "Isis", periode: "231–240", influence: 1, influenceTexte: "Protection, naissance", plain: "Le ciel de votre naissance vous donne l'art de garder et de faire naître. Projets et personnes poussent sous votre aile.", vie: "Dans cette période, accueillez ce qui vient : enfants, projets et commencements naissent sous votre garde.", picto: `${P}/decan_henqet.png` },
+  { no: 25, nom: "Bès", entite: "Bès", periode: "241–250", influence: 1, influenceTexte: "Protection, foyer", plain: "Le ciel de votre naissance vous donne la gaieté qui chasse la peur. Vous avez l'instinct de garder les petits.", vie: "Dans cette période, riez et veillez sur les enfants : gardez la maison légère.", picto: `${P}/decan_bes.png` },
+  { no: 26, nom: "Taweret", entite: "Taweret", periode: "251–260", influence: 1, influenceTexte: "Maternité, protection", plain: "Le ciel de votre naissance vous donne l'instinct de porter. Grossesses, projets et personnes avancent sous votre garde.", vie: "Dans cette période, veillez de près sur les mères et sur ceux qui viennent : couvrez-les et gardez-les.", picto: `${P}/decan_taweret.png` },
+  { no: 27, nom: "Hâpy", entite: "Hâpy", periode: "261–270", influence: 2, influenceTexte: "Crue, abondance", plain: "Le ciel de votre naissance vous donne l'abondance. Ce que vous touchez déborde et nourrit les autres.", vie: "Dans cette période, semez large et gérez bien : laissez l'abondance porter et nourrir autour de vous.", picto: `${P}/decan_hapy.png` },
+  { no: 28, nom: "Min", entite: "Min", periode: "271–280", influence: 1, influenceTexte: "Fertilité, virilité", plain: "Le ciel de votre naissance vous donne la force de semer et de faire porter. Cette force vous accompagne dans le champ comme dans la vie.", vie: "Dans cette période, plantez ce que vous voulez voir durer : ce que vous semez maintenant portera dans les années qui suivent.", picto: `${P}/decan_min.png` },
+  { no: 29, nom: "Renpet", entite: "Renpet", periode: "281–290", influence: 1, influenceTexte: "Année, temps", plain: "Le ciel de votre naissance vous donne le sens du temps. Les saisons de la vie vous parlent et vous savez attendre.", vie: "Dans cette période, ouvrez et fermez proprement vos cycles : les anniversaires et les étapes se suivent.", picto: `${P}/decan_renpet.png` },
+  { no: 30, nom: "Heh", entite: "Heh", periode: "291–300", influence: 1, influenceTexte: "Éternité, infini", plain: "Le ciel de votre naissance vous donne une grande capacité de patience. Vous vous projetez en années et ce que vous accomplissez est durable.", vie: "Dans cette période, fondez loin et écrivez pour longtemps : construisez ce qui doit durer.", picto: `${P}/decan_heh.png` },
+  { no: 31, nom: "Shou", entite: "Shou", periode: "301–310", influence: 0, influenceTexte: "Air, séparation", plain: "Le ciel de votre naissance vous donne le souffle et la clarté. Vous séparez le vrai du faux sans effort apparent.", vie: "Dans cette période, prenez vos distances par rapport aux événements : faites de l'air autour de vous et ne mêlez pas ce qui doit rester séparé.", picto: `${P}/decan_shou.png` },
+  { no: 32, nom: "Tefnout", entite: "Tefnout", periode: "311–320", influence: 0, influenceTexte: "Eau, humidité", plain: "Le ciel de votre naissance vous donne la sensibilité fine. Vous sentez ce qui s'infiltre et ce qui assèche.", vie: "Dans cette période, séchez ce qui moisit et nourrissez ce qui s'assèche : soyez attentif aux nuances.", picto: `${P}/decan_tefnout.png` },
+  { no: 33, nom: "Khonsou", entite: "Khonsou", periode: "321–330", influence: 1, influenceTexte: "Lune, temps", plain: "Le ciel de votre naissance vous donne le sens du bon moment. Vous savez quand frapper et quand attendre.", vie: "Dans cette période, suivez le rythme des choses : chaque étape a son heure, agissez au bon moment.", picto: `${P}/decan_khonsou.png` },
+  { no: 34, nom: "Mout", entite: "Mout", periode: "331–340", influence: 1, influenceTexte: "Mère, création", plain: "Le ciel de votre naissance vous donne le cœur de mère. Porter, nourrir et réparer sont des réflexes chez vous.", vie: "Dans cette période, fondez un foyer : recevez, nourrissez et réparez autour de vous.", picto: `${P}/decan_mout.png` },
+  { no: 35, nom: "Amon", entite: "Amon", periode: "341–350", influence: 2, influenceTexte: "Caché, création", plain: "Le ciel de votre naissance vous donne des forces cachées. Ce que vous préparez en silence éclate au bon moment.", vie: "Dans cette période, préparez en silence : ce que vous bâtissez sans bruit se manifeste au bon moment.", picto: `${P}/decan_amon.png` },
+  { no: 36, nom: "Aten", entite: "Aten", periode: "351–360", influence: 2, influenceTexte: "Soleil, disque solaire", plain: "Le ciel de votre naissance vous donne la lumière franche. Vous mettez les choses au grand jour et avancez visage découvert.", vie: "Dans cette période, agissez à visage découvert : la clarté est votre alliée.", picto: `${P}/decan_aten.png` },
 ];
 
 export type Triade = { k: number; nom: string; domaine: string; /** La saison de l'année dite simplement à la personne. */ plain: string };
 
 export const TRIADES: Triade[] = [
-  { k: 1, nom: "Création", domaine: "Début de l'année, origine, naissance", plain: "votre saison de naissance est le temps des commencements : ce qui démarre alors garde l'élan de toute l'année" },
-  { k: 2, nom: "Croissance", domaine: "Nourriture, agriculture, enfance", plain: "votre saison de naissance est le temps où tout pousse : les projets et les enfants prennent de la force" },
-  { k: 3, nom: "Eau", domaine: "Crue du Nil, émotions, fertilité", plain: "votre saison de naissance est le temps des eaux hautes : les émotions et les ressources montent, il faut garder le lit du fleuve" },
-  { k: 4, nom: "Chaleur", domaine: "Sécheresse, épreuves, force", plain: "votre saison de naissance est le temps des chaleurs : les épreuves montent, il faut tenir bon et économiser ses forces" },
-  { k: 5, nom: "Récolte", domaine: "Abondance, récompense, mariage", plain: "votre saison de naissance est le temps de la récolte : ce qui a été semé se ramasse, les récompenses et les unions se partagent" },
-  { k: 6, nom: "Mort", domaine: "Transformation, renaissance, mystères", plain: "votre saison de naissance est le temps des fins et des renaissances : ce qui est clos se dépose, ce qui revient se prépare" },
-  { k: 7, nom: "Protection", domaine: "Guerre, défense, courage", plain: "votre saison de naissance est le temps des gardes : protéger les siens, tenir les portes, garder courage" },
-  { k: 8, nom: "Sagesse", domaine: "Écriture, connaissance, magie", plain: "votre saison de naissance est le temps des écrits : apprendre, noter, mettre les comptes au net" },
-  { k: 9, nom: "Voyage", domaine: "Commerce, navigation, découverte", plain: "votre saison de naissance est le temps des routes : les départs et les échanges se font dans le bon sens" },
-  { k: 10, nom: "Justice", domaine: "équilibre, justice, loi", plain: "votre saison de naissance est le temps des balances : régler les différends, rendre à chacun le sien" },
-  { k: 11, nom: "Transformation", domaine: "Héka, magie, alchimie", plain: "votre saison de naissance est le temps des changements profonds : les choses changent de nature, il faut les accompagner" },
-  { k: 12, nom: "Achèvement", domaine: "Finalité, bilan, renaissance", plain: "votre saison de naissance est le temps des clôtures : terminer, faire les comptes, préparer la page suivante" },
+  { k: 1, nom: "Création", domaine: "Début de l'année, origine, naissance", plain: "Votre saison de naissance est le temps des commencements. Ce qui démarre alors garde l'élan de toute l'année." },
+  { k: 2, nom: "Croissance", domaine: "Nourriture, agriculture, enfance", plain: "Votre saison de naissance est le temps où tout pousse. Les projets et les enfants prennent de la force." },
+  { k: 3, nom: "Eau", domaine: "Crue du Nil, émotions, fertilité", plain: "Votre saison de naissance est le temps des eaux hautes. Les émotions et les ressources montent, il faut garder le lit du fleuve." },
+  { k: 4, nom: "Chaleur", domaine: "Sécheresse, épreuves, force", plain: "Votre saison de naissance est le temps des chaleurs. Les épreuves montent, il faut tenir bon et économiser ses forces." },
+  { k: 5, nom: "Récolte", domaine: "Abondance, récompense, mariage", plain: "Votre saison de naissance est le temps de la récolte. Ce qui a été semé se ramasse, les récompenses et les unions se partagent." },
+  { k: 6, nom: "Mort", domaine: "Transformation, renaissance, mystères", plain: "Votre saison de naissance est le temps des fins et des renaissances. Ce qui est clos se dépose, ce qui revient se prépare." },
+  { k: 7, nom: "Protection", domaine: "Guerre, défense, courage", plain: "Votre saison de naissance est le temps des gardes. Protéger les siens, tenir les portes, garder courage." },
+  { k: 8, nom: "Sagesse", domaine: "Écriture, connaissance, magie", plain: "Votre saison de naissance est le temps des écrits. Apprendre, noter, mettre les comptes au net." },
+  { k: 9, nom: "Voyage", domaine: "Commerce, navigation, découverte", plain: "Votre saison de naissance est le temps des routes. Les départs et les échanges se font dans le bon sens." },
+  { k: 10, nom: "Justice", domaine: "équilibre, justice, loi", plain: "Votre saison de naissance est le temps des balances. Régler les différends, rendre à chacun le sien." },
+  { k: 11, nom: "Transformation", domaine: "Héka, magie, alchimie", plain: "Votre saison de naissance est le temps des changements profonds. Les choses changent de nature, il faut les accompagner." },
+  { k: 12, nom: "Achèvement", domaine: "Finalité, bilan, renaissance", plain: "Votre saison de naissance est le temps des clôtures. Terminer, faire les comptes, préparer la page suivante." },
 ];
 
 export const STELLOMETRIE_SOURCE =
@@ -119,16 +119,16 @@ export function statutTitrePlain(statut: string): string {
 }
 
 export function statutPhrasePlain(statut: string): string {
-  if (statut === "faste") return "un jour porteur : bon pour commencer et pour agir";
-  if (statut === "funeste") return "un jour pesant : il vaut mieux attendre, observer et se protéger";
-  return "un jour partagé : on avance avec prudence et mesure";
+  if (statut === "faste") return "un jour porteur, bon pour commencer et pour agir";
+  if (statut === "funeste") return "un jour pesant, où il vaut mieux attendre, observer et se protéger";
+  return "un jour partagé, où l'on avance avec prudence et mesure";
 }
 
 export function momentNaissancePlain(zone: string): string {
-  if (zone === "croissant") return "au temps où les choses prennent racine : ce qui démarre avec vous grandit";
-  if (zone === "premier quartier") return "au temps où l'on tranche et où l'on donne une direction claire";
-  if (zone === "pleine lune") return "au temps où tout se voit au grand jour, les forces à leur comble";
-  return "au temps où l'on range, termine et laisse partir";
+  if (zone === "croissant") return "Vous êtes venu au monde au temps où les choses prennent racine. Ce qui démarre avec vous grandit et vos commencements portent.";
+  if (zone === "premier quartier") return "Vous êtes venu au monde au moment de trancher. Vous savez donner une direction claire à ce qui est en route.";
+  if (zone === "pleine lune") return "Vous êtes venu au monde au moment où les forces étaient à leur comble. Vous avancez à visage découvert.";
+  return "Vous êtes venu au monde au moment des clôtures. Vous savez terminer et laisser partir.";
 }
 
 export type MoonPhase = { age: number; zone: string; IL: number };
@@ -162,13 +162,20 @@ export type StellometrieReading = {
 
 /* Met une énumération documentée (« Renaissance, crue ») en français courant :
    « de renaissance et de crue », avec l'élision devant une voyelle. */
-function avecDe(texte: string): string {
+export function avecDe(texte: string): string {
   const items = texte.toLowerCase().split(/,\s*/).filter(Boolean);
   const prefixes = items.map((mot) =>
     /^[aeiouyéèêàâôîïûh]/.test(mot) ? `d'${mot}` : `de ${mot}`,
   );
   if (prefixes.length <= 1) return prefixes.join("");
   return `${prefixes.slice(0, -1).join(", ")} et ${prefixes[prefixes.length - 1]}`;
+}
+
+/* Cite une question posée par le client en fin de phrase : le point final
+   n'est ajouté que si la question ne se termine pas déjà par un signe. */
+function citationQuestion(question: string): string {
+  const q = question.trim();
+  return `« ${q} »${/[?!.]$/.test(q) ? "" : "."}`;
 }
 
 function signe(valeur: number): string {
@@ -208,15 +215,6 @@ export function readStellometrie(
      jamais montré au consultant — le diagnostic, la prescription et le conseil
      se disent en phrases courantes, sans décan, sans entité, sans lune ni
      étiquette de jour. */
-  const phaseTexte =
-    phase.zone === "croissant"
-      ? "le temps où les choses prennent racine et où les projets peuvent s'élever"
-      : phase.zone === "premier quartier"
-        ? "le temps de trancher et de donner une direction claire à ce qui est en route"
-        : phase.zone === "pleine lune"
-          ? "le temps où tout se voit au grand jour et où les forces sont à leur comble"
-          : "le temps de laisser partir, de trier et de terminer ce qui est achevé";
-
   /* Le constat se dit sans la conduite : la conduite est l'affaire de la
      prescription — diagnostic et prescription ne se répètent pas. */
   const statutTexte =
@@ -235,8 +233,9 @@ export function readStellometrie(
 
   const diagnostic = [
     decan.plain,
-    `Votre naissance ouvre ${triade.plain}.`,
-    `Vous êtes venu au monde ${momentNaissancePlain(phase.zone)} — le jour de votre naissance portait ${phaseTexte.replace("le temps", "c'est le temps")}.`,
+    triade.plain,
+    statutNaissancePlain(statut),
+    momentNaissancePlain(phase.zone),
     statutTexte,
     signeTexte,
   ]
@@ -256,7 +255,7 @@ export function readStellometrie(
   const conseil = [
     `${decan.nom}, le décan qui vous garde depuis votre naissance, règle aussi ce jour-là : ce que vous y engagez se tient sur ce que vous êtes.`,
     statut === "faste"
-      ? "Faites ce jour-là ce qui compte pour vous en ce moment : commencez, engagez, officialisez — et laissez au jour porteur le soin de porter."
+      ? "Faites ce jour-là ce qui compte pour vous en ce moment : commencez, engagez, officialisez. Laissez ensuite au jour porteur le soin de porter."
       : statut === "funeste"
         ? "Ce jour-là, prenez soin de vous et des vôtres : ce que vous reportez n'est pas perdu, il attend un ciel qui le sert."
         : "Ce jour-là, faites l'essentiel une chose après l'autre : gardez pour plus clair ce qui se conclut une fois pour toutes.",
@@ -265,7 +264,7 @@ export function readStellometrie(
       : celestialEvent === "defavorable"
         ? "Le signe céleste relevé ce jour-là demande de la retenue en plus de la prudence."
         : "",
-    "Consignez dans votre journal de vie ce que ce jour vous a fait faire ou reporter : c'est ainsi que votre calendrier apprend, jour après jour, à lire le ciel pour vous. Cette lecture est un miroir qui éclaire votre chemin — elle ne décide pas à votre place, le choix vous appartient toujours.",
+    "Consignez dans votre journal de vie ce que ce jour vous a fait faire ou reporter : c'est ainsi que votre calendrier apprend, jour après jour, à lire le ciel pour vous. Cette lecture est un miroir qui éclaire votre chemin. Elle ne décide pas à votre place : le choix vous appartient toujours.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -336,7 +335,7 @@ export const ACTIVITES: Activite[] = [
   },
   {
     key: "plantation",
-    label: "Plantation, semailles ou travaux agricole",
+    label: "Plantation, semailles ou travaux agricoles",
     triadesFavorables: [2, 3],
     triadesEnTension: [4],
     acteFavorable:
@@ -598,7 +597,7 @@ function evalueJourCore(
         picto: `${P}/decan_epagomene.png`,
         statut: "névralgique",
         lune,
-        note: `Jour à part, hors des trente-six temps de l'année : il porte la naissance d'une grande figure. Réservez-le aux rites et aux bilans ; n'y engagez pas ${objet}.`,
+        note: `Ce jour est à part : il se situe hors des trente-six temps de l'année et porte la naissance d'une grande figure. Réservez-le aux rites et aux bilans, et n'y engagez pas ${objet}.`,
       },
     };
   }
@@ -615,23 +614,23 @@ function evalueJourCore(
 
   const statutPhrase =
     statut === "faste"
-      ? "c'est un jour porteur"
+      ? "C'est un jour porteur, bon pour commencer et pour agir."
       : statut === "funeste"
-        ? "c'est un jour pesant"
-        : "c'est un jour partagé";
+        ? "C'est un jour pesant : il vaut mieux attendre, observer et se protéger."
+        : "C'est un jour partagé : on avance avec prudence et mesure.";
   const affinitePhrase =
     affinite === 2
-      ? "le même temps de l'année que votre naissance"
+      ? "Ce jour porte le même temps de l'année que votre naissance."
       : affinite === 1
-        ? "un temps voisin du vôtre, dans la continuité de votre chemin"
+        ? "Ce jour porte un temps voisin du vôtre, dans la continuité de votre chemin."
         : affinite === -2
-          ? "le temps opposé à votre naissance : les choses y pèsent double"
-          : "un temps neutre pour votre naissance";
+          ? "C'est le temps opposé à votre naissance : les choses y pèsent double."
+          : "C'est un temps neutre pour votre naissance.";
   const activitePhrase = activitePart
     ? activitePart > 0
-      ? `il sert directement ${objet}`
-      : `il va contre ${objet}`
-    : `il ne se déclare ni pour ni contre ${objet}`;
+      ? `Ce jour sert directement ${objet}.`
+      : `Ce jour va contre ${objet}.`
+    : `Ce jour ne se déclare ni pour ni contre ${objet}.`;
 
   return {
     score,
@@ -645,7 +644,7 @@ function evalueJourCore(
       statut,
       lune,
       indice: 2 * decan.influence + phase.IL,
-      note: `${capPhrase(statutPhrase)}. ${capPhrase(affinitePhrase)} ; ${activitePhrase}.`,
+      note: `${statutPhrase} ${affinitePhrase} ${activitePhrase}`,
     },
   };
 }
@@ -719,10 +718,10 @@ export function conseilStellometrique(input: {
     : "névralgique";
   const statutConsNote =
     statutCons === "faste"
-      ? "bon pour préparer et décider dès aujourd'hui"
+      ? "Vous pouvez préparer et décider dès aujourd'hui."
       : statutCons === "funeste"
-        ? "consultez et préparez aujourd'hui, mais n'engagez rien encore"
-        : "bon pour préparer aujourd'hui ; gardez l'acte pour un jour plus clair";
+        ? "Consultez et préparez aujourd'hui, mais n'engagez rien encore."
+        : "Vous pouvez préparer aujourd'hui ; gardez l'acte pour un jour plus clair.";
 
   /* Évaluation des jours visés. */
   const vises = plageJours(debut, fin).map((jour) => evalueJour(jour, kNaissance, activite));
@@ -750,8 +749,8 @@ export function conseilStellometrique(input: {
   function consigneReport(reporte: { jour: JourConseil; score: number } | null): string | null {
     if (!reporte) return null;
     return reporte.score >= 3
-      ? `Reportez-la au ${formatDateLong(reporte.jour.dateIso)} : ${reporte.jour.note}`
-      : `Aucun jour franchement porteur n'arrive avant le ${formatDateLong(reporte.jour.dateIso)} ; si vous ne pouvez pas attendre au-delà, ce jour-là est le moins défavorable : ${reporte.jour.note}`;
+      ? `Reportez-la au ${formatDateLong(reporte.jour.dateIso)}. ${reporte.jour.note}`
+      : `Aucun jour franchement porteur n'arrive avant le ${formatDateLong(reporte.jour.dateIso)}. Si vous ne pouvez pas attendre au-delà, ce jour-là est le moins défavorable. ${reporte.jour.note}`;
   }
 
   const verdict: ConseilAction["verdict"] =
@@ -763,16 +762,11 @@ export function conseilStellometrique(input: {
         ? "Favorable sous conditions"
         : "Défavorable";
 
-  const joursVisesPhrase =
-    debut === fin
-      ? `Pour le ${formatDateLong(debut)}`
-      : `Pour la plage du ${formatDateLong(debut)} au ${formatDateLong(fin)}`;
-
   /* Diagnostic : qui consulte, quelle activité, quel ciel. */
   const diagnosticParts: string[] = [];
   if (decanNaissance && triadeNaissance) {
     diagnosticParts.push(
-      `${decanNaissance.plain} ${capPhrase(triadeNaissance.plain)}.`,
+      `${decanNaissance.plain} ${triadeNaissance.plain}`,
     );
   } else {
     diagnosticParts.push(
@@ -783,16 +777,18 @@ export function conseilStellometrique(input: {
     const domaines = activite.triadesFavorables
       .map((k) => TRIADES[k - 1]?.domaine.toLowerCase())
       .filter(Boolean)
-      .map((domaine) => avecDe(domaine))
-      .filter(Boolean)
-      .join(" ou ");
-    diagnosticParts.push(`Votre activité — ${activite.label.toLowerCase()} — se porte mieux quand le ciel parle ${domaines}.`);
+      .join(" ou bien ");
+    diagnosticParts.push(
+      `Votre activité, ${activite.label.toLowerCase()}, se porte mieux quand le ciel porte ces thèmes : ${domaines}.`,
+    );
   }
   diagnosticParts.push(
-    `Aujourd'hui, ${formatDateLong(dateConsultation)}, c'est ${statutPhrasePlain(statutCons)} : ${statutConsNote}.`,
+    `Aujourd'hui, ${formatDateLong(dateConsultation)}, c'est ${statutPhrasePlain(statutCons)}. ${statutConsNote}`,
   );
   diagnosticParts.push(
-    `${joursVisesPhrase}, le ciel le plus porteur est le ${formatDateLong(meilleur.jour.dateIso)} : ${meilleur.jour.note}`,
+    debut === fin
+      ? `Pour le ${formatDateLong(debut)}, voici ce que dit le ciel. ${meilleur.jour.note}`
+      : `Sur la plage du ${formatDateLong(debut)} au ${formatDateLong(fin)}, le jour le plus porteur est le ${formatDateLong(meilleur.jour.dateIso)}. ${meilleur.jour.note}`,
   );
   /* Le verdict se lit dans son bloc dédié et dans la consigne de la
      prescription : le diagnostic ne le répète pas (pas de double emploi). */
@@ -807,11 +803,11 @@ export function conseilStellometrique(input: {
   if (verdict === "favorable") {
     if (debut === fin) {
       prescriptionParts.push(
-        `Le ${formatDateLong(debut)} vous sert : ${activite.acteFavorable}`,
+        `Le ${formatDateLong(debut)} vous sert. ${activite.acteFavorable}`,
       );
     } else {
       prescriptionParts.push(
-        `Agissez le ${formatDateLong(meilleur.jour.dateIso)} : c'est le jour le plus porteur de votre plage. ${activite.acteFavorable}`,
+        `Agissez le ${formatDateLong(meilleur.jour.dateIso)}, le jour le plus porteur de votre plage. ${activite.acteFavorable}`,
       );
     }
     if (joursSecondaires.length) {
@@ -821,17 +817,17 @@ export function conseilStellometrique(input: {
     }
   } else if (verdict === "conditionne") {
     prescriptionParts.push(
-      `Vous pouvez agir le ${formatDateLong(meilleur.jour.dateIso)} avec une réserve : faites l'acte simple et réversible, sans rien conclure d'irréversible ce jour-là.`,
+      `Vous pouvez agir le ${formatDateLong(meilleur.jour.dateIso)}, avec une réserve. Faites l'acte simple et réversible, sans rien conclure d'irréversible ce jour-là.`,
     );
     const reporte = premierJourPorteur(meilleur.jour.dateIso);
     if (reporte && reporte.score >= 3) {
       prescriptionParts.push(
-        `Si l'acte doit être définitif, gardez-le pour le ${formatDateLong(reporte.jour.dateIso)} : ${reporte.jour.note}`,
+        `Si l'acte doit être définitif, gardez-le pour le ${formatDateLong(reporte.jour.dateIso)}. ${reporte.jour.note}`,
       );
     }
   } else {
     prescriptionParts.push(
-      `${joursVisesPhrase}, n'engagez pas cette activité : ${activite.acteDefavorable}`,
+      `${debut === fin ? `Le ${formatDateLong(debut)}` : `Du ${formatDateLong(debut)} au ${formatDateLong(fin)}`}, n'engagez pas cette activité. ${activite.acteDefavorable}`,
     );
     const consigne = consigneReport(premierJourPorteur(fin));
     if (consigne) prescriptionParts.push(consigne);
@@ -890,15 +886,15 @@ export function conseilStellometrique(input: {
        le verdict et le décan gardien de la personne consultée. */
     conseil: [
       verdict === "favorable"
-        ? `Le ciel tient pour votre ${activite.label.toLowerCase()}${debut === fin ? ` visée le ${formatDateLong(debut)}` : ` visée entre le ${formatDateLong(debut)} et le ${formatDateLong(fin)}`} : engagez-vous au jour dit et laissez la date faire sa part.`
+        ? `Le ciel porte votre activité, ${activite.label.toLowerCase()}. ${debut === fin ? `Engagez-vous le ${formatDateLong(debut)}` : `Engagez-vous le ${formatDateLong(meilleur.jour.dateIso)}, le jour le plus porteur de votre plage`}. Agissez au jour dit et laissez la date faire sa part.`
         : verdict === "conditionne"
-          ? `Le ciel ne refuse pas votre ${activite.label.toLowerCase()}, il demande de la retenue : faites l'acte simple et réversible, gardez le définitif pour le jour porteur indiqué.`
-          : `Le ciel ne sert pas votre ${activite.label.toLowerCase()} à ces dates : ce n'est ni l'affaire ni vous, c'est le moment — le jour de report indiqué remet tout à l'endroit.`,
+          ? `Le ciel ne refuse pas votre activité, ${activite.label.toLowerCase()} : il demande de la retenue. Faites l'acte simple et réversible, et gardez le définitif pour le jour porteur indiqué.`
+          : `Le ciel ne sert pas votre activité, ${activite.label.toLowerCase()}, ${debut === fin ? "à cette date" : "à ces dates"} : ce n'est ni l'affaire ni vous, c'est le moment. Le jour de report indiqué remet tout à l'endroit.`,
       reportFinal
         ? `Notez dans votre journal de vie l'acte prévu, le jour choisi et le jour de report (${formatDateLong(reportFinal.jour.dateIso)}) en réserve : si la date change, revenez consulter avant d'engager quoi que ce soit.`
         : "Notez dans votre journal de vie l'acte prévu et sa date : si la date change, revenez consulter avant d'engager quoi que ce soit.",
       decanNaissance
-        ? `${decanNaissance.nom}, votre décan gardien, reste votre ancre pour toute décision : le ciel donne le moment, la terre porte l'acte — agir au bon jour ne remplace pas le travail bien fait.`
+        ? `${decanNaissance.nom}, votre décan gardien, reste votre ancre pour toute décision : le ciel donne le moment, la terre porte l'acte ; agir au bon jour ne remplace pas le travail bien fait.`
         : "Le ciel donne le moment, la terre porte l'acte : agir au bon jour ne remplace pas le travail bien fait.",
     ].join(" "),
     source: STELLOMETRIE_SOURCE,
@@ -1084,8 +1080,8 @@ export function cheminDeVie(input: {
         periode: "Hors des trente-six temps",
         influence: 0,
         influenceTexte: "Jour hors des trente-six temps de l'année, naissance d'une grande figure",
-        plain: "Vous êtes né un jour à part, créé hors des trente-six temps de l'année : ce jour vous donne une part d'inconnu, d'indépendance et d'accès aux portes rares.",
-        vie: "une période à vivre sur mesure : votre chemin se règle surtout sur le ciel des jours et sur ce que vous engagez",
+        plain: "Vous êtes né un jour à part, créé hors des trente-six temps de l'année. Ce jour vous donne une part d'inconnu, d'indépendance et d'accès aux portes rares.",
+        vie: "Dans cette période, vivez sur mesure : votre chemin se règle surtout sur le ciel des jours et sur ce que vous engagez.",
         picto: `${P}/decan_epagomene.png`,
       };
   const triade = decan ? triadeForDecan(decan.no) : null;
@@ -1096,16 +1092,16 @@ export function cheminDeVie(input: {
 
   const cielNaissance = [
     decanEffectif.plain,
-    triade ? `${capPhrase(triade.plain)}.` : "Votre naissance n'ouvre aucune des douze saisons courantes : elle se dit surtout par ce que vous faites de chaque grande période.",
-    `Vous êtes venu au monde ${momentNaissancePlain(phase.zone)}.`,
+    triade ? triade.plain : "Votre naissance n'ouvre aucune des douze saisons courantes : elle se dit surtout par ce que vous faites de chaque grande période.",
     statutNaissancePlain(statut),
+    momentNaissancePlain(phase.zone),
   ].join(" ");
 
   const periodeActuelle = periodes.periodeActuelle;
   const cheminParts: string[] = [cielNaissance];
   if (periodeActuelle) {
     cheminParts.push(
-      `Aujourd'hui, à ${periodes.age} ans, vous vivez la grande période qui court de vos ${periodeActuelle.ageDebut} à vos ${periodeActuelle.ageFin} ans : c'est ${periodeActuelle.vieTexte}.`,
+      `Aujourd'hui, à ${periodes.age} ans, vous vivez la grande période qui court de vos ${periodeActuelle.ageDebut} à vos ${periodeActuelle.ageFin} ans. ${capPhrase(periodeActuelle.vieTexte)}`,
     );
   } else {
     cheminParts.push(periodes.note);
@@ -1136,12 +1132,12 @@ export function cheminDeVie(input: {
     const suivante = periodes.periodes.find((item) => item.index === periodeActuelle.index + 1);
     if (suivante) {
       conseilParts.push(
-        `Votre période actuelle se referme à vos ${periodeActuelle.ageFin} ans : la suivante sera ${suivante.vieTexte}. Préparez la transition dès maintenant en closant ce qui doit être clos.`,
+        `Votre période actuelle se referme à vos ${periodeActuelle.ageFin} ans ; la suivante, de vos ${suivante.ageDebut} à vos ${suivante.ageFin} ans, s'ouvrira juste après. ${capPhrase(suivante.vieTexte)} Préparez la transition dès maintenant en closant ce qui doit être clos.`,
       );
     }
   }
   conseilParts.push(
-    "Consignez chaque étape de cette période dans votre journal de vie : à l'étape suivante, vous relirez ces notes et verrez le fil que votre ciel de naissance a tracé. Cette lecture est un miroir qui éclaire votre chemin — elle ne décide pas à votre place, le choix vous appartient toujours.",
+    "Consignez chaque étape de cette période dans votre journal de vie : à l'étape suivante, vous relirez ces notes et verrez le fil que votre ciel de naissance a tracé. Cette lecture est un miroir qui éclaire votre chemin : elle ne décide pas à votre place, le choix vous appartient toujours.",
   );
 
   return {
@@ -1167,10 +1163,10 @@ export function cheminDeVie(input: {
   };
 }
 
-function statutNaissancePlain(statut: "faste" | "névralgique" | "funeste"): string {
-  if (statut === "faste") return "Le jour de votre naissance portait les commencements : vous avez de l'aplomb et ce que vous démarrez tient debout.";
-  if (statut === "funeste") return "Le jour de votre naissance était un jour lourd : vous avez appris à traverser les moments pesants et à protéger les vôtres.";
-  return "Le jour de votre naissance était partagé : vous avez l'art de la mesure et du bon moment.";
+export function statutNaissancePlain(statut: string): string {
+  if (statut === "faste") return "Le jour de votre naissance était un jour porteur. Vous avez de l'aplomb et ce que vous démarrez tient debout.";
+  if (statut === "funeste") return "Le jour de votre naissance était un jour pesant. Vous avez appris à traverser les moments lourds et à protéger les vôtres.";
+  return "Le jour de votre naissance était un jour partagé. Vous avez l'art de la mesure et du bon moment.";
 }
 
 const RITUEL_PARTAGE: Rituel = {
@@ -1187,7 +1183,7 @@ const RITUEL_PARTAGE: Rituel = {
     fonction: "porte la vie du jour qui commence",
     picto: `${P}/med_amulette_ankh.png`,
   },
-  gestes: "verser l'eau en filet continu dix respirations ; poser le pain et la fleur sur une natte neuve ; dire la formule une fois, les bras ouverts.",
+  gestes: "Versez l'eau en filet continu pendant dix respirations. Posez le pain et la fleur sur une natte neuve. Dites la formule une fois, les bras ouverts.",
   incantation: "« Ce que le jour donne, je le reçois ; ce que je donne, qu'il soit reçu. »",
   formule: "« Ce que le jour donne, je le reçois ; ce que je donne, qu'il soit reçu. »",
   source: "Stellométrie, annexe A, ch. 14 — offrande générale des listes de temples.",
@@ -1304,22 +1300,38 @@ export function evenementPasse(input: {
   const affinite = kNaissance && triadeJour ? affiniteTriades(kNaissance, triadeJour.k) : 0;
   const affinitePhrase =
     affinite === 2
-      ? "ce jour-là était le même temps de l'année que votre naissance"
+      ? "Ce jour-là était le même temps de l'année que votre naissance."
       : affinite === 1
-        ? "ce jour-là était un temps voisin du vôtre, dans la continuité de votre chemin"
+        ? "Ce jour-là était un temps voisin du vôtre, dans la continuité de votre chemin."
         : affinite === -2
-          ? "ce jour-là était le temps opposé à votre naissance : les choses y pesaient double"
-          : "ce jour-là était un temps neutre pour votre naissance";
+          ? "Ce jour-là était le temps opposé à votre naissance : les choses y pesaient double."
+          : "Ce jour-là était un temps neutre pour votre naissance.";
 
   const plageDite =
     input.dateEvenement === fin
       ? `Ce jour-là, le ${formatDateLong(jourInfo.dateIso)},`
       : `Sur la période du ${formatDateLong(input.dateEvenement)} au ${formatDateLong(fin)},`;
+  const statutPasse =
+    jourInfo.statut === "faste"
+      ? "le ciel portait un jour porteur, bon pour commencer et pour agir"
+      : jourInfo.statut === "funeste"
+        ? "le ciel portait un jour pesant, où il valait mieux attendre, observer et se protéger"
+        : "le ciel portait un jour partagé, où l'on avançait avec prudence et mesure";
+  const activitePasse = activite
+    ? triadeJour && activite.triadesFavorables.includes(triadeJour.k)
+      ? `Ce jour-là servait votre activité, ${activite.label.toLowerCase()}.`
+      : triadeJour && activite.triadesEnTension.includes(triadeJour.k)
+        ? `Ce jour-là allait contre votre activité, ${activite.label.toLowerCase()}.`
+        : `Ce jour-là ne se prononçait ni pour ni contre votre activité, ${activite.label.toLowerCase()}.`
+    : "";
   const lecture = [
     plageDite,
-    `le ciel portait ${statutPhrasePlain(jourInfo.statut)}.`,
-    `${affinitePhrase.charAt(0).toUpperCase()}${affinitePhrase.slice(1)}${activite ? `, et ${jourInfo.note.split(". ")[0]?.toLowerCase()}` : "."}`,
-  ].join(" ");
+    `${statutPasse}.`,
+    affinitePhrase,
+    activitePasse,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   /* Ce que le ciel expliquait, selon ce que la personne a dit de l'événement. */
   const explicationParts: string[] = [];
@@ -1333,15 +1345,15 @@ export function evenementPasse(input: {
     );
   } else if (deroulement === "bon" && verdict === "porte") {
     explicationParts.push(
-      "L'événement s'est déroulé comme espéré, et le ciel en porte témoignage : le jour vous servait. Ce fil est bon à tenir — consolidez ce qui a été pris ce jour-là.",
+      "L'événement s'est déroulé comme espéré, et le ciel en porte témoignage : le jour vous servait. Ce fil est bon à tenir : consolidez ce qui a été pris ce jour-là.",
     );
   } else if (deroulement === "bon" && verdict === "contrarie") {
     explicationParts.push(
-      "L'événement a tenu malgré un ciel opposé : ce qui a été arraché à un jour pesant doit être consolidé — réitérez l'acte au premier jour porteur pour le fixer, sinon il ne durera pas.",
+      "L'événement a tenu malgré un ciel opposé : ce qui a été arraché à un jour pesant doit être consolidé. Réitérez l'acte au premier jour porteur pour le fixer, sinon il ne durera pas.",
     );
   } else if (deroulement === "bon" && verdict === "partage") {
     explicationParts.push(
-      "L'événement s'est bien déroulé sous un ciel partagé : le réussi vient de vous, l'inachevé vient du jour — terminez ce qui reste ouvert dans un jour clair.",
+      "L'événement s'est bien déroulé sous un ciel partagé : le réussi vient de vous, l'inachevé vient du jour. Terminez ce qui reste ouvert dans un jour clair.",
     );
   } else if (deroulement === "contrarie" && verdict === "contrarie") {
     explicationParts.push(
@@ -1349,7 +1361,7 @@ export function evenementPasse(input: {
     );
   } else if (deroulement === "contrarie" && verdict === "porte") {
     explicationParts.push(
-      "Le jour vous portait, et pourtant l'événement s'est contrarié : la difficulté vient alors de la terre, non du ciel — des actes, des mots ou des personnes, et non du moment. Examinez les actes eux-mêmes avant de refaire.",
+      "Le jour vous portait, et pourtant l'événement s'est contrarié : la difficulté vient alors de la terre, non du ciel. Elle vient des actes, des mots ou des personnes, et non du moment. Examinez les actes eux-mêmes avant de refaire.",
     );
   } else if (deroulement === "contrarie" && verdict === "partage") {
     explicationParts.push(
@@ -1357,11 +1369,11 @@ export function evenementPasse(input: {
     );
   } else if (deroulement === "mixte" && verdict === "partage") {
     explicationParts.push(
-      "Le ciel partageait, et l'événement l'a rendu tel : ce qui a réussi portait le jour, ce qui a échoué portait la charge du jour — séparez les deux comptes dans votre journal.",
+      "Le ciel partageait, et l'événement l'a rendu tel : ce qui a réussi portait le jour, ce qui a échoué portait la charge du jour. Séparez les deux comptes dans votre journal.",
     );
   } else if (deroulement === "mixte" && verdict === "porte") {
     explicationParts.push(
-      "Le jour portait, et l'essentiel a suivi : la partie contrariée vient d'un détail d'exécution, non du moment — corrigez le détail et reprenez sans changer de jour.",
+      "Le jour portait, et l'essentiel a suivi : la partie contrariée vient d'un détail d'exécution, non du moment. Corrigez le détail et reprenez sans changer de jour.",
     );
   } else {
     explicationParts.push(
@@ -1374,7 +1386,7 @@ export function evenementPasse(input: {
   const prescriptionParts: string[] = [];
   if (deroulement === "contrarie" || deroulement === "mixte") {
     prescriptionParts.push(
-      "Prescription de délivrance : écrivez ce que l'événement a laissé de lourd, une ligne suffit, puis consignez ce que le jour explique — la charge du jour n'est pas la vôtre à porter.",
+      "Prescription de délivrance : écrivez ce que l'événement a laissé de lourd, une ligne suffit, puis consignez ce que le jour explique. La charge du jour n'est pas la vôtre à porter.",
     );
   } else {
     prescriptionParts.push(
@@ -1389,8 +1401,8 @@ export function evenementPasse(input: {
       jourRetour = reprise.jour;
       prescriptionParts.push(
         reprise.score >= 3
-          ? `Pour reprendre cette affaire, agissez le ${formatDateLong(reprise.jour.dateIso)} : ${reprise.jour.note}`
-          : `Si vous devez reprendre cette affaire malgré tout, le ${formatDateLong(reprise.jour.dateIso)} est le jour le moins défavorable des prochains : ${reprise.jour.note}`,
+          ? `Pour reprendre cette affaire, agissez le ${formatDateLong(reprise.jour.dateIso)}. ${reprise.jour.note}`
+          : `Si vous devez reprendre cette affaire malgré tout, le ${formatDateLong(reprise.jour.dateIso)} est le jour le moins défavorable des prochains. ${reprise.jour.note}`,
       );
     }
   }
@@ -1424,7 +1436,9 @@ export function evenementPasse(input: {
     verdictPicto: verdict === "porte" ? `${P}/stello_verdict_favorable.png` : verdict === "contrarie" ? `${P}/stello_verdict_defavorable.png` : `${P}/stello_verdict_conditionne.png`,
     lecture,
     diagnostic: [
-      `Lecture d'un événement révolu : ${activite ? `${activite.label.toLowerCase()} du ${formatDateLong(input.dateEvenement)}${fin !== input.dateEvenement ? ` au ${formatDateLong(fin)}` : ""}.` : `événement du ${formatDateLong(input.dateEvenement)}${fin !== input.dateEvenement ? ` au ${formatDateLong(fin)}` : ""}.`}`,
+      activite
+        ? `Vous interrogez un événement révolu : votre activité, ${activite.label.toLowerCase()}, du ${formatDateLong(input.dateEvenement)}${fin !== input.dateEvenement ? ` au ${formatDateLong(fin)}` : ""}.`
+        : `Vous interrogez un événement révolu, celui du ${formatDateLong(input.dateEvenement)}${fin !== input.dateEvenement ? ` au ${formatDateLong(fin)}` : ""}.`,
       lecture,
       explicationParts.join(" "),
     ].join(" "),
@@ -1434,11 +1448,11 @@ export function evenementPasse(input: {
     /* Conseil propre au client : l'événement daté, ce que le ciel en disait,
        le jour de reprise quand il y en a un — pas de maxime identique pour tous. */
     conseil: [
-      `Ce que le ciel disait de ${activite ? `votre ${activite.label.toLowerCase()}` : "cet événement"} du ${formatDateLong(input.dateEvenement)} est désormais une leçon à garder${verdict === "contrarie" ? " : ce jour-là n'était pas le bon — ni l'affaire, ni vous" : verdict === "porte" ? " : ce jour portait, retenez-le pour vos prochaines dates" : ""}.`,
+      `Ce que le ciel disait de ${activite ? `votre activité, ${activite.label.toLowerCase()},` : "cet événement"} du ${formatDateLong(input.dateEvenement)} est désormais une leçon à garder${verdict === "contrarie" ? " : ce jour-là n'était pas le bon, ni pour l'affaire ni pour vous" : verdict === "porte" ? " : ce jour portait, retenez-le pour vos prochaines dates" : ""}.`,
       jourRetour
         ? `Si l'affaire doit reprendre, le ${formatDateLong(jourRetour.dateIso)} est le jour où le ciel la servira de nouveau.`
         : "",
-      "Consignez l'événement dans votre journal de vie avec sa date et ce que le ciel disait : ce carnet devient votre calendrier des jours, et chaque nouveau jour se juge plus juste. Le moment a ses pouvoirs, l'acte a les siens — l'un ne remplace pas l'autre.",
+      "Consignez l'événement dans votre journal de vie avec sa date et ce que le ciel disait : ce carnet devient votre calendrier des jours, et chaque nouveau jour se juge plus juste. Le moment a ses pouvoirs, l'acte a les siens : l'un ne remplace pas l'autre.",
     ]
       .filter(Boolean)
       .join(" "),
@@ -1535,12 +1549,12 @@ export function questionDivinatoire(input: {
   const affinite = kNaissance && triadeJour ? affiniteTriades(kNaissance, triadeJour.k) : 0;
   const affinitePhrase =
     affinite === 2
-      ? "le jour de la consultation est le même temps de l'année que votre naissance"
+      ? "Le jour de la consultation est le même temps de l'année que votre naissance."
       : affinite === 1
-        ? "le jour de la consultation est un temps voisin du vôtre, dans la continuité de votre chemin"
+        ? "Le jour de la consultation est un temps voisin du vôtre, dans la continuité de votre chemin."
         : affinite === -2
-          ? "le jour de la consultation est le temps opposé à votre naissance : les choses y pèsent double"
-          : "le jour de la consultation est un temps neutre pour votre naissance";
+          ? "Le jour de la consultation est le temps opposé à votre naissance : les choses y pèsent double."
+          : "Le jour de la consultation est un temps neutre pour votre naissance.";
 
   const score = evaluation.score;
   const verdict: QuestionDivinatoire["verdict"] = score >= 3 ? "favorable" : score >= 0 ? "conditionne" : "defavorable";
@@ -1571,8 +1585,8 @@ export function questionDivinatoire(input: {
       jourRetour = retour.jour;
       prescriptionParts.push(
         retour.score >= 3
-          ? `Revenez porter votre demande le ${formatDateLong(retour.jour.dateIso)} : ${retour.jour.note}`
-          : `Si vous ne pouvez pas attendre au-delà, le ${formatDateLong(retour.jour.dateIso)} est le jour le moins défavorable des prochains : ${retour.jour.note}`,
+          ? `Revenez porter votre demande le ${formatDateLong(retour.jour.dateIso)}. ${retour.jour.note}`
+          : `Si vous ne pouvez pas attendre au-delà, le ${formatDateLong(retour.jour.dateIso)} est le jour le moins défavorable des prochains. ${retour.jour.note}`,
       );
     }
   }
@@ -1580,18 +1594,26 @@ export function questionDivinatoire(input: {
   const diagnosticParts: string[] = [];
   if (decanNaissance && triadeNaissance) {
     diagnosticParts.push(
-      `${decanNaissance.plain} ${capPhrase(triadeNaissance.plain)}.`,
+      `${decanNaissance.plain} ${triadeNaissance.plain}`,
     );
   } else {
     diagnosticParts.push(
       "Vous êtes né un jour à part, hors des trente-six temps de l'année : la réponse se règle surtout sur le ciel du jour et la nature de la question.",
     );
   }
+  if (domaine.key === "autre") {
+    diagnosticParts.push(
+      question
+        ? `Vous portez la question suivante : ${citationQuestion(question)}`
+        : "Vous portez une question générale, qui ne relève d'aucun domaine particulier.",
+    );
+  } else {
+    diagnosticParts.push(
+      `Votre question porte sur le domaine suivant : ${domaine.label.toLowerCase()}.${question ? ` Vous l'avez formulée ainsi : ${citationQuestion(question)}` : ""}`,
+    );
+  }
   diagnosticParts.push(
-    `Votre question porte sur ${domaine.label.toLowerCase()}${question ? ` : « ${question} »` : ""}.`,
-  );
-  diagnosticParts.push(
-    `Aujourd'hui, ${formatDateLong(dateConsultation)}, c'est ${statutPhrasePlain(jourInfo.statut)} ; ${affinitePhrase}.`,
+    `Aujourd'hui, ${formatDateLong(dateConsultation)}, c'est ${statutPhrasePlain(jourInfo.statut)}. ${affinitePhrase}`,
   );
   /* Le verdict se lit dans son bloc dédié et dans la réponse de la
      prescription : le diagnostic ne le répète pas (pas de double emploi). */
@@ -1641,9 +1663,9 @@ export function questionDivinatoire(input: {
        du ciel, le jour de retour quand il y en a un — jamais une maxime
        identique pour tous. */
     conseil: [
-      `Votre demande porte sur ${domaine.label.toLowerCase()}${question ? ` — « ${question} »` : ""} : le ciel y répond ${verdict === "favorable" ? "par un accord clair" : verdict === "defavorable" ? "par un refus pour aujourd'hui, jamais définitif" : "par un oui prudent"}.`,
+      `${domaine.key === "autre" ? `Votre demande est une question générale${question ? ` : ${citationQuestion(question)}` : "."}` : `Votre demande porte sur le domaine suivant : ${domaine.label.toLowerCase()}.${question ? ` Vous l'avez formulée ainsi : ${citationQuestion(question)}` : ""}`} Le ciel y répond ${verdict === "favorable" ? "par un accord clair" : verdict === "defavorable" ? "par un refus pour aujourd'hui, jamais définitif" : "par un oui prudent"}.`,
       jourRetour
-        ? `Reposez la question telle quelle le ${formatDateLong(jourRetour.dateIso)} : quand le ciel dit non, ce n'est jamais définitif — le jour porteur arrive, et la demande se repose sans se forcer.`
+        ? `Reposez la question telle quelle le ${formatDateLong(jourRetour.dateIso)} : quand le ciel dit non, ce n'est jamais définitif. Le jour porteur arrive, et la demande se repose sans se forcer.`
         : "Quand le ciel dit non, ce n'est jamais définitif : le jour porteur arrive, et la demande se repose telle quelle, sans se forcer.",
       "Notez la question avec la date et la réponse du ciel : c'est ainsi que votre journal apprend à lire le ciel pour vous. Le choix final vous appartient toujours.",
     ].join(" "),

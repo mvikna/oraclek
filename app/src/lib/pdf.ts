@@ -2,6 +2,7 @@ import PDFDocument from "pdfkit";
 import fs from "node:fs";
 import path from "node:path";
 import { couperPhrases, formatDate, statusLabel } from "./utils";
+import { momentNaissancePlain, statutNaissancePlain } from "./engines/stellometrie";
 import { domainLabel, systemLabel } from "./constants";
 import { observationSummary } from "./observations";
 import type { ConsultationWithClient } from "./consultation";
@@ -226,20 +227,6 @@ export function generateConsultationPdf(
       const triade = objet(data.triade);
       const phase = objet(data.phase);
       const statut = texte(data.statut);
-      const lunePhrase = (zone: string) =>
-        zone === "croissant"
-          ? "Le temps où les choses prennent racine et où les projets peuvent s'élever."
-          : zone === "premier quartier"
-            ? "Le temps de trancher et de donner une direction claire à ce qui est en route."
-            : zone === "pleine lune"
-              ? "Le temps où tout se voit au grand jour et où les forces sont à leur comble."
-              : "Le temps de laisser partir, de trier et de terminer ce qui est achevé.";
-      const statutPhrase = (s: string) =>
-        s === "faste"
-          ? "Un jour porteur : ce que vous démarrez tient debout."
-          : s === "funeste"
-            ? "Un jour pesant : vous avez appris à traverser les moments lourds et à protéger les vôtres."
-            : "Un jour partagé : vous avez l'art de la mesure et du bon moment.";
 
       if (decan.nom && (!usage || usage === "chemin")) {
         section("VOTRE DÉCAN DE NAISSANCE");
@@ -254,14 +241,14 @@ export function generateConsultationPdf(
         else if (data.periodeNote) listeLisible(texte(data.periodeNote));
         doc.moveDown(0.4);
 
-        section("LE MOMENT DE VOTRE NAISSANCE");
-        puceGras("Lune du jour :", texte(phase.zone));
-        listeLisible(lunePhrase(texte(phase.zone)));
-        doc.moveDown(0.4);
-
         section("LE JOUR DE VOTRE NAISSANCE");
         puceGras("Statut du jour :", statut);
-        listeLisible(statutPhrase(statut));
+        listeLisible(statutNaissancePlain(statut));
+        doc.moveDown(0.4);
+
+        section("LE MOMENT DE VOTRE NAISSANCE");
+        puceGras("Lune du jour :", texte(phase.zone));
+        listeLisible(momentNaissancePlain(texte(phase.zone)));
         doc.moveDown(0.4);
 
         periodesPdf(data.periodes);

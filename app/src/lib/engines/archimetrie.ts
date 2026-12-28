@@ -110,84 +110,84 @@ export const ARCHI_INTENTIONS: (ArchiIntention & { type: string })[] = [
     type: "pyramide",
     key: "marqueur",
     label: "Marqueur mémoriel",
-    note: "une marque qui honore une mémoire — sa base tient dans une cour",
+    note: "Cette marque honore une mémoire et sa base tient dans une cour",
     cotes: { base: 44, hauteur: 28 },
   },
   {
     type: "pyramide",
     key: "dynastie",
     label: "Monument dynastique",
-    note: "il se voit de loin et domine la plaine",
+    note: "Il se voit de loin et domine la plaine",
     cotes: { base: 110, hauteur: 70 },
   },
   {
     type: "pyramide",
     key: "merveille",
     label: "Merveille des générations",
-    note: "à l'échelle des grandes pyramides de Giza — le profil tenu depuis Khéops",
+    note: "Il se tient à l'échelle des grandes pyramides de Giza, avec le profil tenu depuis Khéops",
     cotes: { base: 440, hauteur: 280 },
   },
   {
     type: "obelisque",
     key: "jalon",
     label: "Jalon de porte",
-    note: "une aiguille qui marque la porte et se lit du chemin",
+    note: "Cette aiguille marque la porte et se lit depuis le chemin",
     cotes: { base: 2, hauteur: 20, top: 1.2 },
   },
   {
     type: "obelisque",
     key: "aiguille",
     label: "Aiguille de soleil",
-    note: "la lumière du matin s'y pose — elle se voit du village tout entier",
+    note: "La lumière du matin s'y pose et elle se voit du village tout entier",
     cotes: { base: 3, hauteur: 30, top: 1.8 },
   },
   {
     type: "obelisque",
     key: "signal",
     label: "Signal de capitale",
-    note: "il se dresse au-dessus des toits et signale la ville",
+    note: "Il se dresse au-dessus des toits et signale la ville",
     cotes: { base: 5, hauteur: 50, top: 3 },
   },
   {
     type: "temple",
     key: "sanctuaire",
     label: "Sanctuaire de famille",
-    note: "une salle close pour la famille et ses rites",
+    note: "C'est une salle close pour la famille et ses rites",
     cotes: { longueur: 13, largeur: 8, hauteur: 5 },
   },
   {
     type: "temple",
     key: "communaute",
     label: "Temple de communauté",
-    note: "la communauté y tient ses cultes et ses fêtes",
+    note: "La communauté y tient ses cultes et ses fêtes",
     cotes: { longueur: 34, largeur: 21, hauteur: 13 },
   },
   {
     type: "temple",
     key: "assemblee",
     label: "Grand temple d'assemblée",
-    note: "des salles à la taille des grands temples du Nil",
+    note: "Ses salles ont la taille des grands temples du Nil",
     cotes: { longueur: 89, largeur: 55, hauteur: 34 },
   },
   {
     type: "mur",
     key: "cloture",
     label: "Clôture de parcelle",
-    note: "la parcelle est bornée et fermée",
+    note: "La parcelle est bornée et fermée",
     cotes: { longueur: 60, hauteur: 5, epaisseur: 2 },
   },
   {
     type: "mur",
     key: "enceinte",
     label: "Enceinte sacrée",
-    note: "l'enceinte sépare le sacré du chemin",
+    note: "L'enceinte sépare le sacré du chemin",
     cotes: { longueur: 300, hauteur: 12, epaisseur: 4 },
   },
   {
     type: "mur",
     key: "rempart",
     label: "Rempart protecteur",
-    note: "il protège ce qui est derrière lui — à l'échelle des enceintes royales",
+    note: "Il protège ce qui est derrière lui, à l'échelle des enceintes royales",
     cotes: { longueur: 800, hauteur: 20, epaisseur: 8 },
   },
 ];
@@ -393,19 +393,19 @@ export const ARCHI_LUMIERES = [
   {
     key: "penombre",
     label: "Pénombre sacrée",
-    note: "une lueur de bougie au fond — le mystère garde la salle",
+    note: "Une lueur de bougie éclaire le fond et le mystère garde la salle",
     rapport: 10,
   },
   {
     key: "clarte",
     label: "Clarté mesurée",
-    note: "on lit les gestes sans jamais voir la sortie",
+    note: "On y lit les gestes sans jamais voir la sortie",
     rapport: 7,
   },
   {
     key: "jour",
     label: "Baigné de lumière",
-    note: "la salle tient le plein jour des cours ouvertes",
+    note: "La salle tient le plein jour des cours ouvertes",
     rapport: 4.6,
   },
 ] as const;
@@ -479,7 +479,7 @@ export function constructionArchi(input: {
   const B = (base > 0 ? base : largeur > 0 ? largeur : epaisseur) * COUDEE;
   const assise =
     B > 0
-      ? `la charge peut glisser jusqu'à ${nombreFr(B / 6)} m (${nombreFr(B / 6 / COUDEE)} coudées) du centre sans ouvrir le joint — la règle du tiers central : un tiers de la base`
+      ? `La charge peut glisser jusqu'à ${nombreFr(B / 6)} m (${nombreFr(B / 6 / COUDEE)} coudées) du centre sans ouvrir le joint. C'est la règle du tiers central : un tiers de la base.`
       : null;
 
   /* La lumière du temple : l'ambiance choisie règle la décroissance, la
@@ -490,7 +490,7 @@ export function constructionArchi(input: {
     const L = longueur * COUDEE;
     const lux = luminositeArchi(L0_PLEIN_JOUR, L / lumiereDef.rapport, L);
     eclairement = lux !== null
-      ? `au fond de la salle, à ${nombreFr(L)} m de l'entrée, il reste environ ${Math.round(lux).toLocaleString("fr-FR")} lux — ${lumiereDef.note}`
+      ? `Au fond de la salle, à ${nombreFr(L)} m de l'entrée, il reste environ ${Math.round(lux).toLocaleString("fr-FR")} lux. ${lumiereDef.note}.`
       : null;
   }
 
@@ -499,39 +499,39 @@ export function constructionArchi(input: {
     .join(", ");
 
   const diagnostic = [
-    `Votre intention — ${intention.label} : ${intention.note}.`,
-    `Le tracé qui y répond : ${edifice} en ${materiau.label.toLowerCase()}, ${cotesDites}.`,
+    `Votre intention est la suivante : ${intention.label}. ${intention.note}.`,
+    `Le tracé qui y répond est celui de l'édifice suivant : ${type.label}, en ${materiau.label.toLowerCase()}. Ses cotes sont les suivantes : ${cotesDites}.`,
     vol && masse
-      ? `Le volume s'établit à ${vol.moderne} (${vol.pharaonique}) pour une masse de ${masse} — ${materiau.label.toLowerCase()}.`
+      ? `Le volume s'établit à ${vol.moderne} (${vol.pharaonique}) pour une masse de ${masse} de ${materiau.label.toLowerCase()}.`
       : "",
-    pente ? `La pente se règle à ${pente} — le profil du canon, tenu du premier trait au sommet.` : "",
+    pente ? `La pente se règle à ${pente}. C'est le profil du canon, tenu du premier trait au sommet.` : "",
   ].filter(Boolean).join(" ");
 
   const prescriptions: string[] = [
     type.key === "pyramide" || type.key === "obelisque"
-      ? `Tracé d'abord : la base carrée se tient au cordeau à treize nœuds — segments 3, 4 et 5, l'angle droit se tient seul ; la pente se monte à ${pente ?? "celle du canon"} et se revérifie à chaque étape de la montée.`
-      : `Tracé d'abord : le rectangle se tient au cordeau à treize nœuds — segments 3, 4 et 5, l'angle droit se tient seul${type.key === "temple" ? " ; la longueur tient le rectangle d'or de la largeur (φ ≈ 1,618)" : ""}.`,
-    `Matériau : ${materiau.label} — il porte ${materiau.sigma} en compression, usage ${materiau.usage.toLowerCase()} ; la pierre aime la compression et craint la traction : les joints restent pleins et à vif.`,
-    assise ? `Assise : ${assise}.` : "",
+      ? `Tracé d'abord : la base carrée se tient au cordeau à treize nœuds, segments 3, 4 et 5, où l'angle droit se tient seul. La pente se monte à ${pente ?? "celle du canon"} et se revérifie à chaque étape de la montée.`
+      : `Tracé d'abord : le rectangle se tient au cordeau à treize nœuds, segments 3, 4 et 5, où l'angle droit se tient seul${type.key === "temple" ? ", et la longueur tient le rectangle d'or de la largeur (φ ≈ 1,618)" : ""}.`,
+    `Le matériau retenu est le ${materiau.label.toLowerCase()}. Il porte ${materiau.sigma} en compression et son usage est le suivant : ${materiau.usage.toLowerCase()}. La pierre aime la compression et craint la traction : les joints restent pleins et à vif.`,
+    assise ? `Pour l'assise, ${assise.charAt(0).toLocaleLowerCase("fr") + assise.slice(1)}` : "",
     eclairement
-      ? `Lumière : ${eclairement} — les ouvertures se prévoient avant de fermer la salle.`
+      ? `Pour la lumière, ${eclairement.charAt(0).toLocaleLowerCase("fr") + eclairement.slice(1)} Les ouvertures se prévoient avant de fermer la salle.`
       : "",
   ].filter(Boolean);
 
   /* Conseil propre au client : SON intention, SON matériau, SA lumière —
      avec la conduite des deux mesures qui fait vivre le chantier. */
   const conseilParts: string[] = [
-    `Votre ${edifice} vise ${intention.label.toLowerCase()} : gardez ces cotes au carnet de chantier telles quelles — ce sont elles qui se re-tracent au cordeau à chaque étape, jamais des cotes improvisées.`,
-    `Le carnet tient les deux mesures l'une à côté de l'autre : les mètres pour commander et vérifier aujourd'hui, la mesure du cordeau (la coudée) pour parler aux tailleurs de pierre — les deux lignes se répondent et aucune ne corrige l'autre.`,
+    `Votre ${edifice} vise l'objectif suivant : ${intention.label}. Gardez ces cotes au carnet de chantier telles quelles. Ce sont elles qui se re-tracent au cordeau à chaque étape, jamais des cotes improvisées.`,
+    `Le carnet tient les deux mesures l'une à côté de l'autre : les mètres pour commander et vérifier aujourd'hui, la mesure du cordeau (la coudée) pour parler aux tailleurs de pierre. Les deux lignes se répondent et aucune ne corrige l'autre.`,
   ];
   if (pente) {
     conseilParts.push(
-      `La pente réglée à ${pente} se contrôle au cordeau dès les premières assises : le profil qui dérive se corrige tôt — après dix assises, il ne se corrige plus.`,
+      `La pente réglée à ${pente} se contrôle au cordeau dès les premières assises. Le profil qui dérive se corrige tôt : après dix assises, il ne se corrige plus.`,
     );
   }
   if (eclairement) {
     conseilParts.push(
-      `Votre demande de ${lumiereDef?.label.toLowerCase()} se juge au fond de la salle, pas à la porte : avant de fermer le toit, passez au fond à midi — la lueur que vous y trouvez est celle que vous avez demandée.`,
+      `Votre demande de ${lumiereDef?.label.toLowerCase()} se juge au fond de la salle, pas à la porte. Avant de fermer le toit, passez au fond à midi : la lueur que vous y trouvez est celle que vous avez demandée.`,
     );
   }
   conseilParts.push(

@@ -19,6 +19,7 @@
 import { computeAstralite } from "./astralite";
 import {
   ACTIVITES,
+  avecDe,
   decanForDay,
   moonPhase,
   statutDuJour,
@@ -89,9 +90,9 @@ export const DREAM_SYMBOLS: DreamSymbol[] = [
 ];
 
 export const DREAM_FAMILIES: Record<DreamFamily, { label: string; hint: string }> = {
-  favorable: { label: "Famille favorable", hint: "l'action requise est l'entretien" },
-  defavorable: { label: "Famille défavorable", hint: "l'action requise est la correction" },
-  netjer: { label: "Famille du Netjer", hint: "l'action requise est la reconnaissance et l'action de grâce" },
+  favorable: { label: "Famille favorable", hint: "L'action requise est l'entretien." },
+  defavorable: { label: "Famille défavorable", hint: "L'action requise est la correction." },
+  netjer: { label: "Famille du Netjer", hint: "L'action requise est la reconnaissance et l'action de grâce." },
 };
 
 export type DreamClass = {
@@ -120,7 +121,7 @@ export const DREAM_CLASSES: DreamClass[] = [
     statut: "bruit à noter",
     traitement: "noter, ne pas surinterpréter",
     lisible:
-      "Votre songe est un songe-écho : il reflète surtout votre journée et ce que votre corps a vécu — notez-le, il n'annonce rien de grave.",
+      "Votre songe est un songe-écho : il reflète surtout votre journée et ce que votre corps a vécu. Notez-le, il n'annonce rien de grave.",
   },
   {
     key: "cauchemar",
@@ -224,20 +225,36 @@ export const ONIROMETRIE_SOURCE =
 
 /* ————— Voix du texte ————— */
 
-/** « L'eau claire qui monte — une énergie revient… ; Le feu qui déborde — une charge déborde… » */
+/** Une phrase complète par image : « L'eau claire qui monte » signifie ceci : … */
 function imagesDites(symbols: DreamSymbol[]): string {
-  return symbols.map((symbol) => `${symbol.label} — ${symbol.sens}`).join(" ; ");
+  return symbols
+    .map((symbol) => `« ${symbol.label} » signifie ceci : ${symbol.sens.replace(/\.\s*$/, "")}.`)
+    .join(" ");
 }
 
-/** « L'eau claire qui monte — laissez cette énergie monter… ; … » */
+/** Une phrase complète par geste : pour « L'eau claire qui monte », laissez… */
 function gestesDits(symbols: DreamSymbol[]): string {
-  return symbols.map((symbol) => `${symbol.label} — ${symbol.geste}`).join(" ; ");
+  return symbols
+    .map((symbol) => `Pour « ${symbol.label} », ${symbol.geste.replace(/\.\s*$/, "")}.`)
+    .join(" ");
+}
+
+/** Énumère des libellés entre guillemets : « L'eau trouble », « Le feu qui déborde ». */
+function listeImages(symbols: DreamSymbol[]): string {
+  return symbols.map((symbol) => `« ${symbol.label} »`).join(", ");
 }
 
 function phraseOrientation(lisible: string): string {
   return lisible === "la lecture reste à compléter"
     ? "Aucun symbole n'a été coché dans la table : la lecture reste à compléter."
     : `Dans l'ensemble, votre songe est ${lisible}.`;
+}
+
+/* Cite une question posée par le client en fin de phrase : le point final
+   n'est ajouté que si la question ne se termine pas déjà par un signe. */
+function citationQuestion(question: string): string {
+  const q = question.trim();
+  return `« ${q} »${/[?!.]$/.test(q) ? "" : "."}`;
 }
 
 /* Prescription rituelle structurée d'un songe : chaque pas porte son icône
@@ -253,31 +270,31 @@ function ritesForSonge(
   const rites: RiteStep[] = [];
   if (dreamClassKey === "cauchemar") {
     rites.push(
-      { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "écrire le songe au réveil et ce que vous en avez compris, avant tout autre acte." },
-      { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "vous laver et asperger votre lit et votre chambre d'eau claire." },
-      { picto: "/img/pictos/rit_incantation.png", label: "Annuler", texte: "réciter la formule d'annulation aux quatre côtés du lit, quatre fois par côté." },
-      { picto: "/img/pictos/rit_lampe.png", label: "Garder", texte: "dire la formule de garde au coucher et au réveil ; laisser une lampe allumée une heure, puis l'éteindre." },
-      { picto: "/img/pictos/rit_fil.png", label: "Lier", texte: "porter au poignet une amulette consacrée attachée par un fil ; l'enlever le septième jour." },
+      { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "Écrivez le songe au réveil et ce que vous en avez compris, avant tout autre acte." },
+      { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "Lavez-vous et aspergez votre lit et votre chambre d'eau claire." },
+      { picto: "/img/pictos/rit_incantation.png", label: "Annuler", texte: "Récitez la formule d'annulation aux quatre côtés du lit, quatre fois par côté." },
+      { picto: "/img/pictos/rit_lampe.png", label: "Garder", texte: "Dites la formule de garde au coucher et au réveil. Laissez une lampe allumée une heure, puis éteignez-la." },
+      { picto: "/img/pictos/rit_fil.png", label: "Lier", texte: "Portez au poignet une amulette consacrée attachée par un fil, et retirez-la le septième jour." },
     );
   }
   if (defavorables.length) {
     rites.push(
-      { picto: "/img/pictos/rit_encens.png", label: "Corriger", texte: `désamorcer chaque charge signalée — ${defavorables.map((symbol) => symbol.label).join(" ; ")} — en brûlant un encens et en disant la formule qui la désamorce, une par une.` },
-      { picto: "/img/pictos/rit_libation.png", label: "Rendre", texte: "verser un peu d'eau claire au seuil de la porte pour rendre l'ordre au jour." },
+      { picto: "/img/pictos/rit_encens.png", label: "Corriger", texte: `Désamorcez une à une les charges signalées : ${listeImages(defavorables)}. Brûlez un encens et dites la formule qui désamorce chaque charge, une par une.` },
+      { picto: "/img/pictos/rit_libation.png", label: "Rendre", texte: "Versez un peu d'eau claire au seuil de la porte pour rendre l'ordre au jour." },
     );
   }
   if (favorables.length) {
     rites.push(
-      { picto: "/img/pictos/rit_offrande.png", label: "Entretenir", texte: `retenir ce que la nuit annonce — ${favorables.map((symbol) => symbol.label).join(" ; ")} — et le nourrir : offrande posée sur une natte neuve le même jour.` },
+      { picto: "/img/pictos/rit_offrande.png", label: "Entretenir", texte: `Retenez ce que la nuit annonce : ${listeImages(favorables)}. Nourrissez ces messages par une offrande posée sur une natte neuve le même jour.` },
     );
   }
   if (neutres.length) {
     rites.push(
-      { picto: "/img/pictos/rit_offrande.png", label: "Remercier", texte: `remercier pour les messages reçus — ${neutres.map((symbol) => symbol.label).join(" ; ")} — par une offrande et une parole de remerciement ; rien à corriger.` },
+      { picto: "/img/pictos/rit_offrande.png", label: "Remercier", texte: `Remerciez pour les messages reçus : ${listeImages(neutres)}. Déposez une offrande et dites une parole de remerciement ; il n'y a rien à corriger.` },
     );
   }
   rites.push(
-    { picto: "/img/pictos/rit_natte.png", label: "Clore", texte: "noter ce que vous avez fait ; dans les jours qui suivent, regarder ce qui arrive et ajuster si besoin." },
+    { picto: "/img/pictos/rit_natte.png", label: "Clore", texte: "Notez ce que vous avez fait. Dans les jours qui suivent, regardez ce qui arrive et ajustez si besoin." },
   );
   return rites;
 }
@@ -307,7 +324,7 @@ export function readDream(keys: string[], dreamClassKey: string): DreamReading {
   const diagnostic = [
     dreamClass.lisible,
     phraseOrientation(claire),
-    symbols.length ? `Ce qu'il montre : ${imagesDites(symbols)}.` : "",
+    symbols.length ? `Voici ce que le songe montre. ${imagesDites(symbols)}` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -331,24 +348,21 @@ export function readDream(keys: string[], dreamClassKey: string): DreamReading {
   if (defavorables > 0) {
     prescriptions.push(
       (dreamClass.key === "echo"
-        ? "Si quelque chose déborde vraiment ces derniers jours, reprenez-en la main : "
-        : "Reprenez en main ce qui déborde : ") +
-        gestesDits(symbols.filter((symbol) => symbol.polarity === -1)) +
-        ".",
+        ? "Si quelque chose déborde vraiment ces derniers jours, reprenez-en la main. "
+        : "Reprenez en main ce qui déborde. ") +
+        gestesDits(symbols.filter((symbol) => symbol.polarity === -1)),
     );
   }
   if (favorables > 0) {
     prescriptions.push(
-      "Entretenez ce qui va bien : " +
-        gestesDits(symbols.filter((symbol) => symbol.polarity === 1)) +
-        ".",
+      "Entretenez ce qui va bien. " +
+        gestesDits(symbols.filter((symbol) => symbol.polarity === 1)),
     );
   }
   if (neutres > 0) {
     prescriptions.push(
-      "Remerciez pour les messages reçus : " +
-        gestesDits(symbols.filter((symbol) => symbol.polarity === 0)) +
-        ".",
+      "Remerciez pour les messages reçus. " +
+        gestesDits(symbols.filter((symbol) => symbol.polarity === 0)),
     );
   }
 
@@ -356,8 +370,8 @@ export function readDream(keys: string[], dreamClassKey: string): DreamReading {
      selon ce qui a été montré — jamais une maxime identique pour tous. */
   const conseil = [
     symbols.length
-      ? `Ce que votre nuit a montré — ${symbols.slice(0, 3).map((symbol) => symbol.label.toLowerCase()).join(", ")}${symbols.length > 3 ? ", et ce qui les accompagne" : ""} — parle de vos jours présents, jamais d'un destin arrêté.`
-      : "Ce que votre nuit a montré parle de vos jours présents, jamais d'un destin arrêté.",
+      ? `Ce que votre nuit a montré, à savoir ${symbols.slice(0, 3).map((symbol) => symbol.label.toLowerCase()).join(", ")}${symbols.length > 3 ? " et les images qui les accompagnent" : ""}, parle de vos jours présents et jamais d'un destin arrêté.`
+      : "Ce que votre nuit a montré parle de vos jours présents et jamais d'un destin arrêté.",
     defavorables > 0
       ? "Commencez dès ce soir par les gestes de correction indiqués ci-dessus, sans attendre que la charge grossisse."
       : favorables > 0
@@ -447,7 +461,7 @@ function jourOniro(dateIso: string, objet: string): { jour: JourOniro; score: nu
         picto: "/img/pictos/decan_epagomene.png",
         statut: "névralgique",
         lune: luneDe(phase.zone),
-        note: `Jour à part, hors des trente-six temps de l'année : gardez-le pour les rites et les bilans ; n'y engagez pas ${objet}.`,
+        note: `C'est un jour à part, hors des trente-six temps de l'année : gardez-le pour les rites et les bilans, et n'y engagez pas ${objet}.`,
       },
     };
   }
@@ -463,7 +477,7 @@ function jourOniro(dateIso: string, objet: string): { jour: JourOniro; score: nu
       picto: decan.picto,
       statut,
       lune,
-      note: `${statutPhrasePlain(statut)} ; le ciel de cette nuit porte ${decan.vie.split(":")[0].replace(/^une période/, "un temps")}.`,
+      note: `C'est ${statutPhrasePlain(statut)}. Le ciel de cette nuit parle ${avecDe(decan.influenceTexte)}.`,
     },
   };
 }
@@ -494,10 +508,10 @@ export type DreamAncien = {
 };
 
 export const ONIRO_SUITES: { key: DreamAncien["suites"]; label: string }[] = [
-  { key: "conforme", label: "Les suites portent le songe — ce que la nuit disait s'est posé" },
-  { key: "contrarie", label: "Les suites vont contre le songe — il s'est déroulé autrement" },
-  { key: "mixte", label: "Une partie s'est accomplie, l'autre non" },
-  { key: "inconnu", label: "Lecture à froid — les suites ne sont pas dites" },
+  { key: "conforme", label: "Les suites portent le songe. Ce que la nuit disait s'est réalisé." },
+  { key: "contrarie", label: "Les suites vont contre le songe. Les choses se sont déroulées autrement." },
+  { key: "mixte", label: "Une partie s'est accomplie, l'autre non." },
+  { key: "inconnu", label: "Lecture à froid. Les suites ne sont pas dites." },
 ];
 
 /** Relecture d'un songe ancien : ce que la nuit portait, ce que les jours en
@@ -524,7 +538,7 @@ export function readDreamAncien(input: {
       entite: decan.entite,
       picto: decan.picto,
       statut,
-      note: `Cette nuit-là était sous le signe de ${decan.nom} (${decan.influenceTexte.toLowerCase()}), gardée par ${decan.entite} : ${statut === "faste" ? "une nuit favorable." : statut === "funeste" ? "une nuit lourde à passer." : "une nuit à prendre avec réserve."}`,
+      note: `Cette nuit-là, le ciel parlait ${avecDe(decan.influenceTexte)} et elle était gardée par ${decan.entite}. ${statut === "faste" ? "C'était une nuit favorable." : statut === "funeste" ? "C'était une nuit lourde à passer." : "C'était une nuit à prendre avec réserve."}`,
     };
   } else {
     cielNuit = {
@@ -532,7 +546,7 @@ export function readDreamAncien(input: {
       entite: "—",
       picto: "/img/pictos/decan_epagomene.png",
       statut: "névralgique",
-      note: `Cette nuit-là tombait sur un jour à part, au bord de l'année (${astro.jourEpagomene ?? "hors des 36 décans"}) : une nuit de rites et de bilans.`,
+      note: "Cette nuit-là tombait sur un jour à part, au bord de l'année. C'était une nuit de rites et de bilans.",
     };
   }
 
@@ -543,7 +557,7 @@ export function readDreamAncien(input: {
   if (suites === "inconnu") {
     verdict = {
       key: "a_verifier",
-      label: "Lecture à froid — la règle reste à vérifier par les suites",
+      label: "La règle reste à vérifier par les suites.",
       picto: "/img/pictos/qmark.png",
       phrase:
         "On relit ce songe sans savoir ce qui s'est passé ensuite : gardez cette lecture et vérifiez-la dès que vous connaîtrez la suite.",
@@ -551,7 +565,7 @@ export function readDreamAncien(input: {
   } else if (suites === "conforme" && portee === "porte") {
     verdict = {
       key: "verifiee",
-      label: "La règle du songe est vérifiée — la nuit avait raison",
+      label: "La règle du songe est vérifiée. La nuit avait raison.",
       picto: "/img/pictos/stello_verdict_favorable.png",
       phrase:
         "Ce que la nuit annonçait s'est réalisé : votre songe avait vu juste. Continuez d'entretenir ce qui va bien et remerciez pour la réponse reçue.",
@@ -559,15 +573,15 @@ export function readDreamAncien(input: {
   } else if (suites === "conforme" && portee === "charge") {
     verdict = {
       key: "charge",
-      label: "La charge annoncée s'est posée — l'annulation n'avait pas été faite",
+      label: "La charge annoncée s'est réalisée. L'annulation n'avait pas été faite.",
       picto: "/img/pictos/stello_verdict_defavorable.png",
       phrase:
-        "Votre songe vous avait averti et la difficulté s'est quand même produite : l'annulation et la correction restent à faire — faites-les maintenant, même tard, puis gardez vos nuits.",
+        "Votre songe vous avait averti et la difficulté s'est quand même produite : l'annulation et la correction restent à faire. Faites-les maintenant, même tard, puis gardez vos nuits.",
     };
   } else if (suites === "conforme") {
     verdict = {
       key: "verifiee",
-      label: "La règle du songe est vérifiée — la nuit avait raison",
+      label: "La règle du songe est vérifiée. La nuit avait raison.",
       picto: "/img/pictos/stello_verdict_favorable.png",
       phrase:
         "Ce songe neutre s'est passé sans difficulté : notez la correspondance et remerciez, sans y chercher plus.",
@@ -575,7 +589,7 @@ export function readDreamAncien(input: {
   } else if (suites === "contrarie" && portee === "charge") {
     verdict = {
       key: "verifiee",
-      label: "La règle du songe est vérifiée — la charge a été corrigée",
+      label: "La règle du songe est vérifiée. La charge a été corrigée.",
       picto: "/img/pictos/stello_verdict_favorable.png",
       phrase:
         "La nuit annonçait une difficulté et elle ne s'est pas produite : la correction que vous avez faite a porté. Notez ce que vous avez fait, c'est la bonne conduite à retenir.",
@@ -583,7 +597,7 @@ export function readDreamAncien(input: {
   } else if (suites === "contrarie") {
     verdict = {
       key: "dementie",
-      label: "Les suites démentent la règle — corriger la règle, pas le dormeur",
+      label: "Les suites démentent la règle. Il faut corriger la règle, pas le dormeur.",
       picto: "/img/pictos/stello_verdict_conditionne.png",
       phrase:
         "Ce que la nuit annonçait ne s'est pas produit : regardez si quelque chose a été négligé dans ce qui avait été conseillé ; si tout a été fait et que rien n'est venu, corrigez votre façon de lire ce songe et notez-la.",
@@ -591,7 +605,7 @@ export function readDreamAncien(input: {
   } else {
     verdict = {
       key: "dementie",
-      label: "Règle partagée — une partie s'est accomplie, l'autre non",
+      label: "Une partie du songe s'est accomplie, l'autre non.",
       picto: "/img/pictos/stello_verdict_conditionne.png",
       phrase:
         "Une partie du songe s'est réalisée, l'autre non : séparez ce qui s'est accompli de ce qui reste à faire, et remerciez pour la part accomplie.",
@@ -601,39 +615,39 @@ export function readDreamAncien(input: {
   const rites: RiteStep[] = [];
   if (verdict.key === "charge") {
     rites.push(
-      { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "vous laver et laver votre espace avant toute chose : la difficulté s'est posée, on la retire d'abord." },
-      { picto: "/img/pictos/rit_incantation.png", label: "Annuler", texte: "réciter la formule d'annulation aux quatre côtés du lit, quatre fois par côté, même tard." },
-      { picto: "/img/pictos/rit_lampe.png", label: "Garder", texte: "dire la formule de garde au coucher et au réveil pendant sept nuits." },
+      { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "Lavez-vous et lavez votre espace avant toute chose : la difficulté s'est posée, on la retire d'abord." },
+      { picto: "/img/pictos/rit_incantation.png", label: "Annuler", texte: "Récitez la formule d'annulation aux quatre côtés du lit, quatre fois par côté, même si vous vous y prenez tard." },
+      { picto: "/img/pictos/rit_lampe.png", label: "Garder", texte: "Dites la formule de garde au coucher et au réveil pendant sept nuits." },
     );
   } else if (verdict.key === "verifiee") {
     rites.push(
-      { picto: "/img/pictos/rit_offrande.png", label: "Remercier", texte: "poser une offrande sur une natte neuve pour la nuit qui a parlé juste — remercier avant de demander." },
-      { picto: "/img/pictos/rit_libation.png", label: "Verser l'eau", texte: "verser l'eau claire en un filet continu pour marquer la correspondance." },
+      { picto: "/img/pictos/rit_offrande.png", label: "Remercier", texte: "Posez une offrande sur une natte neuve pour remercier la nuit qui a parlé juste. Remerciez avant de demander." },
+      { picto: "/img/pictos/rit_libation.png", label: "Verser l'eau", texte: "Versez l'eau claire en un filet continu pour marquer la correspondance." },
     );
   } else if (verdict.key === "dementie") {
     rites.push(
-      { picto: "/img/pictos/rit_natte.png", label: "Reprendre", texte: "rouvrir la page de ce songe : noter ce qui s'est accompli, ce qui reste à faire et la correction de votre lecture." },
-      { picto: "/img/pictos/rit_encens.png", label: "Purger", texte: "brûler un encens court sur la page rouverte pour marquer la correction." },
+      { picto: "/img/pictos/rit_natte.png", label: "Reprendre", texte: "Rouvrez la page de ce songe : notez ce qui s'est accompli, ce qui reste à faire et la correction de votre lecture." },
+      { picto: "/img/pictos/rit_encens.png", label: "Purger", texte: "Brûlez un encens court sur la page rouverte pour marquer la correction." },
     );
   } else {
     rites.push(
-      { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "noter cette relecture avec sa date ; la vérification suivra ce qui se passera." },
+      { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "Notez cette relecture avec sa date. La vérification suivra ce qui se passera." },
     );
   }
   if (base.defavorables > 0 && verdict.key !== "charge") {
     rites.push(
-      { picto: "/img/pictos/rit_encens.png", label: "Corriger", texte: `les difficultés signalées par ce songe se corrigent encore : ${base.symbols.filter((symbol) => symbol.polarity === -1).map((symbol) => symbol.label).join(" ; ")}.` },
+      { picto: "/img/pictos/rit_encens.png", label: "Corriger", texte: `Corrigez aussi les difficultés signalées par ce songe : ${listeImages(base.symbols.filter((symbol) => symbol.polarity === -1))}.` },
     );
   }
 
   const diagnostic = [
     `Vous avez fait ce songe la nuit du ${formatDate(input.dateSonge)}. ${cielNuit?.note ?? ""}`,
     phraseOrientation(base.orientationClaire),
-    base.symbols.length ? `Ce qu'il montrait : ${imagesDites(base.symbols)}.` : "",
+    base.symbols.length ? `Voici ce que le songe montrait. ${imagesDites(base.symbols)}` : "",
     /* Le verdict se résume ici d'une ligne : la phrase complète se lit dans
        le bloc « Verdict de la relecture » et la conduite à la prescription —
        pas de re-citation (pas de double emploi). */
-    `Relecture : ${verdict.label.toLowerCase()}.`,
+    `Voici le verdict de cette relecture. ${verdict.label}`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -671,7 +685,7 @@ export function readDreamAncien(input: {
       suites === "conforme" && verdict.key === "verifiee"
         ? "Ce que la vie a confirmé devient votre règle : gardez cette lecture telle quelle pour relire les nuits à venir."
         : suites === "conforme" && verdict.key === "charge"
-          ? "La nuit avait averti et la difficulté est venue : faites maintenant l'annulation et la correction, même tard — puis gardez vos nuits."
+          ? "La nuit avait averti et la difficulté est venue : faites maintenant l'annulation et la correction, même tard. Puis gardez vos nuits."
           : suites === "contrarie" && verdict.key === "verifiee"
             ? "La correction que vous aviez faite a porté : notez-la, c'est la bonne conduite pour les prochains songes de charge."
             : suites === "contrarie"
@@ -742,39 +756,39 @@ export function conseilOnirographique(input: {
     verdict = "differe";
     verdictLabel =
       input.dreamClassKey === "cauchemar"
-        ? "Attendez — la nuit a été attaquée : rien ne s'engage avant l'annulation"
-        : "Attendez — votre songe porte une difficulté contre cette action";
+        ? "Attendez. La nuit a été attaquée : rien ne s'engage avant l'annulation."
+        : "Attendez. Votre songe porte une difficulté contre cette action.";
     verdictPicto = "/img/pictos/stello_verdict_defavorable.png";
   } else if (base.indice >= 0.15 && meilleur.jour.statut !== "funeste") {
     verdict = "aller";
-    verdictLabel = "Allez — votre songe porte l'action et le jour visé ne s'y oppose pas";
+    verdictLabel = "Allez. Votre songe porte l'action et le jour visé ne s'y oppose pas.";
     verdictPicto = "/img/pictos/stello_verdict_favorable.png";
   } else if (base.indice >= 0.15) {
     verdict = "conditionne";
-    verdictLabel = "Allez, mais pas ce jour-là — votre songe porte, le jour visé ne porte pas";
+    verdictLabel = "Allez, mais pas ce jour-là. Votre songe porte, mais le jour visé ne porte pas.";
     verdictPicto = "/img/pictos/stello_verdict_conditionne.png";
   } else {
     verdict = "conditionne";
-    verdictLabel = "Allez sous conditions — après le rite d'entretien et sur le jour porteur";
+    verdictLabel = "Allez sous conditions. Faites d'abord le rite d'entretien, puis agissez sur le jour porteur.";
     verdictPicto = "/img/pictos/stello_verdict_conditionne.png";
   }
 
   const rites: RiteStep[] = [];
   if (verdict === "differe") {
     rites.push(
-      { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "vous laver et laver votre espace avant toute décision." },
-      { picto: "/img/pictos/rit_incantation.png", label: "Annuler", texte: "réciter la formule d'annulation aux quatre côtés du lit." },
-      { picto: "/img/pictos/rit_natte.png", label: "Reposer la question", texte: "noter, puis redemander au songe une seule question claire : « puis-je faire cela ? » — la nuit répondra." },
+      { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "Lavez-vous et lavez votre espace avant toute décision." },
+      { picto: "/img/pictos/rit_incantation.png", label: "Annuler", texte: "Récitez la formule d'annulation aux quatre côtés du lit." },
+      { picto: "/img/pictos/rit_natte.png", label: "Reposer la question", texte: "Notez le songe, puis reposez au songe une seule question claire : « Puis-je faire cela ? ». La nuit répondra." },
     );
   } else {
     if (base.defavorables > 0) {
       rites.push(
-        { picto: "/img/pictos/rit_encens.png", label: "Corriger avant", texte: `désamorcer les difficultés signalées avant d'agir : ${base.symbols.filter((symbol) => symbol.polarity === -1).map((symbol) => symbol.label).join(" ; ")}.` },
+        { picto: "/img/pictos/rit_encens.png", label: "Corriger avant", texte: `Désamorcez les difficultés signalées avant d'agir : ${listeImages(base.symbols.filter((symbol) => symbol.polarity === -1))}.` },
       );
     }
     rites.push(
-      { picto: "/img/pictos/rit_offrande.png", label: "Entretenir", texte: "poser une offrande sur une natte neuve le matin de l'action : la nuit qui vous porte est remerciée avant de servir." },
-      { picto: "/img/pictos/rit_fil.png", label: "Porter", texte: "porter au poignet une amulette attachée par un fil le jour de l'action ; l'enlever le soir." },
+      { picto: "/img/pictos/rit_offrande.png", label: "Entretenir", texte: "Posez une offrande sur une natte neuve le matin de l'action, pour remercier la nuit qui vous porte avant qu'elle ne serve." },
+      { picto: "/img/pictos/rit_fil.png", label: "Porter", texte: "Portez au poignet une amulette attachée par un fil le jour de l'action, puis retirez-la le soir." },
     );
   }
 
@@ -782,17 +796,17 @@ export function conseilOnirographique(input: {
      ne le répète pas — pas de double emploi. */
   const diagnostic = [
     `Vous avez fait ce songe avant d'envisager ${objet}. ${phraseOrientation(base.orientationClaire)}`,
-    base.symbols.length ? `Ce qu'il montrait : ${imagesDites(base.symbols)}.` : "",
+    base.symbols.length ? `Voici ce que le songe montrait. ${imagesDites(base.symbols)}` : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   const prescription = [
     verdict === "differe"
-      ? "N'engagez rien aujourd'hui : ni dépense, ni signature, ni départ. Aucun jour ne se fixe tant que la difficulté n'est pas annulée — faites le rite, reposez la question au songe, puis choisissez la date."
+      ? "N'engagez rien aujourd'hui : ni dépense, ni signature, ni départ. Aucun jour ne se fixe tant que la difficulté n'est pas annulée. Faites le rite, reposez la question au songe, puis choisissez la date."
       : verdict === "aller"
-        ? `Allez : faites ce que vous aviez prévu le ${formatDate(meilleur.jour.dateIso)}${meilleur.jour.statut === "faste" ? ` — ${meilleur.jour.note}` : ""}, de préférence le matin, et notez chaque pas au fur et à mesure.`
-        : `Faites d'abord le rite, puis l'action le ${formatDate(meilleur.jour.dateIso)} — jamais l'action avant le rite.${meilleur.jour.statut !== "faste" ? " Aucun jour vraiment clair dans la période : ce jour-là est le moins défavorable, ou cherchez plus clair." : ""}`,
+        ? `Allez : faites ce que vous aviez prévu le ${formatDate(meilleur.jour.dateIso)}, de préférence le matin, et notez chaque pas au fur et à mesure.${meilleur.jour.statut === "faste" ? ` ${meilleur.jour.note}` : ""}`
+        : `Faites d'abord le rite, puis l'action le ${formatDate(meilleur.jour.dateIso)} : jamais l'action avant le rite. ${meilleur.jour.note}${meilleur.jour.statut !== "faste" ? " Aucun jour vraiment clair dans la période : ce jour-là est le moins défavorable, ou cherchez plus clair." : ""}`,
   ].join(" ");
 
   return {
@@ -821,10 +835,10 @@ export function conseilOnirographique(input: {
        et la conduite de vérification après l'acte. */
     conseil:
       verdict === "differe"
-        ? `Votre songe s'oppose à ${objet} pour l'instant : ce n'est pas un refus définitif — après le rite d'annulation, reposez au songe une seule question claire (« puis-je faire cela ? »), et la date viendra d'elle-même. Si la difficulté revient deux nuits, refaites le rite et parlez-en à votre praticien.`
+        ? `Votre songe s'oppose à ${objet} pour l'instant, mais ce n'est pas un refus définitif. Après le rite d'annulation, reposez au songe une seule question claire, « Puis-je faire cela ? », et la date viendra d'elle-même. Si la difficulté revient deux nuits de suite, refaites le rite et parlez-en à votre praticien.`
         : verdict === "aller"
-          ? `Votre songe porte ${objet} : après l'acte, regardez ce qui arrive — si le résultat confirme le songe, gardez cette lecture comme repère ; sinon, corrigez votre façon de lire et notez-la. Choisissez toujours un jour clair, jamais un jour lourd : pour ${objet}, la date fait partie du songe.`
-          : `Le songe porte, le jour demande la prudence : rite d'abord, acte ensuite — et après l'acte, notez ce qui arrive pour savoir si la lecture se tient. Choisissez toujours un jour clair, jamais un jour lourd : pour ${objet}, la date fait partie du songe.`,
+          ? `Votre songe porte ${objet}. Après l'acte, regardez ce qui arrive : si le résultat confirme le songe, gardez cette lecture comme repère ; sinon, corrigez votre façon de lire et notez-la. Choisissez toujours un jour clair, jamais un jour lourd, car pour ${objet} la date fait partie du songe.`
+          : `Le songe porte, mais le jour demande la prudence : faites le rite d'abord et l'acte ensuite. Après l'acte, notez ce qui arrive pour savoir si la lecture se tient. Choisissez toujours un jour clair, jamais un jour lourd, car pour ${objet} la date fait partie du songe.`,
     source: ONIROMETRIE_SOURCE,
   };
 }
@@ -873,23 +887,23 @@ export function questionOnirographique(input: {
   let verdictPicto: string;
   if (input.dreamClassKey === "cauchemar") {
     verdict = "defavorable";
-    verdictLabel = "Non pour aujourd'hui — la nuit a été attaquée au lieu de répondre";
+    verdictLabel = "Non pour aujourd'hui. La nuit a été attaquée au lieu de répondre.";
     verdictPicto = "/img/pictos/stello_verdict_defavorable.png";
   } else if (input.dreamClassKey === "echo") {
     verdict = "attente";
-    verdictLabel = "Le songe répond du jour écoulé, pas de la question — reposez-la ce soir";
+    verdictLabel = "Le songe répond du jour écoulé, pas de la question. Reposez-la ce soir.";
     verdictPicto = "/img/pictos/qmark.png";
   } else if (base.indice >= 0.15) {
     verdict = "favorable";
-    verdictLabel = "Oui — votre songe porte votre demande";
+    verdictLabel = "Oui. Votre songe porte votre demande.";
     verdictPicto = "/img/pictos/stello_verdict_favorable.png";
   } else if (base.indice > -0.15) {
     verdict = "conditionne";
-    verdictLabel = "Oui sous conditions — avancez, mais après les corrections";
+    verdictLabel = "Oui sous conditions. Avancez, mais après les corrections.";
     verdictPicto = "/img/pictos/stello_verdict_conditionne.png";
   } else {
     verdict = "defavorable";
-    verdictLabel = "Non pour aujourd'hui — votre songe porte une difficulté";
+    verdictLabel = "Non pour aujourd'hui. Votre songe porte une difficulté.";
     verdictPicto = "/img/pictos/stello_verdict_defavorable.png";
   }
 
@@ -909,43 +923,46 @@ export function questionOnirographique(input: {
 
   const reponse =
     verdict === "favorable"
-      ? `Oui — votre songe est favorable à ${objet} : il est ${base.orientationClaire}. ${theme.note} Remerciez d'abord, puis avancez, et notez chaque pas au fur et à mesure.`
+      ? `Oui. Votre songe est favorable à ${objet}. ${phraseOrientation(base.orientationClaire)} ${theme.note} Remerciez d'abord, puis avancez, et notez chaque pas au fur et à mesure.`
       : verdict === "conditionne"
-        ? `Oui sous conditions — votre songe ne s'oppose pas à ${objet}, mais demande des corrections d'abord : ${theme.note} Traitez les difficultés signalées, puis avancez sur un jour favorable.`
+        ? `Oui sous conditions. Votre songe ne s'oppose pas à ${objet}, mais il demande des corrections d'abord. ${theme.note} Traitez les difficultés signalées, puis avancez sur un jour favorable.`
         : verdict === "defavorable"
-          ? `Non pour aujourd'hui — votre songe porte une difficulté contre ${objet} : ${theme.note} Faites l'annulation, attendez le jour indiqué, puis reposez la question au songe.`
-          : `Le songe reçu est un songe-écho : il parle de votre journée, pas de ${objet}. Votre question reste entière — notez-la, et reposez-la ce soir, une seule question avant de dormir.`;
+          ? `Non pour aujourd'hui. Votre songe porte une difficulté contre ${objet}. ${theme.note} Faites l'annulation, attendez le jour indiqué, puis reposez la question au songe.`
+          : `Le songe reçu est un songe-écho : il parle de votre journée, pas de ${objet}. Votre question reste entière : notez-la, et reposez-la ce soir, une seule question avant de dormir.`;
 
   const rites: RiteStep[] = [];
   if (verdict === "favorable") {
     rites.push(
-      { picto: "/img/pictos/rit_offrande.png", label: "Remercier", texte: "poser une offrande sur une natte neuve au matin pour la réponse reçue — remercier avant d'agir." },
-      { picto: "/img/pictos/rit_libation.png", label: "Verser l'eau", texte: "verser l'eau claire en un filet continu, puis agir le jour même ou le jour favorable suivant." },
+      { picto: "/img/pictos/rit_offrande.png", label: "Remercier", texte: "Posez une offrande sur une natte neuve au matin pour la réponse reçue. Remerciez avant d'agir." },
+      { picto: "/img/pictos/rit_libation.png", label: "Verser l'eau", texte: "Versez l'eau claire en un filet continu, puis agissez le jour même ou le jour favorable suivant." },
     );
   } else if (verdict === "conditionne") {
+    const difficultes = base.symbols.filter((symbol) => symbol.polarity === -1);
     rites.push(
-      { picto: "/img/pictos/rit_encens.png", label: "Corriger", texte: `traiter les difficultés signalées avant d'avancer : ${base.symbols.filter((symbol) => symbol.polarity === -1).map((symbol) => symbol.label).join(" ; ") || "brûler un encens court sur le seuil"}.` },
-      { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "noter la question, la réponse et les conditions posées." },
+      { picto: "/img/pictos/rit_encens.png", label: "Corriger", texte: difficultes.length ? `Traitez les difficultés signalées avant d'avancer : ${listeImages(difficultes)}.` : "Brûlez un encens court sur le seuil avant d'avancer." },
+      { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "Notez la question, la réponse et les conditions posées." },
     );
   } else if (verdict === "defavorable") {
     rites.push(
-      { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "vous laver et laver votre espace : la difficulté qui attaque se retire d'abord." },
-      { picto: "/img/pictos/rit_incantation.png", label: "Annuler", texte: "réciter la formule d'annulation aux quatre côtés du lit, quatre fois par côté." },
-      { picto: "/img/pictos/rit_lampe.png", label: "Reposer la question", texte: `au jour indiqué${jourRetour ? ` — le ${formatDate(jourRetour.dateIso)} —` : " "}, reposez la question, une seule, avant de dormir.` },
+      { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "Lavez-vous et lavez votre espace : la difficulté qui attaque se retire d'abord." },
+      { picto: "/img/pictos/rit_incantation.png", label: "Annuler", texte: "Récitez la formule d'annulation aux quatre côtés du lit, quatre fois par côté." },
+      { picto: "/img/pictos/rit_lampe.png", label: "Reposer la question", texte: `Reposez la question, une seule, avant de dormir${jourRetour ? `, au jour indiqué : le ${formatDate(jourRetour.dateIso)}` : ""}.` },
     );
   } else {
     rites.push(
-      { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "noter le songe-écho sans y chercher plus." },
-      { picto: "/img/pictos/rit_lampe.png", label: "Reposer la question", texte: `ce soir${jourRetour ? ` — ou le ${formatDate(jourRetour.dateIso)} —` : " "}, reposez la question au moment du coucher, une seule question avant de dormir.` },
+      { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "Notez le songe-écho sans y chercher plus." },
+      { picto: "/img/pictos/rit_lampe.png", label: "Reposer la question", texte: `Reposez la question au moment du coucher, une seule question avant de dormir${jourRetour ? `, de préférence le ${formatDate(jourRetour.dateIso)}` : ", dès ce soir"}.` },
     );
   }
 
   /* La réponse se lit dans son bloc dédié (« Réponse du songe ») : le
      diagnostic ne la re-cite pas — pas de double emploi. */
   const diagnostic = [
-    `Vous avez posé cette question au songe (${theme.label})${input.question?.trim() ? ` : « ${input.question.trim()} »` : ""}.`,
+    input.question?.trim()
+      ? `Vous avez posé au songe une question sur le domaine suivant : ${theme.label.toLowerCase()}. Vous l'avez formulée ainsi : ${citationQuestion(input.question)}`
+      : `Vous avez posé au songe une question sur le domaine suivant : ${theme.label.toLowerCase()}.`,
     phraseOrientation(base.orientationClaire),
-    base.symbols.length ? `Ce que le songe a montré : ${imagesDites(base.symbols)}.` : "",
+    base.symbols.length ? `Voici ce que le songe a montré. ${imagesDites(base.symbols)}` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -985,8 +1002,8 @@ export function questionOnirographique(input: {
        verdict du songe et la conduite de reprise selon la réponse. */
     conseil: [
       input.question?.trim()
-        ? `Votre question — « ${input.question.trim()} » — reste notée avec la réponse du songe${verdict === "attente" ? " : reposez-la ce soir, une seule question avant de dormir" : verdict === "defavorable" ? " : reposez-la telle quelle au jour indiqué, sans la reformuler ni la forcer" : verdict === "conditionne" ? " : faites d'abord les corrections demandées, puis avancez" : ""}.`
-        : `Votre demande (${theme.label.toLowerCase()}) reste notée avec la réponse du songe${verdict === "attente" ? " : reposez-la ce soir, une seule question avant de dormir" : verdict === "defavorable" ? " : reposez-la telle quelle au jour indiqué, sans la reformuler ni la forcer" : verdict === "conditionne" ? " : faites d'abord les corrections demandées, puis avancez" : ""}.`,
+        ? `Votre question, « ${input.question.trim()} », reste notée avec la réponse du songe.${verdict === "attente" ? " Reposez-la ce soir, une seule question avant de dormir." : verdict === "defavorable" ? " Reposez-la telle quelle au jour indiqué, sans la reformuler ni la forcer." : verdict === "conditionne" ? " Faites d'abord les corrections demandées, puis avancez." : ""}`
+        : `Votre demande sur le domaine suivant reste notée avec la réponse du songe : ${theme.label.toLowerCase()}.${verdict === "attente" ? " Reposez-la ce soir, une seule question avant de dormir." : verdict === "defavorable" ? " Reposez-la telle quelle au jour indiqué, sans la reformuler ni la forcer." : verdict === "conditionne" ? " Faites d'abord les corrections demandées, puis avancez." : ""}`,
       "Posez une seule question par nuit, avant de dormir, et notez le songe au réveil : le songe répond ou se tait, il ne se force pas. Si la même question revient trois nuits sans réponse claire, portez-la à votre praticien en séance plutôt qu'au songe.",
     ].join(" "),
     source: ONIROMETRIE_SOURCE,

@@ -1,14 +1,12 @@
 import { BookOpen, CalendarDays, ClipboardList, Users } from "lucide-react";
-import { DomainCard } from "@/components/dashboard/domain-card";
+import { DomainChooser } from "@/components/consult/domain-chooser";
 import { Card, CardContent } from "@/components/ui/card";
-import { CONSULT_GROUPS, systemCardLabel } from "@/lib/constants";
 import { countAppointments, countClients } from "@/lib/clients";
-import { livrePourActivite } from "@/lib/livres";
 import { countSaved } from "@/lib/consultation";
 import { countKnowledge } from "@/lib/knowledge";
 
-/* Tableau de bord : les statistiques de l'activité, puis l'accès direct aux
-   quatre domaines de consultation — rien d'autre. */
+/* Tableau de bord : les statistiques de l'activité, puis le bloc des domaines
+   de consultation partagé avec /consult (mêmes textes et même grille). */
 export function Dashboard() {
   const clients = countClients();
   const consultations = countSaved();
@@ -43,24 +41,7 @@ export function Dashboard() {
         })}
       </div>
 
-      <section className="space-y-3">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {Object.entries(CONSULT_GROUPS).map(([key, group]) => (
-            <DomainCard
-              key={key}
-              href={`/consult/${key}`}
-              title={group.label}
-              description={group.description}
-              systems={group.systems.map(systemCardLabel).join(" · ")}
-              symbol={group.symbol}
-              image={group.image}
-              pattern={group.pattern}
-              accent={group.accent}
-              livre={livrePourActivite(key)}
-            />
-          ))}
-        </div>
-      </section>
+      <DomainChooser />
     </div>
   );
 }

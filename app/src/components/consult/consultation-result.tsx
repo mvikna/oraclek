@@ -13,7 +13,7 @@ import { DreamMotifCard } from "@/components/consult/config-visuals";
 import {
   type MedFicheJson,
 } from "@/components/consult/med-fiche";
-import { ACTIVITE_PICTOS, MOON_PICTOS, statutTitrePlain, type Rituel } from "@/lib/engines/stellometrie";
+import { ACTIVITE_PICTOS, MOON_PICTOS, momentNaissancePlain, statutNaissancePlain, statutTitrePlain, type Rituel } from "@/lib/engines/stellometrie";
 import type { RiteStep } from "@/lib/engines/onirometrie";
 import { statusLabel } from "@/lib/utils";
 import { systemLabel } from "@/lib/constants";
@@ -1390,7 +1390,7 @@ export function ConsultationResult({
                       </div>
                     ) : (
                       <p className="mt-2 text-xs text-[#92400e]">
-                        Aucun signe relevé pour ce cas — verdict indécidable, reprendre l&apos;examen.
+                        Aucun signe n&apos;a été relevé pour ce cas. Le verdict est indécidable : reprenez l&apos;examen.
                       </p>
                     )}
                     {cas.gravite.length ? (
@@ -1750,7 +1750,7 @@ export function ConsultationResult({
                           draggable={false}
                         />
                         <p className="text-xs leading-relaxed text-[#374151]">
-                          <span className="font-semibold text-[#1e1b4b]">{risque.label} : </span>
+                          <span className="font-semibold text-[#1e1b4b]">{risque.label}. </span>
                           {risque.texte}
                         </p>
                       </div>
@@ -1774,7 +1774,7 @@ export function ConsultationResult({
                           draggable={false}
                         />
                         <p className="text-xs leading-relaxed text-[#374151]">
-                          <span className="font-semibold text-[#1e1b4b]">{mesure.label} : </span>
+                          <span className="font-semibold text-[#1e1b4b]">{mesure.label}. </span>
                           {mesure.texte}
                         </p>
                       </div>
@@ -1814,7 +1814,7 @@ export function ConsultationResult({
                     Cotes de l&apos;édifice — conformes à votre intention
                   </p>
                   <p className="mt-1 text-sm text-[#374151]">
-                    Votre intention : <strong>{archiConstruction.intention.label}</strong> —{" "}
+                    Votre intention : <strong>{archiConstruction.intention.label}</strong>.{" "}
                     {archiConstruction.intention.note}.
                   </p>
                   <dl className="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
@@ -1868,7 +1868,7 @@ export function ConsultationResult({
                   </dl>
                   <p className="mt-3 rounded-lg bg-white px-3 py-2 text-sm text-[#1f2937] ring-1 ring-[#e7e2d8]">
                     <span className="font-semibold text-[#1e1b4b]">Assise : </span>
-                    {archiConstruction.assise}.
+                    {archiConstruction.assise}
                   </p>
                 </div>
                 <p className="rounded-md bg-[#fdf1e7] px-2 py-1 text-[11px] leading-relaxed text-[#9a3412]">
@@ -1922,10 +1922,10 @@ export function ConsultationResult({
                       className="h-[30px] w-[30px] rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
                       draggable={false}
                     />
-                    {archiCalendrier.saisonVisee.label} — {archiCalendrier.saisonVisee.note}
+                    {archiCalendrier.saisonVisee.label}. {archiCalendrier.saisonVisee.note}
                   </p>
                   <p className="mt-1 text-xs text-[#6b7280]">
-                    Saison qui porte ces travaux : {archiCalendrier.travaux.saisonLabel} ({archiCalendrier.travaux.note}).
+                    Saison qui porte ces travaux : {archiCalendrier.travaux.saisonLabel}. {archiCalendrier.travaux.note}
                   </p>
                 </div>
                 {archiCalendrier.jourRecommande ? (
@@ -2053,7 +2053,7 @@ export function ConsultationResult({
                           draggable={false}
                         />
                         <p className="text-xs leading-relaxed text-[#374151]">
-                          <span className="font-semibold text-[#1e1b4b]">{mesure.label} : </span>
+                          <span className="font-semibold text-[#1e1b4b]">{mesure.label}. </span>
                           {mesure.texte}
                         </p>
                       </div>
@@ -2095,7 +2095,7 @@ export function ConsultationResult({
                         />
                         <p className="text-xs leading-relaxed text-[#374151]">
                           <span className="font-semibold text-[#1e1b4b]">
-                            {index + 1}. {etape.label} :{" "}
+                            {index + 1}. {etape.label}.{" "}
                           </span>
                           {etape.texte}
                         </p>
@@ -2220,7 +2220,7 @@ export function ConsultationResult({
                       {statutTitrePlain(conseil.statutConsultation.statut)}
                     </span>
                   </p>
-                  <p className="mt-0.5 text-sm text-[#6b7280]">{conseil.statutConsultation.note}.</p>
+                  <p className="mt-0.5 text-sm text-[#6b7280]">{conseil.statutConsultation.note}</p>
                 </div>
 
                 {/* Jours visés détaillés (plages courtes seulement) */}
@@ -2514,41 +2514,7 @@ export function ConsultationResult({
                     {stello.triade ? "Le temps de l'année où vous êtes né" : "Une naissance hors des saisons courantes"}
                   </p>
                   <p className="mt-0.5 text-xs text-[#6b7280]">
-                    {stello.triade ? `${stello.triade.plain}.` : stello.periodeNote}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                      Le moment de votre naissance
-                    </p>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={lunePictoDeLabel(`${stello.phase.zone === "croissant" ? "lune croissante" : stello.phase.zone === "premier quartier" ? "lune au premier quartier" : stello.phase.zone === "pleine lune" ? "pleine lune" : "lune déclinante"}`)}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="h-8 w-8 rounded-full bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                  </div>
-                  <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">
-                    {stello.phase.zone === "croissant"
-                      ? "Le temps où les choses prennent racine"
-                      : stello.phase.zone === "premier quartier"
-                        ? "Le temps où l'on tranche et décide"
-                        : stello.phase.zone === "pleine lune"
-                          ? "Le temps où tout se voit au grand jour"
-                          : "Le temps où l'on range et termine"}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#6b7280]">
-                    {stello.phase.zone === "croissant"
-                      ? "Ce qui démarre avec vous grandit : vos commencements portent."
-                      : stello.phase.zone === "premier quartier"
-                        ? "Vous êtes venu au moment de trancher : vous savez donner une direction claire."
-                        : stello.phase.zone === "pleine lune"
-                          ? "Les forces étaient à leur comble : vous avancez à visage découvert."
-                          : "Vous venez au moment des clôtures : vous savez terminer et laisser partir."}
+                    {stello.triade ? stello.triade.plain : stello.periodeNote}
                   </p>
                 </div>
                 <div
@@ -2578,11 +2544,35 @@ export function ConsultationResult({
                     {statutTitrePlain(stello.statut)}
                   </p>
                   <p className="mt-0.5 text-xs text-[#6b7280]">
-                    {stello.statut === "faste"
-                      ? "Un jour porteur : ce que vous démarrez tient debout."
-                      : stello.statut === "funeste"
-                        ? "Un jour pesant : vous avez appris à traverser les moments lourds et à protéger les vôtres."
-                        : "Un jour partagé : vous avez l'art de la mesure et du bon moment."}
+                    {statutNaissancePlain(stello.statut)}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
+                      Le moment de votre naissance
+                    </p>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={lunePictoDeLabel(`${stello.phase.zone === "croissant" ? "lune croissante" : stello.phase.zone === "premier quartier" ? "lune au premier quartier" : stello.phase.zone === "pleine lune" ? "pleine lune" : "lune déclinante"}`)}
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="h-8 w-8 rounded-full bg-white object-contain ring-1 ring-[#e7e2d8]"
+                      draggable={false}
+                    />
+                  </div>
+                  <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">
+                    {stello.phase.zone === "croissant"
+                      ? "Le temps où les choses prennent racine"
+                      : stello.phase.zone === "premier quartier"
+                        ? "Le temps où l'on tranche et décide"
+                        : stello.phase.zone === "pleine lune"
+                          ? "Le temps où tout se voit au grand jour"
+                          : "Le temps où l'on range et termine"}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#6b7280]">
+                    {momentNaissancePlain(stello.phase.zone)}
                   </p>
                 </div>
               </div>
@@ -2628,7 +2618,7 @@ export function ConsultationResult({
                                   className="h-8 w-8 shrink-0 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
                                   draggable={false}
                                 />
-                                <span className="text-xs text-[#374151]">{periode.vieTexte}.</span>
+                                <span className="text-xs text-[#374151]">{periode.vieTexte}</span>
                               </span>
                             </td>
                           </tr>

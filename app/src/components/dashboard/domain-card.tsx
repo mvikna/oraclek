@@ -27,6 +27,7 @@ export function DomainCard({
   pattern,
   accent,
   livre,
+  className,
 }: {
   href: string;
   title: string;
@@ -37,9 +38,15 @@ export function DomainCard({
   pattern: string;
   accent: string;
   livre?: Livre | null;
+  className?: string;
 }) {
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#e7e2d8] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div
+      className={cn(
+        "group relative flex flex-col overflow-hidden rounded-2xl border border-[#e7e2d8] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md",
+        className,
+      )}
+    >
       {/* Lien principal : toute la carte ouvre le service. */}
       <Link href={href} aria-label={title} className="absolute inset-0 z-0">
         <span className="sr-only">{title}</span>

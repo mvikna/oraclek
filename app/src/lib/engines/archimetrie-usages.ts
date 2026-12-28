@@ -36,21 +36,21 @@ export const ARCHI_USAGES: { key: ArchiUsage; label: string; description: string
     key: "construction",
     label: "Conseil de construction",
     description:
-      "Un édifice projeté : le client décrit ce qu'il veut, le système trace les cotes conformes — en mètres, la mesure pharaonique réellement utilisée entre parenthèses ; tracé, pente, volume, assise et lumière suivent.",
+      "Un édifice projeté : le client décrit ce qu'il veut et le système trace les cotes conformes, en mètres avec la mesure pharaonique réellement utilisée entre parenthèses. Tracé, pente, volume, assise et lumière suivent.",
     picto: "/img/pictos/archi_usage_construction.png",
   },
   {
     key: "calendrier",
     label: "Choisir le moment des travaux",
     description:
-      "Quand ouvrir le chantier, tailler, transporter, élever ou consacrer : le calendrier nilotique et le ciel des jours sont pesés pour les dates visées — verdict, jalon recommandé et rite d'ouverture.",
+      "Quand ouvrir le chantier, tailler, transporter, élever ou consacrer : le calendrier nilotique et le ciel des jours sont pesés pour les dates visées. Le verdict, le jalon recommandé et le rite d'ouverture suivent.",
     picto: "/img/pictos/archi_usage_calendrier.png",
   },
   {
     key: "existant",
     label: "Examiner un édifice debout",
     description:
-      "Un édifice déjà construit : ses mesures sont reprises et vérifiées — ce qui tient, ce qui fatigue — puis l'entretien physique et le rite du pilier sont prescrits.",
+      "Un édifice déjà construit : ses mesures sont reprises et vérifiées, ce qui tient et ce qui fatigue. Puis l'entretien physique et le rite du pilier sont prescrits.",
     picto: "/img/pictos/archi_usage_existant.png",
   },
   {
@@ -72,6 +72,19 @@ function formatDate(iso: string): string {
   }).format(new Date(`${iso}T12:00:00Z`));
 }
 
+/* Les étapes d'un rite, dites en phrases complètes et numérotées. */
+function etapesRituelles(rites: RiteStep[]): string {
+  return (
+    "Le rite se fait ensuite, étape par étape. " +
+    rites
+      .map(
+        (rite, i) =>
+          `${i === 0 ? "Première étape" : `Étape ${i + 1}`} : ${rite.label.toLowerCase()}. ${rite.texte}`,
+      )
+      .join(" ")
+  );
+}
+
 /* ————— Le calendrier nilotique des travaux —————
  * L'année civile se lit en trois saisons (Akhet, Peret, Shemou) suivies des
  * cinq jours épagomènes ; chaque genre de travaux a sa saison qui le porte
@@ -82,22 +95,22 @@ export type SaisonNile = "akhet" | "peret" | "shemou" | "epagomene";
 export const SAISONS_NILE: Record<SaisonNile, { label: string; note: string; picto: string }> = {
   akhet: {
     label: "Akhet — l'inondation",
-    note: "la terre noyée ne porte ni cordeau ni tranchée, mais la crue haute porte les charges lourdes par le fleuve",
+    note: "La terre noyée ne porte ni cordeau ni tranchée, mais la crue haute porte les charges lourdes par le fleuve.",
     picto: "/img/pictos/med_saison_akhet.png",
   },
   peret: {
     label: "Peret — la germination",
-    note: "la terre ressuyée et les jours doux portent le tracé, les fondations, la taille et l'élévation",
+    note: "La terre ressuyée et les jours doux portent le tracé, les fondations, la taille et l'élévation.",
     picto: "/img/pictos/med_saison_peret.png",
   },
   shemou: {
     label: "Shemou — la récolte",
-    note: "la chaleur sèche cuit et fixe les enduits, le polissage et les revêtements",
+    note: "La chaleur sèche cuit et fixe les enduits, le polissage et les revêtements.",
     picto: "/img/pictos/med_saison_shemou.png",
   },
   epagomene: {
     label: "Jours épagomènes",
-    note: "cinq jours hors de l'année, au bord de la crue : ils portent les rites et les bilans, pas le chantier",
+    note: "Ces cinq jours hors de l'année, au bord de la crue, portent les rites et les bilans, pas le chantier.",
     picto: "/img/pictos/decan_epagomene.png",
   },
 };
@@ -117,13 +130,13 @@ export type ArchiTravaux = {
 };
 
 export const ARCHI_TRAVAUX: ArchiTravaux[] = [
-  { key: "trace", label: "Tracé au cordeau et implantation", saisonIdeale: "peret", note: "la terre ressuyée porte le cordeau sans fausser le repère" },
-  { key: "fondation", label: "Fondations et premières assises", saisonIdeale: "peret", note: "les tranchées s'ouvrent quand l'eau s'est retirée" },
-  { key: "taille", label: "Taille des pierres en carrière", saisonIdeale: "peret", note: "les carrières s'ouvrent après le retrait de la crue" },
-  { key: "transport", label: "Transport des pierres par le fleuve", saisonIdeale: "akhet", note: "la crue haute porte les charges lourdes jusqu'au chantier" },
-  { key: "elevation", label: "Élévation des maçonneries", saisonIdeale: "peret", note: "les journées douces portent les assises, sans four ni pluie" },
-  { key: "revetement", label: "Revêtement, enduits et polissage", saisonIdeale: "shemou", note: "la chaleur sèche cuit et fixe les enduits" },
-  { key: "consecration", label: "Consécration de l'ouvrage achevé", saisonIdeale: "akhet", note: "l'ouvrage se consacre au Nouvel An (1er Thout), quand la crue renouvelle l'année" },
+  { key: "trace", label: "Tracé au cordeau et implantation", saisonIdeale: "peret", note: "La terre ressuyée porte le cordeau sans fausser le repère." },
+  { key: "fondation", label: "Fondations et premières assises", saisonIdeale: "peret", note: "Les tranchées s'ouvrent quand l'eau s'est retirée." },
+  { key: "taille", label: "Taille des pierres en carrière", saisonIdeale: "peret", note: "Les carrières s'ouvrent après le retrait de la crue." },
+  { key: "transport", label: "Transport des pierres par le fleuve", saisonIdeale: "akhet", note: "La crue haute porte les charges lourdes jusqu'au chantier." },
+  { key: "elevation", label: "Élévation des maçonneries", saisonIdeale: "peret", note: "Les journées douces portent les assises, sans four ni pluie." },
+  { key: "revetement", label: "Revêtement, enduits et polissage", saisonIdeale: "shemou", note: "La chaleur sèche cuit et fixe les enduits." },
+  { key: "consecration", label: "Consécration de l'ouvrage achevé", saisonIdeale: "akhet", note: "L'ouvrage se consacre au Nouvel An (1er Thout), quand la crue renouvelle l'année." },
 ];
 
 export type JourArchi = {
@@ -166,8 +179,9 @@ function jourArchi(dateIso: string, objet: string): { jour: JourArchi; score: nu
   const nom = decan?.nom ?? astro.jourEpagomene ?? "jour épagomène";
   const entite = decan?.entite ?? "—";
   const picto = decan?.picto ?? "/img/pictos/decan_epagomene.png";
+  const [nomSaison, sousSaison] = saison.label.split(" — ");
   const statutPhrase =
-    statut === "faste" ? "jour faste" : statut === "funeste" ? "jour funeste" : "jour névralgique";
+    statut === "faste" ? "C'est un jour faste." : statut === "funeste" ? "C'est un jour funeste." : "C'est un jour névralgique.";
   return {
     score: STATUT_PART[statut],
     jour: {
@@ -178,7 +192,7 @@ function jourArchi(dateIso: string, objet: string): { jour: JourArchi; score: nu
       statut,
       saisonKey,
       saisonLabel: saison.label,
-      note: `${statutPhrase}, ${saison.label.toLowerCase()} — ${saison.note} : ${objet}.`,
+      note: `${statutPhrase} La saison en cours est ${nomSaison}${sousSaison ? `, ${sousSaison}` : ""}. ${saison.note} Ce jour est pesé pour : ${objet}.`,
     },
   };
 }
@@ -239,12 +253,12 @@ export function calendrierArchi(input: {
 
   const verdictLabel =
     verdict === "favorable"
-      ? `Le ciel et la saison portent ${travaux.label.toLowerCase()}`
+      ? `Le ciel et la saison portent ce que vous visez : ${travaux.label.toLowerCase()}.`
       : verdict === "conditionne"
         ? saisonBien
-          ? `La saison porte les travaux, mais aucun jour faste dans la plage visée`
-          : `Le jour est faste, mais la saison va contre ces travaux`
-        : `Ni le jour ni la saison ne portent ces travaux`;
+          ? "La saison porte les travaux, mais aucun jour faste ne se trouve dans la plage visée."
+          : "Le jour est faste, mais la saison va contre ces travaux."
+        : "Ni le jour ni la saison ne portent ces travaux.";
 
   /* Premier jour vraiment porteur après la plage (jusqu'à 150 jours). */
   let jourReporte: JourArchi | null = null;
@@ -271,30 +285,32 @@ export function calendrierArchi(input: {
   }
 
   const rites: RiteStep[] = [
-    { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "purifier le chantier et les mains avant le premier trait : l'ouvrage s'ouvre net." },
-    { picto: "/img/pictos/archi_cordeau.png", label: "Tracer", texte: "tendre le cordeau à treize nœuds, segments 3-4-5 — l'angle droit se tient seul (3² + 4² = 5²)." },
-    { picto: "/img/pictos/rit_fondation.png", label: "Poser", texte: "déposer un caillou aux quatre angles de l'ouvrage, dit aux quatre côtés." },
-    { picto: "/img/pictos/rit_incantation.png", label: "Dire", texte: "« Ptah a tracé et cela tient : mon trait est juste, mon ouvrage tient. » — dit une fois, avant l'ouverture." },
-    { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "noter la date d'ouverture, la saison et le tracé sur votre carnet de chantier." },
+    { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "Purifiez le chantier et les mains avant le premier trait : l'ouvrage s'ouvre net." },
+    { picto: "/img/pictos/archi_cordeau.png", label: "Tracer", texte: "Tendez le cordeau à treize nœuds, avec des segments de 3, 4 et 5 : l'angle droit se tient seul (3² + 4² = 5²)." },
+    { picto: "/img/pictos/rit_fondation.png", label: "Poser", texte: "Déposez un caillou aux quatre angles de l'ouvrage, en les nommant aux quatre côtés." },
+    { picto: "/img/pictos/rit_incantation.png", label: "Dire", texte: "Dites une fois, avant l'ouverture : « Ptah a tracé et cela tient : mon trait est juste, mon ouvrage tient. »" },
+    { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "Notez la date d'ouverture, la saison et le tracé sur votre carnet de chantier." },
   ];
 
   const saisonVisee = SAISONS_NILE[vises[0].jour.saisonKey];
+  const [nomSaisonVisee, sousSaisonVisee] = saisonVisee.label.split(" — ");
+  const [nomSaisonIdeale, sousSaisonIdeale] = SAISONS_NILE[travaux.saisonIdeale].label.split(" — ");
 
   const diagnostic = [
-    `Travaux visés : ${travaux.label.toLowerCase()} — ${travaux.note}.`,
-    `${vises.length} jour${vises.length > 1 ? "s" : ""} visé${vises.length > 1 ? "s" : ""}, du ${formatDate(debut)}${fin !== debut ? ` au ${formatDate(fin)}` : ""} — saison retenue : ${saisonVisee.label.toLowerCase()}.`,
-    `Verdict : ${verdictLabel.toLowerCase()}. ${jourReporte ? `Premier jour porteur pour ces travaux : le ${formatDate(jourReporte.dateIso)} — ${jourReporte.note}` : `Le jalon recommandé de la plage : le ${formatDate(meilleur.jour.dateIso)} — ${meilleur.jour.note}`}`,
+    `Vos travaux visés sont les suivants : ${travaux.label}. ${travaux.note}`,
+    `${vises.length} jour${vises.length > 1 ? "s" : ""} visé${vises.length > 1 ? "s" : ""}, du ${formatDate(debut)}${fin !== debut ? ` au ${formatDate(fin)}` : ""}. La saison retenue est ${nomSaisonVisee}${sousSaisonVisee ? `, ${sousSaisonVisee}` : ""}.`,
+    `Voici le verdict. ${verdictLabel} ${jourReporte ? `Le premier jour porteur pour ces travaux est le ${formatDate(jourReporte.dateIso)}. ${jourReporte.note}` : `Le jalon recommandé dans la plage est le ${formatDate(meilleur.jour.dateIso)}. ${meilleur.jour.note}`}`,
   ].join(" ");
 
   const prescription = [
     verdict === "favorable"
-      ? "Ce qu'il faut faire — ouvrez à la date recommandée : le cordeau se tend d'abord, les notes ensuite, l'ouvrage ensuite. La saison qui porte les travaux porte aussi la sécurité du chantier."
+      ? "Ouvrez à la date recommandée : le cordeau se tend d'abord, les notes ensuite, l'ouvrage ensuite. La saison qui porte les travaux porte aussi la sécurité du chantier."
       : verdict === "conditionne"
         ? saisonBien
-          ? "Ce qu'il faut faire — la saison porte, le jour se resserre : préparez tout (cordeau, dépôts, carnet de chantier) dès maintenant, et ouvrez au premier jour favorable — la date est fixée."
-          : "Ce qu'il faut faire — le jour est favorable, la saison ne porte pas : ne forcez pas la saison — préparez dans le jour faste, et engagez à la saison des travaux, au jalon dit."
-        : "Ce qu'il faut faire — rien ne s'ouvre dans ces jours-là : ni tranchée, ni coupe, ni charge lourde. Préparez le chantier et attendez le jalon dit.",
-    "Le rite — " + rites.map((rite) => `${rite.label} : ${rite.texte}`).join(" "),
+          ? "La saison porte, mais le jour se resserre. Préparez tout dès maintenant (cordeau, dépôts, carnet de chantier) et ouvrez au premier jour favorable : la date est fixée."
+          : "Le jour est favorable, mais la saison ne porte pas. Ne forcez pas la saison : préparez dans le jour faste et engagez à la saison des travaux, au jalon dit."
+        : "Rien ne s'ouvre dans ces jours-là : ni tranchée, ni coupe, ni charge lourde. Préparez le chantier et attendez le jalon dit.",
+    etapesRituelles(rites),
   ].join(" ");
 
   return {
@@ -327,13 +343,13 @@ export function calendrierArchi(input: {
     /* Conseil propre au client : les travaux visés, la saison portante et
        le jalon calculé pour SES dates — pas une maxime identique pour tous. */
     conseil: [
-      `Vos ${travaux.label.toLowerCase()} visés du ${formatDate(debut)} au ${formatDate(fin)} se règlent sur la saison ${saisonVisee.label.toLowerCase()}${travaux.saisonIdeale === vises[0].jour.saisonKey ? ", qui porte justement ces travaux" : `, alors que ces travaux portent mieux en saison ${SAISONS_NILE[travaux.saisonIdeale].label.toLowerCase()}`}.`,
+      `Vos travaux visés, « ${travaux.label.toLowerCase()} », du ${formatDate(debut)} au ${formatDate(fin)} se règlent sur la saison ${nomSaisonVisee}${sousSaisonVisee ? ` (${sousSaisonVisee})` : ""}${travaux.saisonIdeale === vises[0].jour.saisonKey ? ", qui porte justement ces travaux" : `, alors que ces travaux portent mieux en saison ${nomSaisonIdeale}${sousSaisonIdeale ? ` (${sousSaisonIdeale})` : ""}`}.`,
       verdict === "favorable"
-        ? `Ouvrez au jour dit (le ${formatDate(meilleur.jour.dateIso)}) et tenez le premier jour : c'est lui qui règle l'année de l'ouvrage.`
+        ? `Ouvrez au jour dit, le ${formatDate(meilleur.jour.dateIso)}, et tenez le premier jour : c'est lui qui règle l'année de l'ouvrage.`
         : verdict === "conditionne"
-          ? `Préparez dès maintenant et ouvrez au jalon dit (le ${formatDate(meilleur.jour.dateIso)}) : la saison ne s'impose pas, elle se sert.`
-          : `Rien ne s'ouvre dans ces jours-là : gardez le jalon dit (${jourReporte ? formatDate(jourReporte.dateIso) : "premier jour porteur"}) et préparez entre-temps — le chantier qui attend vaut mieux que le chantier qui se corrige.`,
-      "Le carnet de chantier garde la trace : dates ouvertes, tracés notés, jalons tenus — c'est lui qui fera la saison suivante juste.",
+          ? `Préparez dès maintenant et ouvrez au jalon dit, le ${formatDate(meilleur.jour.dateIso)} : la saison ne s'impose pas, elle se sert.`
+          : `Rien ne s'ouvre dans ces jours-là. Gardez le jalon dit (${jourReporte ? formatDate(jourReporte.dateIso) : "premier jour porteur"}) et préparez entre-temps : le chantier qui attend vaut mieux que le chantier qui se corrige.`,
+      "Le carnet de chantier garde la trace : dates ouvertes, tracés notés, jalons tenus. C'est lui qui fera la saison suivante juste.",
     ].join(" "),
     source:
       "Archimétrie — Prof. Achiepo Yapó, Maison de Vie IKNA, 2026 (chapitres 12 et 14) : calendrier nilotique des travaux et ciel des jours (table des 36 décans).",
@@ -368,25 +384,25 @@ export const ARCHI_ETATS = [
   {
     key: "aucune",
     label: "Aucune anomalie",
-    note: "joints pleins, à-plomb net, aucune fissure",
+    note: "Les joints sont pleins, l'à-plomb est net et aucune fissure n'apparaît.",
     part: 20,
   },
   {
     key: "fissures_leg",
     label: "Microfissures, joints fatigués",
-    note: "des fissures fines et des joints qui s'effritent",
+    note: "Des fissures fines apparaissent et des joints s'effritent.",
     part: 10,
   },
   {
     key: "fissures",
     label: "Fissures ouvertes",
-    note: "des fissures qui traversent et des joints ouverts",
+    note: "Des fissures traversent l'ouvrage et des joints sont ouverts.",
     part: 6,
   },
   {
     key: "penchement",
     label: "Penchement visible",
-    note: "l'édifice penche ou bombe à l'œil",
+    note: "L'édifice penche ou bombe à l'œil.",
     part: 3,
   },
 ] as const;
@@ -489,8 +505,8 @@ export function examenEdifice(input: {
   const limite = B / 6;
   const decentrement = B / etatDef.part;
   const tient = decentrement < limite;
-  const assiseChiffres = `décentrement équivalent ${nombre(decentrement)} m pour un noyau central de ${nombre(limite)} m`;
-  values.assise = `${assiseChiffres} — ${tient ? "la charge reste au tiers central, le joint reste comprimé" : "la charge quitte le tiers central, le joint s'ouvre"}`;
+  const assiseChiffres = `Le décentrement équivalent est de ${nombre(decentrement)} m pour un noyau central de ${nombre(limite)} m.`;
+  values.assise = `${assiseChiffres} ${tient ? "La charge reste au tiers central et le joint reste comprimé." : "La charge quitte le tiers central et le joint s'ouvre."}`;
 
   const verdict: ArchiExistant["verdict"] = tient
     ? etatDef.key === "aucune"
@@ -499,10 +515,10 @@ export function examenEdifice(input: {
     : "renversement";
   const verdictLabel =
     verdict === "stable"
-      ? "L'édifice tient — le joint reste au tiers central"
+      ? "L'édifice tient : le joint reste au tiers central."
       : verdict === "a_verifier"
-        ? "L'édifice tient encore, mais il fatigue — à surveiller de près"
-        : "L'édifice fatigue — le joint sort du noyau central";
+        ? "L'édifice tient encore, mais il fatigue : il faut le surveiller de près."
+        : "L'édifice fatigue : le joint sort du noyau central.";
   const verdictPicto =
     verdict === "renversement"
       ? "/img/pictos/stello_verdict_defavorable.png"
@@ -511,33 +527,33 @@ export function examenEdifice(input: {
         : "/img/pictos/stello_verdict_favorable.png";
 
   const mesures: ArchiExistant["mesures"] = [
-    { label: "Joints à vif", texte: "relever tous les joints sortis de leur assise : la pierre aime la compression et craint la traction — toute traction visible se reprend", picto: "/img/pictos/archi_mur.png" },
-    { label: "Cordeau annuel", texte: "une fois l'an, re-tracer le cordeau à treize nœuds sur le tracé noté et contrôler la pente : ce qui a bougé se voit au cordeau avant de se voir à l'œil", picto: "/img/pictos/archi_cordeau.png" },
-    { label: "Fissures", texte: "marcher l'édifice de fond en comble : toute fissure se mesure, se date et se note — la fissure qui grandit entre deux visites parle de la charge", picto: "/img/pictos/archi_coudée.png" },
-    { label: "Eaux", texte: "chasser les eaux qui s'installent au pied et sur le dos de l'ouvrage : l'eau qui reste est la seule qui gagne contre la pierre", picto: "/img/pictos/rit_purification.png" },
+    { label: "Joints à vif", texte: "Relevez tous les joints sortis de leur assise. La pierre aime la compression et craint la traction : toute traction visible se reprend.", picto: "/img/pictos/archi_mur.png" },
+    { label: "Cordeau annuel", texte: "Une fois l'an, re-tracez le cordeau à treize nœuds sur le tracé noté et contrôlez la pente. Ce qui a bougé se voit au cordeau avant de se voir à l'œil.", picto: "/img/pictos/archi_cordeau.png" },
+    { label: "Fissures", texte: "Marchez l'édifice de fond en comble : toute fissure se mesure, se date et se note. La fissure qui grandit entre deux visites parle de la charge.", picto: "/img/pictos/archi_coudée.png" },
+    { label: "Eaux", texte: "Chassez les eaux qui s'installent au pied et sur le dos de l'ouvrage. L'eau qui reste est la seule qui gagne contre la pierre.", picto: "/img/pictos/rit_purification.png" },
   ];
 
   const rites: RiteStep[] = [
-    { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "purifier les mains et le cordeau avant la visite annuelle — l'édifice se mesure propre." },
-    { picto: "/img/pictos/rit_libation.png", label: "Rendre", texte: "verser un peu d'eau au pied du pilier le jour de la visite — l'ouvrage qui tient se remercie." },
-    { picto: "/img/pictos/rit_offrande.png", label: "Offrir", texte: "offrande posée au pied de l'ouvrage à la clôture de la visite annuelle." },
-    { picto: "/img/pictos/med_amulette_djed.png", label: "Tenir", texte: "amulette djed gardée sur le chantier entre deux visites — ce qui tient se garde debout." },
+    { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "Purifiez les mains et le cordeau avant la visite annuelle : l'édifice se mesure propre." },
+    { picto: "/img/pictos/rit_libation.png", label: "Rendre", texte: "Versez un peu d'eau au pied du pilier le jour de la visite : l'ouvrage qui tient se remercie." },
+    { picto: "/img/pictos/rit_offrande.png", label: "Offrir", texte: "Posez une offrande au pied de l'ouvrage à la clôture de la visite annuelle." },
+    { picto: "/img/pictos/med_amulette_djed.png", label: "Tenir", texte: "Gardez l'amulette djed sur le chantier entre deux visites : ce qui tient se garde debout." },
   ];
 
   const diagnostic = [
-    `Votre ${type.label.toLowerCase().split(",")[0]} debout se mesure à ${cotesDites.join(", ")} — volume ${values.volume}, masse ${values.masse} (${materiau.label.toLowerCase()}).`,
+    `Voici l'édifice debout : ${type.label}. Les mesures relevées sont les suivantes : ${cotesDites.join(", ")}. Son volume est de ${values.volume} et sa masse de ${values.masse} de ${materiau.label.toLowerCase()}.`,
     sk ? `La pente relevée se règle à ${values.pente}.` : "",
-    `L'état que vous relevez : ${etatDef.label.toLowerCase()} — ${etatDef.note}.`,
-    `La règle du tiers central juge l'assise : ${tient ? "la charge reste dans le tiers central, l'édifice tient" : "la charge quitte le tiers central, l'édifice fatigue"} (${assiseChiffres}).`,
+    `L'état relevé est : « ${etatDef.label} ». ${etatDef.note}`,
+    `La règle du tiers central juge l'assise. ${tient ? "La charge reste dans le tiers central et l'édifice tient." : "La charge quitte le tiers central et l'édifice fatigue."} ${assiseChiffres}`,
   ].filter(Boolean).join(" ");
 
   const prescription = [
     verdict === "renversement"
-      ? "Ce qu'il faut faire — reprendre avant d'entretenir : élargir la base, recentrer la charge ou étayer — l'entretien ordinaire ne corrige pas un défaut d'assise, l'architecte responsable décide sur site."
+      ? "Faites reprendre avant d'entretenir : élargissez la base, recentrez la charge ou étayez. L'entretien ordinaire ne corrige pas un défaut d'assise, et l'architecte responsable décide sur site."
       : verdict === "a_verifier"
-        ? "Ce qu'il faut faire — surveiller et entretenir : " + mesures.map((mesure) => `${mesure.label} — ${mesure.texte}`).join(" ; ") + " — les fissures fines se mesurent et se datent à chaque visite : ce qui grandit parle de la charge."
-        : "Ce qu'il faut faire — entretenir : " + mesures.map((mesure) => `${mesure.label} — ${mesure.texte}`).join(" ; ") + ".",
-    "Le rite — " + rites.map((rite) => `${rite.label} : ${rite.texte}`).join(" "),
+        ? "Surveillez et entretenez. Voici les mesures à tenir. " + mesures.map((mesure) => `${mesure.label}. ${mesure.texte}`).join(" ") + " Les fissures fines se mesurent et se datent à chaque visite : ce qui grandit parle de la charge."
+        : "Entretenez l'ouvrage. Voici les mesures à tenir. " + mesures.map((mesure) => `${mesure.label}. ${mesure.texte}`).join(" "),
+    etapesRituelles(rites),
   ].join(" ");
 
   return {
@@ -557,12 +573,12 @@ export function examenEdifice(input: {
     /* Conseil propre au client : SON édifice, SES mesures relevées, SON état
        observé et la conduite de visite annuelle qui en découle. */
     conseil: [
-      `Votre ${type.label.toLowerCase().split(",")[0]} — ${values.volume} en ${materiau.label.toLowerCase()} — se visite chaque année au cordeau${sk ? `, pente à re-tracer à ${values.pente}` : ""} : ce qui a bougé se voit au cordeau avant de se voir à l'œil.`,
+      `Votre ${type.label.toLowerCase().split(",")[0]} se visite chaque année au cordeau${sk ? `, avec une pente à re-tracer à ${values.pente}` : ""}. Son volume est de ${values.volume} et il est bâti en ${materiau.label.toLowerCase()}. Ce qui a bougé se voit au cordeau avant de se voir à l'œil.`,
       verdict === "stable"
-        ? `Avec l'état que vous relevez (${etatDef.label.toLowerCase()}), la charge reste au tiers central : notez la visite du jour avec date et mesures — ce qui est vérifié un an se compare l'année suivante. La règle reste le juge : l'œil flatte, le cordeau dit vrai.`
+        ? `Avec l'état que vous relevez (${etatDef.label.toLowerCase()}), la charge reste au tiers central. Notez la visite du jour avec sa date et ses mesures : ce qui est vérifié un an se compare l'année suivante. La règle reste le juge : l'œil flatte, le cordeau dit vrai.`
         : verdict === "a_verifier"
-          ? `Avec l'état que vous relevez (${etatDef.label.toLowerCase()}), l'édifice tient encore mais il glisse déjà vers le bord du tiers central : rapprochez les visites et datez chaque fissure — la fissure qui grandit appelle l'architecte responsable avant la prochaine saison.`
-          : `Avec l'état que vous relevez (${etatDef.label.toLowerCase()}), la charge quitte le tiers central : faites reprendre la charge avant toute autre chose et convoquez l'architecte responsable — l'entretien ordinaire ne corrige pas un défaut d'assise.`,
+          ? `Avec l'état que vous relevez (${etatDef.label.toLowerCase()}), l'édifice tient encore mais il glisse déjà vers le bord du tiers central. Rapprochez les visites et datez chaque fissure : la fissure qui grandit appelle l'architecte responsable avant la prochaine saison.`
+          : `Avec l'état que vous relevez (${etatDef.label.toLowerCase()}), la charge quitte le tiers central. Faites reprendre la charge avant toute autre chose et convoquez l'architecte responsable : l'entretien ordinaire ne corrige pas un défaut d'assise.`,
       "Fissures et eaux se notent à chaque visite, datées : c'est le carnet de l'édifice, et il fait la mémoire du chantier.",
     ].join(" "),
     source:
@@ -611,7 +627,7 @@ export function fondationArchi(input: {
   const formeTrac = c.base
     ? { forme: "la base carrée", a: coteLongueur(c.base), b: coteLongueur(c.base) }
     : { forme: "le rectangle", a: coteLongueur(c.longueur ?? 0), b: coteLongueur(c.largeur ?? 0) };
-  const trace = `tendre le cordeau à treize nœuds sur ${formeTrac.forme} de ${formeTrac.a.moderne} × ${formeTrac.b.moderne} (${formeTrac.a.pharaonique} × ${formeTrac.b.pharaonique}), segments 3-4-5 — l'angle droit se tient seul ; noter le tracé côté corde.`;
+  const trace = `Tendez le cordeau à treize nœuds sur ${formeTrac.forme} de ${formeTrac.a.moderne} × ${formeTrac.b.moderne} (${formeTrac.a.pharaonique} × ${formeTrac.b.pharaonique}), avec des segments de 3, 4 et 5 : l'angle droit se tient seul. Notez le tracé côté corde.`;
 
   const etapes: ArchiFondation["etapes"] = [
     {
@@ -619,30 +635,30 @@ export function fondationArchi(input: {
       label: "Choisir le jour",
       texte: jourRite
         ? jourRite.statut === "funeste"
-          ? `le ${formatDate(jourRite.dateIso)} est un jour funeste : le rite ne s'ouvre pas ce jour-là — reportez-le au premier jour faste (le calendrier le dit)`
-          : `${formatDate(jourRite.dateIso)} — ${jourRite.note}`
-        : "choisir un jour faste, de préférence en la saison qui porte les travaux ; le calendrier des travaux le dit.",
+          ? `Le ${formatDate(jourRite.dateIso)} est un jour funeste : le rite ne s'ouvre pas ce jour-là. Reportez-le au premier jour faste, que le calendrier indique.`
+          : `Le jour choisi est le ${formatDate(jourRite.dateIso)}. ${jourRite.note}`
+        : "Choisissez un jour faste, de préférence pendant la saison qui porte les travaux : le calendrier des travaux le dit.",
     },
-    { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "purifier le lieu, les outils et les mains : eau claire aspergée aux quatre côtés du chantier." },
+    { picto: "/img/pictos/rit_purification.png", label: "Purifier", texte: "Purifiez le lieu, les outils et les mains : aspergez de l'eau claire aux quatre côtés du chantier." },
     { picto: "/img/pictos/archi_cordeau.png", label: "Tracer", texte: trace },
-    { picto: "/img/pictos/rit_fondation.png", label: "Déposer", texte: "déposer aux quatre angles : un caillou, un peu de pain, une amulette djed — les dépôts de fondation se posent avant la première pierre." },
-    { picto: "/img/pictos/rit_incantation.png", label: "Dire", texte: "« Ptah a tracé et cela tient : mon trait est juste, mon ouvrage tient. » — dit une fois, face au nord, à voix claire." },
-    { picto: type.picto, label: "Poser", texte: `poser la première pierre de ${type.label.toLowerCase()} en ${materiau.label.toLowerCase()} au niveau, sans précipiter les assises suivantes.` },
-    { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "noter sur le carnet de chantier : la date, le tracé avec ses cotes (en mètres, et la mesure du cordeau entre parenthèses), les dépôts posés et la parole dite." },
+    { picto: "/img/pictos/rit_fondation.png", label: "Déposer", texte: "Déposez aux quatre angles un caillou, un peu de pain et une amulette djed. Les dépôts de fondation se posent avant la première pierre." },
+    { picto: "/img/pictos/rit_incantation.png", label: "Dire", texte: "Dites une fois, face au nord et à voix claire : « Ptah a tracé et cela tient : mon trait est juste, mon ouvrage tient. »" },
+    { picto: type.picto, label: "Poser", texte: `Posez la première pierre de l'ouvrage en ${materiau.label.toLowerCase()}, au niveau, sans précipiter les assises suivantes.` },
+    { picto: "/img/pictos/rit_natte.png", label: "Noter", texte: "Notez sur le carnet de chantier la date, le tracé avec ses cotes (en mètres, et la mesure du cordeau entre parenthèses), les dépôts posés et la parole dite." },
   ];
 
   const diagnostic = [
-    `Rite de fondation préparé pour ${type.label.toLowerCase()} — ${intention.label.toLowerCase()} (${intention.note}) — en ${materiau.label.toLowerCase()} (${materiau.sigma} en compression — ${materiau.usage.toLowerCase()}).`,
-    `Le tracé qui porte le rite : ${trace.replace("tendre le cordeau à treize nœuds sur ", "")}`,
+    `Le rite de fondation est préparé pour l'édifice suivant : ${type.label}. L'intention visée est la suivante : ${intention.label}. ${intention.note}. Le matériau retenu est le ${materiau.label.toLowerCase()} : il porte ${materiau.sigma} en compression et son usage est le suivant : ${materiau.usage.toLowerCase()}.`,
+    `Le tracé qui porte le rite est le suivant. ${trace}`,
     jourRite
-      ? `Jour choisi : le ${formatDate(jourRite.dateIso)} — ${jourRite.note}`
-      : "Jour à choisir : le rite s'ouvre sur un jour favorable, choisi au calendrier des travaux.",
+      ? `Voici le jour choisi. ${jourRite.note}`
+      : "Le jour reste à choisir : le rite s'ouvre sur un jour favorable, choisi au calendrier des travaux.",
   ].join(" ");
 
   const prescription = [
-    "Ce qu'il faut faire — " +
-      etapes.map((etape) => `${etape.label} : ${etape.texte}`).join(" "),
-    `Règle du matériau — la pierre aime la compression et craint la traction : tenir les joints à vif au tiers central, respecter la pente prévue, ne pas charger les assises fraîches.`,
+    "Voici la conduite du rite, étape par étape. " +
+      etapes.map((etape, i) => `${i === 0 ? "Première étape" : `Étape ${i + 1}`} : ${etape.label.toLowerCase()}. ${etape.texte}`).join(" "),
+    `Règle du matériau : la pierre aime la compression et craint la traction. Tenez les joints à vif au tiers central, respectez la pente prévue et ne chargez pas les assises fraîches.`,
   ].join(" ");
 
   const rites: RiteStep[] = etapes.map((etape) => ({ picto: etape.picto, label: etape.label, texte: etape.texte }));
@@ -661,11 +677,11 @@ export function fondationArchi(input: {
     /* Conseil propre au client : SON édifice projeté — avec l'intention qu'il
        vise — et SON jour de rite choisi ou à choisir. */
     conseil: [
-      `Votre fondation de ${type.label.toLowerCase()} vise ${intention.label.toLowerCase()} : elle se fait une fois et ne se refait pas — chaque pas se fait dans l'ordre, du tracé au cordeau jusqu'à la première pierre.`,
+      `Votre fondation (${type.label.toLowerCase()}) vise l'objectif suivant : ${intention.label}. Elle se fait une fois et ne se refait pas : chaque pas se fait dans l'ordre, du tracé au cordeau jusqu'à la première pierre.`,
       jourRite
         ? jourRite.statut === "funeste"
-          ? `Le jour choisi (le ${formatDate(jourRite.dateIso)}) est funeste : reportez le rite au premier jour faste que le calendrier dit — une fondation ouverte sur un jour lourd pèse sur l'ouvrage entier.`
-          : `Le ${formatDate(jourRite.dateIso)} tient le rite : ouvrez ce jour-là, et gardez le carnet de chantier ouvert dès le premier pas — la date, le tracé, les dépôts posés et la parole dite.`
+          ? `Le jour choisi, le ${formatDate(jourRite.dateIso)}, est funeste. Reportez le rite au premier jour faste que le calendrier indique : une fondation ouverte sur un jour lourd pèse sur l'ouvrage entier.`
+          : `Le ${formatDate(jourRite.dateIso)} tient le rite : ouvrez ce jour-là, et gardez le carnet de chantier ouvert dès le premier pas, avec la date, le tracé, les dépôts posés et la parole dite.`
         : "Choisissez le jour faste au calendrier avant de préparer quoi que ce soit : la date fait partie de la fondation.",
       "L'architecte responsable porte la décision ; le rite tient l'ouvrage droit, le cordeau le tient juste.",
     ].join(" "),

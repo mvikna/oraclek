@@ -10,6 +10,56 @@ import { PHARMACOPEE } from "./engines/medicometrie-pharmacopee";
 
 const SEEDS_VERSION = "2026.12.v6";
 
+/* Clients fictifs insérés par défaut au premier lancement : ils servent aux
+ * tests des parcours de consultation. Le drapeau en base empêche de les
+ * recréer s'ils ont été supprimés par la suite. */
+const TEST_CLIENTS_VERSION = "v1";
+const TEST_CLIENTS: {
+  code: string;
+  name: string;
+  ageRange: string;
+  sex: string;
+  contact: string;
+  location: string;
+  notes: string;
+  birthDate: string;
+  birthTime: string;
+}[] = [
+  {
+    code: "CLI-TEST-001",
+    name: "Awa Koffi (client test)",
+    ageRange: "30–39",
+    sex: "Féminin",
+    contact: "+225 07 00 00 00 01",
+    location: "Abidjan – Cocody",
+    notes: "Client fictif de démonstration — tests de consultation.",
+    birthDate: "1990-05-14",
+    birthTime: "07:30",
+  },
+  {
+    code: "CLI-TEST-002",
+    name: "Kouadio Yao (client test)",
+    ageRange: "40–49",
+    sex: "Masculin",
+    contact: "+225 07 00 00 00 02",
+    location: "Abidjan – Yopougon",
+    notes: "Client fictif de démonstration — tests de consultation.",
+    birthDate: "1982-11-03",
+    birthTime: "22:15",
+  },
+  {
+    code: "CLI-TEST-003",
+    name: "Mariam Traoré (client test)",
+    ageRange: "20–29",
+    sex: "Féminin",
+    contact: "+225 07 00 00 00 03",
+    location: "Bouaké",
+    notes: "Client fictif de démonstration — tests de consultation.",
+    birthDate: "2001-02-20",
+    birthTime: "",
+  },
+];
+
 /* Corpus des papyrus d'astronomie-astrologie pharaonique connus au monde :
  * toutes les entrées sont des documents réels, avec leur lieu et leur apport
  * à la doctrine décanique consignée dans la Stellométrie. */
@@ -286,6 +336,39 @@ function migrateObsoleteSigns(db: Database.Database): void {
   tx();
 }
 
+function seedTestClients(db: Database.Database): void {
+  const marker = db.prepare("SELECT value FROM settings WHERE key='test_clients_version'").get() as
+    | { value: string }
+    | undefined;
+  if (marker?.value === TEST_CLIENTS_VERSION) return;
+  const insertClient = db.prepare(
+    `INSERT OR IGNORE INTO clients(code, name, age_range, sex, contact, location, notes, birth_date, birth_time, created_at)
+     VALUES(?,?,?,?,?,?,?,?,?,?)`,
+  );
+  const setMarker = db.prepare(
+    "INSERT INTO settings(key, value) VALUES('test_clients_version', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+  );
+  const tx = db.transaction(() => {
+    const createdAt = new Date().toISOString();
+    for (const client of TEST_CLIENTS) {
+      insertClient.run(
+        client.code,
+        client.name,
+        client.ageRange,
+        client.sex,
+        client.contact,
+        client.location,
+        client.notes,
+        client.birthDate,
+        client.birthTime,
+        createdAt,
+      );
+    }
+    setMarker.run(TEST_CLIENTS_VERSION);
+  });
+  tx();
+}
+
 export function seedDatabase(db: Database.Database): void {
   const insertSetting = db.prepare(
     "INSERT OR IGNORE INTO settings(key, value) VALUES(?, ?)",
@@ -308,4 +391,6 @@ export function seedDatabase(db: Database.Database): void {
     seedReferentiel(db);
     upsertSetting.run("seeds_version", SEEDS_VERSION);
   }
+
+  seedTestClients(db);
 }
