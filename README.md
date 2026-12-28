@@ -5,16 +5,27 @@ et à son cabinet. Elle réunit en un seul poste (ou un seul serveur accessible
 par navigateur) la conduite des consultations, le suivi des clients, les
 rendez-vous, le référentiel documentaire et la transmission.
 
-## Domaines et modules
+## Sommaire
 
-| Domaine | Module | Objet |
-| --- | --- | --- |
-| Divination | **Stellométrie** | Table des 36 décans : décan de naissance et lecture du jour |
-| Divination | **Onirométrie** | Table oniroscopique : motifs documentés des songes |
-| Ingénierie | **Archimétrie** | L'architecture sacrée : mesure, tracé au cordeau, seked et stabilité |
-| Ingénierie | **Médicométrie** | La médecine par les oracles : triple verdict et formulaire thérapeutique |
+- [Présentation](#présentation)
+- [Domaines et modules](#domaines-et-modules)
+- [Prérequis](#prérequis)
+- [Démarrage rapide](#démarrage-rapide)
+  - [Linux — serveur](#linux--serveur)
+  - [Windows — poste local](#windows--poste-local)
+  - [Développement](#développement)
+- [Configuration](#configuration)
+- [Scripts de service et sauvegarde](#scripts-de-service-et-sauvegarde)
+- [Structure du dépôt](#structure-du-dépôt)
+- [Données et confidentialité](#données-et-confidentialité)
+- [Dépannage](#dépannage)
+- [Contact](#contact)
 
-## Fonctionnalités
+## Présentation
+
+ORACLEK accompagne le praticien de la saisie de la demande à la remise du
+rapport : consultations guidées par module, fiches clients, rendez-vous avec
+invitation des participants, référentiel sourcé, formation et sauvegarde.
 
 - **Consultations** : assistant par étapes propre à chaque module, brouillons
   conservés, lecture structurée (fiches, monographies, verdicts), conseil,
@@ -34,50 +45,44 @@ rendez-vous, le référentiel documentaire et la transmission.
 - **Administration** : sauvegarde/restauration ZIP (base, images, rapports),
   diagnostics, à propos, aide.
 
-## Stack technique
+### Pile technique
 
 - **Next.js 16** (App Router, `output: "standalone"`), **React 19**, **TypeScript 5.9**
 - **Tailwind CSS 4** (`@tailwindcss/turbopack`)
-- **SQLite** via `better-sqlite3` (base `oraclek.db`, mode WAL)
+- **SQLite** via `better-sqlite3` (base `oraclek.db`, mode WAL, prebuilds
+  Linux et Windows inclus)
 - **PDF** via `pdfkit` (polices DejaVu Sans embarquées)
-- **Authentification** : session JWT (`jose`) en cookie `httpOnly`, mots de passe
-  hachés avec `bcryptjs` (coût 12)
+- **Authentification** : session JWT HS256 (`jose`) en cookie `httpOnly`
+  (12 heures), mots de passe hachés avec `bcryptjs` (coût 12)
 - **Validation** : `zod`
 
-## Développement
+## Domaines et modules
 
-```bash
-cd app
-npm install
-npm run dev
-```
-
-Ouvrir <http://localhost:3000>. À la première visite, la page `/setup` crée le
-compte du praticien ; la session dure 12 heures.
-
-Scripts utiles (dans `app/`) :
-
-```bash
-npm run build   # build de production (sortie standalone)
-npm run start   # serveur de production
-npm run lint    # ESLint
-```
-
-### Variables d'environnement
-
-| Variable | Rôle | Défaut |
+| Domaine | Module | Objet |
 | --- | --- | --- |
-| `DATA_DIR` | Dossier racine des données (`oraclek/oraclek.db`, `uploads/`, `reports/`) | `./data` |
-| `PORT` | Port d'écoute | `3000` |
-| `HOSTNAME` / `ORACLEK_HOST` | Interface d'écoute (`start.sh` lit `ORACLEK_HOST`) | `0.0.0.0` / `127.0.0.1` |
-| `ORACLEK_COOKIE_SECURE` | Cookie de session réservé à HTTPS | `true` (`start.sh`) / `false` (`start.bat`) |
-| `ORACLEK_PUBLIC_DEMO` | `1` active le mode démonstration publique (lecture sans compte, sauvegarde désactivée) | — |
+| Divination | **Stellométrie** | Table des 36 décans : décan de naissance et lecture du jour |
+| Divination | **Onirométrie** | Table oniroscopique : motifs documentés des songes |
+| Ingénierie | **Archimétrie** | L'architecture sacrée : mesure, tracé au cordeau, seked et stabilité |
+| Ingénierie | **Médicométrie** | La médecine par les oracles : triple verdict et formulaire thérapeutique |
 
-## Déploiement serveur (Linux)
+## Prérequis
 
-Le paquet serveur cible Debian 12 / Ubuntu 22.04+ (x86-64) : application
-autonome, service systemd, sauvegarde nocturne (02h30, rétention 14 jours,
-envoi distant optionnel via rclone) et Caddy avec HTTPS automatique.
+| Usage | Prérequis |
+| --- | --- |
+| Serveur Linux | Debian 12 ou Ubuntu 22.04+ (x86-64), accès root. Le paquet serveur embarque l'application autonome et le runtime Node. |
+| Poste Windows | Windows 10 / 11 64 bits, Node.js 20 ou plus (24 recommandé) avec `npm`. |
+| Développement | Node.js 20 ou plus et `npm` (validé avec Node 24.16). |
+
+## Démarrage rapide
+
+L'application et son code sont identiques sur les deux systèmes ; seuls les
+lanceurs diffèrent (`.sh` sous Linux, `.bat` sous Windows).
+
+### Linux — serveur
+
+Le paquet serveur (`ORACLEK-Serveur-Linux-x64.tar.gz`) installe l'application
+autonome dans `/opt/oraclek`, les données dans `/var/lib/oraclek`, le service
+systemd, la sauvegarde nocturne (02h30) et, avec un domaine, Caddy et HTTPS.
 
 ```bash
 tar -xzf ORACLEK-Serveur-Linux-x64.tar.gz && cd ORACLEK-serveur
@@ -85,17 +90,62 @@ sudo bash installer.sh oraclek-moncabinet.com   # avec domaine (HTTPS)
 sudo bash installer.sh                          # sans domaine (port 3000 en local)
 ```
 
-Les données vivent dans `/var/lib/oraclek` et ne sont pas touchées lors d'une
-mise à jour. Guide détaillé : [LISEZ-MOI-SERVEUR.txt](LISEZ-MOI-SERVEUR.txt).
+Les données vivent dans `/var/lib/oraclek` et sont conservées lors d'une mise
+à jour. Guide détaillé : [LISEZ-MOI-SERVEUR.txt](LISEZ-MOI-SERVEUR.txt).
 
-Les scripts de construction du paquet se trouvent dans
-`app/scripts/` (`build_serveur.sh` pour Linux, `build_windows.sh` pour Windows).
+### Windows — poste local
 
-## Utilisation sous Windows (10 / 11, 64 bits)
+Prérequis : `Node.js 20+` avec `npm` (ou un runtime placé dans `bin\node.exe`).
+Les données sont stockées dans `%LOCALAPPDATA%\ORACLEK\data`.
 
-Chaque script de service possède son équivalent `.bat` à la racine du dépôt.
-L'application elle-même est identique sur les deux systèmes (aucune
-modification de code) ; seuls les lanceurs diffèrent.
+```bat
+installer.bat   rem dependances (npm ci), build, dossiers de donnees,
+                rem sauvegarde planifiee a 02h30 et raccourci Bureau
+start.bat       rem demarre le serveur : http://localhost:3000
+sauvegarde.bat  rem sauvegarde immediate (base + images + retention 14 jours)
+```
+
+Ouvrir ensuite <http://localhost:3000>. À la première visite, la page `/setup`
+crée le compte du praticien.
+
+### Développement
+
+```bash
+cd app
+npm ci
+npm run dev
+```
+
+Ouvrir <http://localhost:3000> (première visite : `/setup`). Autres scripts
+(dans `app/`) :
+
+```bash
+npm run build   # build de production (sortie standalone)
+npm run start   # serveur next start
+npm run lint    # ESLint
+```
+
+Les scripts de construction des paquets et d'outillage sont dans
+`app/scripts/` : `build_serveur.sh` (paquet serveur Linux), `build_windows.sh`
+(paquet Windows, exécuté depuis un shell Linux), `build_stage.sh` et
+`gen_pictos_*.sh` (pictogrammes).
+
+## Configuration
+
+Variables d'environnement reconnues par l'application et les lanceurs :
+
+| Variable | Rôle | Défaut |
+| --- | --- | --- |
+| `DATA_DIR` | Racine des données ; le sous-dossier `oraclek/` reçoit `oraclek.db`, `uploads/` et `reports/` | `./data` (dans `app/`) |
+| `PORT` | Port d'écoute HTTP | `3000` |
+| `HOSTNAME` / `ORACLEK_HOST` | Interface d'écoute (`start.sh` / `start.bat` lisent `ORACLEK_HOST` pour éviter le conflit avec la variable shell `HOSTNAME`) | `127.0.0.1` |
+| `ORACLEK_COOKIE_SECURE` | Cookie de session réservé à HTTPS | `true` (`start.sh`) / `false` (`start.bat`) |
+| `ORACLEK_PUBLIC_DEMO` | `1` active le mode démonstration : lecture sans compte, sauvegarde désactivée | — |
+| `RCLONE_REMOTE` | Cible distante optionnelle de `sauvegarde.sh` / `sauvegarde.bat` (ex. `b2:mon-bucket/oraclek`) | — |
+
+## Scripts de service et sauvegarde
+
+Chaque script existe en version Linux et Windows, à la racine du dépôt :
 
 | Rôle | Linux | Windows |
 | --- | --- | --- |
@@ -103,25 +153,19 @@ modification de code) ; seuls les lanceurs diffèrent.
 | Démarrage du serveur de production | `start.sh` | `start.bat` |
 | Sauvegarde de la base, des images et rétention 14 jours | `sauvegarde.sh` | `sauvegarde.bat` |
 
-Prérequis Windows : Node.js 20 ou plus (Node 24 recommandé) avec `npm`, ou un
-runtime fourni dans `bin\node.exe`. Les données sont stockées dans
-`%LOCALAPPDATA%\ORACLEK\data` par défaut.
-
-```bat
-installer.bat   rem installe les dépendances, construit, crée les dossiers,
-                rem planifie la sauvegarde à 02h30 et un raccourci Bureau
-start.bat       rem démarre le serveur sur http://localhost:3000
-sauvegarde.bat  rem sauvegarde immédiate (base + images + rétention + rclone)
-```
-
-- `start.bat` prend en compte `PORT`, `ORACLEK_HOST` (défaut `127.0.0.1`),
-  `DATA_DIR` et `ORACLEK_COOKIE_SECURE` (défaut `false` en local).
-- `sauvegarde.bat` utilise l'API de sauvegarde de `better-sqlite3` (serveur
-  allumé ou non), archive `uploads` en `.tar.gz`, supprime les sauvegardes de
-  plus de 14 jours et copie vers `RCLONE_REMOTE` si `rclone` est présent.
-- Les fins de ligne sont fixées par [.gitattributes](.gitattributes) : LF pour
-  les `.sh`, CRLF pour les `.bat`, afin que chaque script reste exécutable sur
-  son système après un clone ou un téléchargement.
+- **Démarrage** : `start.sh` (appelé par systemd sous `/opt/oraclek`) et
+  `start.bat` préparent l'environnement puis lancent `server.js`.
+- **Sauvegarde** : les deux scripts appellent le même `sauvegarde.js` (API de
+  sauvegarde de `better-sqlite3`, serveur allumé ou non), archivent `uploads`
+  en `.tar.gz`, suppriment les sauvegardes de plus de 14 jours et copient vers
+  `RCLONE_REMOTE` si `rclone` est installé. Elles sont planifiées à 02h30 par
+  `installer.sh` (cron) ou `installer.bat` (tâche planifiée Windows).
+- **Installation Windows** : `installer.bat` vérifie Node, exécute `npm ci` et
+  `npm run build` si nécessaire, crée les dossiers de données, planifie la
+  sauvegarde et ajoute un raccourci Bureau.
+- **Fins de ligne** : [.gitattributes](.gitattributes) fixe LF pour les `.sh`
+  et CRLF pour les `.bat`, afin que les scripts restent exécutables après un
+  clone ou un téléchargement.
 
 ## Structure du dépôt
 
@@ -134,7 +178,8 @@ sauvegarde.bat  rem sauvegarde immédiate (base + images + rétention + rclone)
 │   │   ├── data/           # Tables IFA (256) et Merindinlogun (17)
 │   │   └── lib/            # Base, auth, moteurs d'analyse, PDF, validation
 │   ├── public/             # Images, pictogrammes, polices, données statiques
-│   ├── scripts/            # Construction et vérifications du projet
+│   ├── scripts/            # Construction des paquets et outillage
+│   ├── next.config.ts      # Configuration Next.js
 │   └── server.js           # Serveur standalone de production
 ├── bin/                    # Runtime Node embarqué (non versionné)
 ├── Caddyfile               # Reverse proxy + HTTPS
@@ -143,18 +188,37 @@ sauvegarde.bat  rem sauvegarde immédiate (base + images + rétention + rclone)
 ├── sauvegarde.sh / .bat    # Sauvegarde nocturne (Linux / Windows)
 ├── sauvegarde.js           # Copie cohérente de la base (commun)
 ├── start.sh / start.bat    # Lanceur de production (Linux / Windows)
+├── .gitattributes          # Fins de ligne des scripts
+├── README.md               # Ce document
 └── LISEZ-MOI-SERVEUR.txt   # Guide d'installation serveur
 ```
+
+Non versionnés (voir [.gitignore](.gitignore)) : `app/node_modules`, `app/.next`,
+`app/data`, `bin/node`, archives et captures de développement.
 
 ## Données et confidentialité
 
 - Toutes les données restent sur le poste ou le serveur qui héberge
-  l'application (une base SQLite, un dossier `uploads`, un dossier `reports`).
-- Les sauvegardes ZIP contiennent la base, les images et les rapports : à
-  conserver et à copier hors site avec la même prudence que les originaux.
-- Le mode démonstration publique (`ORACLEK_PUBLIC_DEMO=1`) désactive la
-  sauvegarde et sert un compte de démonstration sans mot de passe.
+  l'application (base SQLite, dossier `uploads`, dossier `reports`).
+- L'accès est protégé par un compte unique créé à la première visite ; la
+  session dure 12 heures et le secret de signature est généré dans la base.
+- Les sauvegardes ZIP de l'administration contiennent la base, les images et
+  les rapports : les conserver et les copier hors site avec la même prudence
+  que les originaux.
+- Le mode démonstration publique (`ORACLEK_PUBLIC_DEMO=1`) sert un compte
+  `démo` sans mot de passe et désactive la sauvegarde.
+
+## Dépannage
+
+| Symptôme | Piste |
+| --- | --- |
+| Port 3000 déjà utilisé | Définir `PORT` avant de lancer `start.sh` / `start.bat` |
+| Connexion impossible en HTTP local | Vérifier `ORACLEK_COOKIE_SECURE=false` (défaut de `start.bat`) |
+| Windows : `npm` ou `node` introuvable | Installer Node 24 depuis nodejs.org puis relancer `installer.bat` |
+| Serveur Linux : suivre l'application | `journalctl -u oraclek -f` ; sauvegarde : `/var/log/oraclek-sauvegarde.log` |
 
 ## Contact
 
 Maison de Vie IKNA — kamite.komain@gmail.com
+
+Dépôt : <https://github.com/mvikna/oraclek.git>
