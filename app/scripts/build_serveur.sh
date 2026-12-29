@@ -42,25 +42,8 @@ rm -rf "$APP/data"
 cp "$(command -v node)" "$R/bin/node" 2>/dev/null || true
 
 echo "== 2. lanceur, service, proxy, sauvegarde, installer"
-cat > "$R/start.sh" <<'EOF'
-#!/usr/bin/env bash
-# ORACLEK — démarrage du serveur (appelé par systemd). Données persistantes
-# dans DATA_DIR (défaut /var/lib/oraclek).
-set -e
-cd "$(dirname "$0")/app"
-export NODE_ENV=production
-export PORT="${PORT:-3000}"
-# HOSTNAME est aussi une variable du shell (nom de la machine) : on lit ORACLEK_HOST à la place.
-export HOSTNAME="${ORACLEK_HOST:-127.0.0.1}"
-export DATA_DIR="${DATA_DIR:-/var/lib/oraclek}"
-export ORACLEK_COOKIE_SECURE="${ORACLEK_COOKIE_SECURE:-true}"
-unset ORACLEK_PUBLIC_DEMO
-mkdir -p "$DATA_DIR/oraclek" "$DATA_DIR/reports" "$DATA_DIR/uploads"
-NODE="$(dirname "$0")/bin/node"
-if ! "$NODE" -v >/dev/null 2>&1; then NODE="$(command -v node)"; fi
-exec "$NODE" server.js
-EOF
-chmod +x "$R/start.sh"
+for f in start.sh stop.sh status.sh service.js; do cp "../$f" "$R/$f"; done
+chmod +x "$R/start.sh" "$R/stop.sh" "$R/status.sh"
 
 cat > "$R/oraclek.service" <<'EOF'
 [Unit]
@@ -263,7 +246,10 @@ Les données (/var/lib/oraclek) ne sont pas touchées.
 7. DÉPANNAGE
 - journalctl -u oraclek -n 50        (journaux de l'application)
 - journalctl -u caddy -n 50          (proxy/HTTPS)
-- systemctl restart oraclek
+- systemctl status oraclek           (état du service)
+- systemctl restart oraclek          (redémarrage)
+- /opt/oraclek/status.sh             (état et URL du serveur)
+- /opt/oraclek/stop.sh               (arrêt ; relance : systemctl start oraclek)
 - Port 3000 occupé : l'application tourne déjà (ou vérifiez ss -ltnp | grep 3000)
 EOF
 

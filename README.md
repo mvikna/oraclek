@@ -103,7 +103,10 @@ Les données sont stockées dans `%LOCALAPPDATA%\ORACLEK\data`.
 ```bat
 installer.bat   rem dependances (npm ci), build, dossiers de donnees,
                 rem sauvegarde planifiee a 02h30 et raccourci Bureau
-start.bat       rem demarre le serveur : http://localhost:3000
+start.bat       rem demarre le serveur en arriere-plan, affiche son etat
+                rem et son URL : http://localhost:3000, puis rend la console
+status.bat      rem etat du serveur (statut, URL, PID, journaux)
+stop.bat        rem arrete le serveur
 sauvegarde.bat  rem sauvegarde immediate (base + images + retention 14 jours)
 ```
 
@@ -153,10 +156,19 @@ Chaque script existe en version Linux et Windows, à la racine du dépôt :
 | --- | --- | --- |
 | Installation (dépendances, build, service, sauvegarde planifiée) | `installer.sh` | `installer.bat` |
 | Démarrage du serveur de production | `start.sh` | `start.bat` |
+| État du serveur (statut, URL, PID, journaux) | `status.sh` | `status.bat` |
+| Arrêt du serveur | `stop.sh` | `stop.bat` |
 | Sauvegarde de la base, des images et rétention 14 jours | `sauvegarde.sh` | `sauvegarde.bat` |
 
-- **Démarrage** : `start.sh` (appelé par systemd sous `/opt/oraclek`) et
-  `start.bat` préparent l'environnement puis lancent `server.js`.
+- **Démarrage** : `start.bat` et, hors systemd, `start.sh` lancent le serveur
+  en arrière-plan, attendent qu'il réponde, affichent son état et son URL
+  (ainsi que le PID et les journaux) puis rendent la console. Sous systemd
+  (`start.sh` appelé par le service), le serveur reste au premier plan. Le PID
+  est écrit dans `$DATA_DIR/oraclek.pid`, les journaux dans
+  `$DATA_DIR/oraclek.log` et `$DATA_DIR/oraclek.err.log`.
+- **État et arrêt** : `status.sh` / `status.bat` affichent l'état et l'URL ;
+  `stop.sh` / `stop.bat` arrêtent le serveur. Ces quatre lanceurs s'appuient
+  sur le même `service.js`, partagé par Linux et Windows.
 - **Sauvegarde** : les deux scripts appellent le même `sauvegarde.js` (API de
   sauvegarde de `better-sqlite3`, serveur allumé ou non), archivent `uploads`
   en `.tar.gz`, suppriment les sauvegardes de plus de 14 jours et copient vers
@@ -189,7 +201,10 @@ Chaque script existe en version Linux et Windows, à la racine du dépôt :
 ├── oraclek.service         # Service systemd
 ├── sauvegarde.sh / .bat    # Sauvegarde nocturne (Linux / Windows)
 ├── sauvegarde.js           # Copie cohérente de la base (commun)
-├── start.sh / start.bat    # Lanceur de production (Linux / Windows)
+├── service.js              # Pilotage du serveur : start, stop, status (commun)
+├── start.sh / start.bat    # Démarrage du serveur (Linux / Windows)
+├── status.sh / status.bat  # État du serveur (Linux / Windows)
+├── stop.sh / stop.bat      # Arrêt du serveur (Linux / Windows)
 ├── .gitattributes          # Fins de ligne des scripts
 ├── README.md               # Ce document
 └── LISEZ-MOI-SERVEUR.txt   # Guide d'installation serveur

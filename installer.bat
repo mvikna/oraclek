@@ -91,6 +91,8 @@ echo.
 echo ORACLEK est installe.
 echo    Demarrage      : start.bat ^(ou le raccourci Bureau^)
 echo    Application    : http://localhost:3000 ^(compte cree a la premiere visite^)
+echo    Etat           : status.bat
+echo    Arret          : stop.bat
 echo    Sauvegarde     : sauvegarde.bat ^(quotidienne a 02h30^)
 echo    Donnees        : %DATA_DIR%
 echo.
