@@ -23,8 +23,7 @@ export function AutoConsultationMention({ className }: { className?: string }) {
       </p>
       <p className="mt-1.5 text-sm leading-relaxed text-[#4b5563]">{MENTION_AUTO_CONSULTATION}</p>
       <p className="mt-3 text-sm leading-relaxed text-[#1e1b4b]">
-        Pour une consultation accompagnée, la {MAISON_DE_VIE.nom} se tient à votre disposition :{" "}
-        <span className="font-semibold">{MAISON_DE_VIE.praticien}</span>.
+        Pour une consultation accompagnée, la {MAISON_DE_VIE.nom} se tient à votre disposition :
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <a
@@ -61,8 +60,7 @@ export function AutoConsultationPrescriptionMention({ className }: { className?:
         {MENTION_PRESCRIPTIONS_AUTO_CONSULTATION}
       </p>
       <p className="mt-3 text-sm leading-relaxed text-[#1e1b4b]">
-        La {MAISON_DE_VIE.nom} se tient à votre disposition :{" "}
-        <span className="font-semibold">{MAISON_DE_VIE.praticien}</span>.
+        La {MAISON_DE_VIE.nom} se tient à votre disposition :
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <a

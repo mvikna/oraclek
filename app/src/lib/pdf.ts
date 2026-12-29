@@ -714,7 +714,7 @@ export function generateConsultationPdf(
       section("ACCOMPAGNEMENT");
       listeLisible(MENTION_AUTO_CONSULTATION);
       listeLisible(
-        `Pour une consultation accompagnée, la ${MAISON_DE_VIE.nom} se tient à votre disposition : ${MAISON_DE_VIE.praticien}, téléphone ${MAISON_DE_VIE.telephone}, courriel ${MAISON_DE_VIE.email}.`,
+        `Pour une consultation accompagnée, la ${MAISON_DE_VIE.nom} se tient à votre disposition : téléphone ${MAISON_DE_VIE.telephone}, courriel ${MAISON_DE_VIE.email}.`,
       );
       doc.moveDown(0.4);
     }
