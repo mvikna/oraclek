@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye, FileText, Save, Search } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -13,7 +14,7 @@ import { DreamMotifCard } from "@/components/consult/config-visuals";
 import {
   type MedFicheJson,
 } from "@/components/consult/med-fiche";
-import { ACTIVITE_PICTOS, MOON_PICTOS, momentNaissancePlain, statutNaissancePlain, statutTitrePlain, type Rituel } from "@/lib/engines/stellometrie";
+import { ACTIVITE_PICTOS, DECANS, MOON_PICTOS, momentNaissancePlain, statutNaissancePlain, statutTitrePlain, type Rituel } from "@/lib/engines/stellometrie";
 import type { RiteStep } from "@/lib/engines/onirometrie";
 import { statusLabel } from "@/lib/utils";
 import { systemLabel } from "@/lib/constants";
@@ -112,39 +113,70 @@ function orientationDite(orientation: string): string {
   return ORIENTATION_CLAIRE[orientation] ?? orientation;
 }
 
+/* Carte résultat commune aux quatre services, calquée sur celle de la
+   Stellométrie : carte ivoire à filet d'or, picto 56 px, libellé or en
+   majuscules et phrase complète en gras. */
+function ResultCard({
+  picto,
+  label,
+  phrase,
+  children,
+}: {
+  picto?: string | null;
+  label: string;
+  phrase?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="rounded-xl border border-[#c9a227]/40 bg-[#fffaf0] p-3">
+      <div className="flex items-center gap-3">
+        {picto ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={picto}
+            alt=""
+            width={56}
+            height={56}
+            className="h-14 w-14 shrink-0 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
+            draggable={false}
+          />
+        ) : null}
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">{label}</p>
+          {phrase ? <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">{phrase}</p> : null}
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 function OniroSummary({
   classe,
-  favorables,
-  defavorables,
-  neutres,
   orientation,
 }: {
   classe: OniroClasseJson;
-  favorables: number;
-  defavorables: number;
-  neutres: number;
-  indice: number;
   orientation: string;
 }) {
   const dite = orientationDite(orientation);
   return (
     <div className="space-y-3">
-      <div className="rounded-xl border border-[#c9a227]/40 bg-[#fffaf0] p-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">Votre songe</p>
-        <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">{classe.label}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#6b7280]">
-          {classe.lisible ?? `${classe.origine} — ${classe.statut}.`}
-        </p>
-      </div>
-      <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">Orientation</p>
-        <p className="mt-1 text-sm text-[#1f2937]">
-          {dite.startsWith("à compléter") ? dite : <>Dans l&apos;ensemble, votre songe est <strong>{dite}</strong>.</>}
-        </p>
-        <p className="mt-1 text-xs text-[#6b7280]">
-          {favorables} image{favorables > 1 ? "s" : ""} favorable{favorables > 1 ? "s" : ""} · {defavorables} à corriger · {neutres} message{neutres > 1 ? "s" : ""} reçu{neutres > 1 ? "s" : ""}
-        </p>
-      </div>
+      <ResultCard
+        label="Votre songe"
+        phrase={classe.lisible ?? `${classe.origine} — ${classe.statut}.`}
+      />
+      <ResultCard
+        label="Orientation"
+        phrase={
+          dite.startsWith("à compléter") ? (
+            dite
+          ) : (
+            <>
+              Dans l&apos;ensemble, votre songe est <strong>{dite}</strong>.
+            </>
+          )
+        }
+      />
     </div>
   );
 }
@@ -212,72 +244,60 @@ function SymbolesTable({ symbols }: { symbols: SymboleJson[] }) {
 }
 
 /* Carte d'un jour pesé au calendrier (Onirométrie, Archimétrie) : décan,
-   lune, statut du jour — tout avec icônes. */
+   lune, statut du jour — au format des cartes de la Stellométrie. */
 function JourCard({
   titre,
   jour,
-  tone = "gold",
 }: {
   titre: string;
   jour: { dateIso: string; decanNom: string; picto: string; statut: string; lune?: string; note: string };
-  tone?: "gold" | "green";
 }) {
-  const border = tone === "green" ? "border-[#9fc7a8] bg-[#f2faf4]" : "border-[#c9a227]/40 bg-[#fffaf0]";
   return (
-    <div className={`rounded-2xl border p-4 ${border}`}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">{titre}</p>
-      <div className="mt-2 flex flex-wrap items-center gap-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={jour.picto}
-          alt=""
-          width={56}
-          height={56}
-          className="h-14 w-14 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-          draggable={false}
-        />
-        <div>
-          <p className="text-lg font-semibold capitalize text-[#1e1b4b]">
-            {new Intl.DateTimeFormat("fr-FR", {
-              weekday: "long",
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-              timeZone: "UTC",
-            }).format(new Date(`${jour.dateIso}T12:00:00Z`))}
-          </p>
-          <p className="flex flex-wrap items-center gap-2 text-sm text-[#6b7280]">
-            {jour.lune ? (
-              <span className="inline-flex items-center gap-1">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={lunePictoDeLabel(jour.lune)}
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="h-[18px] w-[18px] rounded-full bg-white object-contain"
-                  draggable={false}
-                />
-                {jour.lune}
-              </span>
-            ) : null}
-            <span className="inline-flex items-center gap-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/img/pictos/jour_${jour.statut === "faste" ? "faste" : jour.statut === "funeste" ? "funeste" : "nevralgique"}.png`}
-                alt=""
-                width={18}
-                height={18}
-                className="h-[18px] w-[18px] rounded-full bg-white object-contain"
-                draggable={false}
-              />
-              {statutTitrePlain(jour.statut)}
-            </span>
-          </p>
-        </div>
-      </div>
-      <p className="mt-2 text-sm text-[#374151]">{jour.note}</p>
-    </div>
+    <ResultCard
+      picto={jour.picto}
+      label={titre}
+      phrase={
+        <span className="capitalize">
+          {new Intl.DateTimeFormat("fr-FR", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          }).format(new Date(`${jour.dateIso}T12:00:00Z`))}
+        </span>
+      }
+    >
+      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#6b7280]">
+        {jour.lune ? (
+          <span className="inline-flex items-center gap-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={lunePictoDeLabel(jour.lune)}
+              alt=""
+              width={18}
+              height={18}
+              className="h-[18px] w-[18px] rounded-full bg-white object-contain"
+              draggable={false}
+            />
+            {jour.lune}
+          </span>
+        ) : null}
+        <span className="inline-flex items-center gap-1">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/img/pictos/jour_${jour.statut === "faste" ? "faste" : jour.statut === "funeste" ? "funeste" : "nevralgique"}.png`}
+            alt=""
+            width={18}
+            height={18}
+            className="h-[18px] w-[18px] rounded-full bg-white object-contain"
+            draggable={false}
+          />
+          {statutTitrePlain(jour.statut)}
+        </span>
+      </p>
+      <p className="mt-1 text-xs leading-relaxed text-[#374151]">{jour.note}</p>
+    </ResultCard>
   );
 }
 
@@ -635,6 +655,13 @@ export function ConsultationResult({
           rituel: Rituel;
         })
       : null;
+
+  /* Picto de la saison de naissance : le premier décan de la triade. */
+  const saisonPicto = stello
+    ? stello.triade
+      ? (DECANS[(stello.triade.k - 1) * 3]?.picto ?? stello.decan.picto)
+      : stello.decan.picto
+    : null;
 
   /* Second usage de la Stellométrie : le conseil d'action. */
   const conseil =
@@ -1451,122 +1478,43 @@ export function ConsultationResult({
             />
 
             {oniro ? (
-              <OniroSummary
-                classe={oniro.classe}
-                favorables={oniro.favorables}
-                defavorables={oniro.defavorables}
-                neutres={oniro.neutres}
-                indice={oniro.indice}
-                orientation={oniro.orientation}
-              />
+              <OniroSummary classe={oniro.classe} orientation={oniro.orientation} />
             ) : null}
 
             {/* Objectif 2 de l'Onirométrie : la nuit du songe et le verdict de la relecture */}
             {oniroAncien ? (
               <div className="space-y-3">
-                <OniroSummary
-                  classe={oniroAncien.classe}
-                  favorables={oniroAncien.favorables}
-                  defavorables={oniroAncien.defavorables}
-                  neutres={oniroAncien.neutres}
-                  indice={oniroAncien.indice}
-                  orientation={oniroAncien.orientation}
-                />
+                <OniroSummary classe={oniroAncien.classe} orientation={oniroAncien.orientation} />
                 {oniroAncien.cielNuit ? (
-                  <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                      Le ciel de la nuit du songe
-                    </p>
-                    <p className="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium text-[#1e1b4b]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={oniroAncien.cielNuit.picto}
-                        alt=""
-                        width={30}
-                        height={30}
-                        className="h-[30px] w-[30px] rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                        draggable={false}
-                      />
-                      Ciel de cette nuit — {statutTitrePlain(oniroAncien.cielNuit.statut)}
-                    </p>
-                    <p className="mt-0.5 text-sm text-[#6b7280]">{oniroAncien.cielNuit.note}</p>
-                  </div>
+                  <ResultCard
+                    picto={oniroAncien.cielNuit.picto}
+                    label="Le ciel de la nuit du songe"
+                    phrase={`Ciel de cette nuit : ${statutTitrePlain(oniroAncien.cielNuit.statut).toLowerCase()}.`}
+                  >
+                    <p className="mt-2 text-xs leading-relaxed text-[#374151]">{oniroAncien.cielNuit.note}</p>
+                  </ResultCard>
                 ) : null}
-                <div
-                  className={`rounded-2xl border p-4 ${
-                    oniroAncien.verdict.key === "verifiee"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : oniroAncien.verdict.key === "charge"
-                        ? "border-[#e5a58a] bg-[#fdf1e7]"
-                        : "border-[#c9a227]/50 bg-[#fffaf0]"
-                  }`}
+                <ResultCard
+                  picto={oniroAncien.verdict.picto}
+                  label="Verdict de la relecture"
+                  phrase={oniroAncien.verdict.label}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                    Verdict de la relecture
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={oniroAncien.verdict.picto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="font-serif text-xl font-semibold text-[#1e1b4b]">
-                      {oniroAncien.verdict.label}
-                    </p>
-                  </div>
-                  <p className="mt-1 text-sm text-[#374151]">{oniroAncien.verdict.phrase}</p>
-                </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">{oniroAncien.verdict.phrase}</p>
+                </ResultCard>
               </div>
             ) : null}
 
             {/* Objectif 3 : le présage — verdict, jour recommandé, jours pesés */}
             {oniroAction ? (
               <div className="space-y-3">
-                <OniroSummary
-                  classe={oniroAction.classe}
-                  favorables={oniroAction.favorables}
-                  defavorables={oniroAction.defavorables}
-                  neutres={oniroAction.neutres}
-                  indice={oniroAction.indice}
-                  orientation={oniroAction.orientation}
+                <OniroSummary classe={oniroAction.classe} orientation={oniroAction.orientation} />
+                <ResultCard
+                  picto={oniroAction.verdictPicto}
+                  label={`Verdict du présage pour ${oniroAction.activite.label.toLowerCase()}`}
+                  phrase={oniroAction.verdictLabel}
                 />
-                <div
-                  className={`rounded-2xl border p-4 ${
-                    oniroAction.verdict === "aller"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : oniroAction.verdict === "differe"
-                        ? "border-[#e5a58a] bg-[#fdf1e7]"
-                        : "border-[#c9a227]/50 bg-[#fffaf0]"
-                  }`}
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                    Verdict du présage pour {oniroAction.activite.label.toLowerCase()}
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={oniroAction.verdictPicto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="font-serif text-xl font-semibold text-[#1e1b4b]">
-                      {oniroAction.verdictLabel}
-                    </p>
-                  </div>
-                </div>
                 {oniroAction.jourRecommande ? (
-                  <JourCard
-                    titre="Jour recommandé pour l'acte"
-                    jour={oniroAction.jourRecommande}
-                    tone={oniroAction.verdict === "aller" ? "green" : "gold"}
-                  />
+                  <JourCard titre="Jour recommandé pour l'acte" jour={oniroAction.jourRecommande} />
                 ) : null}
                 {oniroAction.jours.length > 1 && oniroAction.jours.length <= 14 ? (
                   <div className="overflow-hidden rounded-xl border border-[#e7e2d8]">
@@ -1622,42 +1570,14 @@ export function ConsultationResult({
             {/* Objectif 4 : la réponse au songe et le jour de retour */}
             {oniroDemande ? (
               <div className="space-y-3">
-                <OniroSummary
-                  classe={oniroDemande.classe}
-                  favorables={oniroDemande.favorables}
-                  defavorables={oniroDemande.defavorables}
-                  neutres={oniroDemande.neutres}
-                  indice={oniroDemande.indice}
-                  orientation={oniroDemande.orientation}
-                />
-                <div
-                  className={`rounded-2xl border p-4 ${
-                    oniroDemande.verdict === "favorable"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : oniroDemande.verdict === "defavorable"
-                        ? "border-[#e5a58a] bg-[#fdf1e7]"
-                        : "border-[#c9a227]/50 bg-[#fffaf0]"
-                  }`}
+                <OniroSummary classe={oniroDemande.classe} orientation={oniroDemande.orientation} />
+                <ResultCard
+                  picto={oniroDemande.verdictPicto}
+                  label="Réponse du songe"
+                  phrase={oniroDemande.verdictLabel}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                    Réponse du songe
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={oniroDemande.verdictPicto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="font-serif text-xl font-semibold text-[#1e1b4b]">
-                      {oniroDemande.verdictLabel}
-                    </p>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#374151]">{oniroDemande.reponse}</p>
-                </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">{oniroDemande.reponse}</p>
+                </ResultCard>
                 {oniroDemande.jourRetour ? (
                   <JourCard titre="Jour où reposer la question" jour={oniroDemande.jourRetour} />
                 ) : null}
@@ -1666,77 +1586,30 @@ export function ConsultationResult({
 
             {/* Objectif 2 de la Médicométrie : le verdict de la relecture */}
             {medPasse ? (
-              <div
-                className={`rounded-2xl border p-4 ${
-                  medPasse.verdictPasse.key === "conforme"
-                    ? "border-[#9fc7a8] bg-[#f2faf4]"
-                    : medPasse.verdictPasse.key === "charge"
-                      ? "border-[#e5a58a] bg-[#fdf1e7]"
-                      : medPasse.verdictPasse.key === "a_verifier"
-                        ? "border-[#d6d3c9] bg-white"
-                        : "border-[#c9a227]/50 bg-[#fffaf0]"
-                }`}
+              <ResultCard
+                picto={medPasse.verdictPasse.picto}
+                label="Verdict de la relecture"
+                phrase={medPasse.verdictPasse.label}
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                  Verdict de la relecture
-                </p>
-                <div className="mt-1 flex items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={medPasse.verdictPasse.picto}
-                    alt=""
-                    width={44}
-                    height={44}
-                    className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                    draggable={false}
-                  />
-                  <p className="font-serif text-xl font-semibold text-[#1e1b4b]">
-                    {medPasse.verdictPasse.label}
-                  </p>
-                </div>
-                <p className="mt-1 text-sm text-[#374151]">{medPasse.verdictPasse.phrase}</p>
-              </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#374151]">{medPasse.verdictPasse.phrase}</p>
+              </ResultCard>
             ) : null}
 
             {/* Objectif 4 : le verdict du suivi */}
             {medSuivi ? (
-              <div
-                className={`rounded-2xl border p-4 ${
-                  medSuivi.verdictSuivi.key === "poursuivre"
-                    ? "border-[#9fc7a8] bg-[#f2faf4]"
-                    : medSuivi.verdictSuivi.key === "reexaminer"
-                      ? "border-[#e5a58a] bg-[#fdf1e7]"
-                      : "border-[#c9a227]/50 bg-[#fffaf0]"
-                }`}
+              <ResultCard
+                picto={medSuivi.verdictSuivi.picto}
+                label="Verdict du suivi"
+                phrase={medSuivi.verdictSuivi.label}
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                  Verdict du suivi
-                </p>
-                <div className="mt-1 flex items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={medSuivi.verdictSuivi.picto}
-                    alt=""
-                    width={44}
-                    height={44}
-                    className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                    draggable={false}
-                  />
-                  <p className="font-serif text-xl font-semibold text-[#1e1b4b]">
-                    {medSuivi.verdictSuivi.label}
-                  </p>
-                </div>
-                <p className="mt-1 text-sm text-[#374151]">{medSuivi.verdictSuivi.phrase}</p>
-              </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#374151]">{medSuivi.verdictSuivi.phrase}</p>
+              </ResultCard>
             ) : null}
 
             {/* Objectif 3 : la prévention — risques, mesures et amulette de saison */}
             {medPrevention ? (
               <div className="space-y-3">
-                <div className="rounded-2xl border border-[#0f766e]/30 bg-[#ecfdf5] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#0f766e]">
-                    Risques de la saison
-                  </p>
+                <ResultCard label="Risques de la saison">
                   <div className="mt-2 space-y-2">
                     {medPrevention.risques.map((risque) => (
                       <div key={risque.label} className="flex items-start gap-2">
@@ -1756,11 +1629,8 @@ export function ConsultationResult({
                       </div>
                     ))}
                   </div>
-                </div>
-                <div className="rounded-2xl border border-[#9fc7a8] bg-[#f2faf4] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#2f5d3a]">
-                    Mesures préventives de la saison
-                  </p>
+                </ResultCard>
+                <ResultCard label="Mesures préventives de la saison">
                   <div className="mt-2 space-y-2">
                     {medPrevention.mesures.map((mesure) => (
                       <div key={mesure.label} className="flex items-start gap-2">
@@ -1780,27 +1650,12 @@ export function ConsultationResult({
                       </div>
                     ))}
                   </div>
-                </div>
-                <div className="rounded-xl border border-[#c9a227]/40 bg-[#fffaf0] p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                    Amulette de la saison
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={medPrevention.amulette.picto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="text-sm text-[#374151]">
-                      <span className="font-semibold text-[#1e1b4b]">{medPrevention.amulette.label}</span>{" "}
-                      ({medPrevention.amulette.matiere}) : {medPrevention.amulette.fonction}.
-                    </p>
-                  </div>
-                </div>
+                </ResultCard>
+                <ResultCard
+                  picto={medPrevention.amulette.picto}
+                  label="Amulette de la saison"
+                  phrase={`${medPrevention.amulette.label} (${medPrevention.amulette.matiere}) : ${medPrevention.amulette.fonction}.`}
+                />
               </div>
             ) : null}
 
@@ -1809,14 +1664,16 @@ export function ConsultationResult({
                 parenthèses. */}
             {archiConstruction ? (
               <div className="space-y-3">
-                <div className="rounded-2xl border border-[#b45309]/30 bg-[#fffaf0] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#b45309]">
-                    Cotes de l&apos;édifice — conformes à votre intention
-                  </p>
-                  <p className="mt-1 text-sm text-[#374151]">
-                    Votre intention : <strong>{archiConstruction.intention.label}</strong>.{" "}
-                    {archiConstruction.intention.note}.
-                  </p>
+                <ResultCard
+                  picto={archiConstruction.type.picto}
+                  label="Cotes de l'édifice — conformes à votre intention"
+                  phrase={
+                    <>
+                      Votre intention : <strong>{archiConstruction.intention.label}</strong>.{" "}
+                      {archiConstruction.intention.note}.
+                    </>
+                  }
+                >
                   <dl className="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
                     {archiConstruction.cotes.map((cote) => (
                       <div key={cote.key} className="flex flex-col gap-0.5 rounded-lg bg-white px-3 py-2 ring-1 ring-[#e7e2d8]">
@@ -1870,7 +1727,7 @@ export function ConsultationResult({
                     <span className="font-semibold text-[#1e1b4b]">Assise : </span>
                     {archiConstruction.assise}
                   </p>
-                </div>
+                </ResultCard>
                 <p className="rounded-md bg-[#fdf1e7] px-2 py-1 text-[11px] leading-relaxed text-[#9a3412]">
                   Cotes tracées par le système d&apos;après vos indications, selon le canon de
                   l&apos;Archimétrie ; faites-les confirmer sur site avant toute décision de chantier.
@@ -1881,62 +1738,28 @@ export function ConsultationResult({
             {/* Objectif 2 de l'Archimétrie : le calendrier des travaux */}
             {archiCalendrier ? (
               <div className="space-y-3">
-                <div
-                  className={`rounded-2xl border p-4 ${
-                    archiCalendrier.verdict === "favorable"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : archiCalendrier.verdict === "defavorable"
-                        ? "border-[#e5a58a] bg-[#fdf1e7]"
-                        : "border-[#c9a227]/50 bg-[#fffaf0]"
-                  }`}
+                <ResultCard
+                  picto={archiCalendrier.verdictPicto}
+                  label="Verdict du calendrier"
+                  phrase={archiCalendrier.verdictLabel}
+                />
+                <ResultCard
+                  picto={archiCalendrier.saisonVisee.picto}
+                  label="Saison des dates choisies"
+                  phrase={`${archiCalendrier.saisonVisee.label}. ${archiCalendrier.saisonVisee.note}`}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                    Verdict du calendrier
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={archiCalendrier.verdictPicto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="font-serif text-xl font-semibold text-[#1e1b4b]">
-                      {archiCalendrier.verdictLabel}
-                    </p>
-                  </div>
-                </div>
-                <div className="rounded-xl border border-[#b45309]/30 bg-[#fffaf0] p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#b45309]">
-                    Saison des dates choisies
-                  </p>
-                  <p className="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium text-[#1e1b4b]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={archiCalendrier.saisonVisee.picto}
-                      alt=""
-                      width={30}
-                      height={30}
-                      className="h-[30px] w-[30px] rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    {archiCalendrier.saisonVisee.label}. {archiCalendrier.saisonVisee.note}
-                  </p>
-                  <p className="mt-1 text-xs text-[#6b7280]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">
                     Saison qui porte ces travaux : {archiCalendrier.travaux.saisonLabel}. {archiCalendrier.travaux.note}
                   </p>
-                </div>
+                </ResultCard>
                 {archiCalendrier.jourRecommande ? (
                   <JourCard
                     titre={archiCalendrier.verdict === "favorable" ? "Jalon recommandé de la plage" : "Jour le plus porteur de la plage"}
                     jour={archiCalendrier.jourRecommande}
-                    tone={archiCalendrier.verdict === "favorable" ? "green" : "gold"}
                   />
                 ) : null}
                 {archiCalendrier.jourReporte ? (
-                  <JourCard titre="Premier jour porteur après votre plage — reportez-y l'ouverture" jour={archiCalendrier.jourReporte} tone="green" />
+                  <JourCard titre="Premier jour porteur après votre plage — reportez-y l'ouverture" jour={archiCalendrier.jourReporte} />
                 ) : null}
                 {archiCalendrier.jours.length > 1 && archiCalendrier.jours.length <= 14 ? (
                   <div className="overflow-hidden rounded-xl border border-[#e7e2d8]">
@@ -1994,33 +1817,11 @@ export function ConsultationResult({
             {/* Objectif 3 : l'édifice debout — verdict du tiers central et entretien */}
             {archiExistant ? (
               <div className="space-y-3">
-                <div
-                  className={`rounded-2xl border p-4 ${
-                    archiExistant.verdict === "stable"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : archiExistant.verdict === "renversement"
-                        ? "border-[#e5a58a] bg-[#fdf1e7]"
-                        : "border-[#c9a227]/50 bg-[#fffaf0]"
-                  }`}
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                    Verdict de l'édifice debout
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={archiExistant.verdictPicto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="font-serif text-xl font-semibold text-[#1e1b4b]">
-                      {archiExistant.verdictLabel}
-                    </p>
-                  </div>
-                </div>
+                <ResultCard
+                  picto={archiExistant.verdictPicto}
+                  label="Verdict de l'édifice debout"
+                  phrase={archiExistant.verdictLabel}
+                />
                 {Object.keys(archiExistant.values).length ? (
                   <>
                     <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -2036,10 +1837,7 @@ export function ConsultationResult({
                     </p>
                   </>
                 ) : null}
-                <div className="rounded-2xl border border-[#9fc7a8] bg-[#f2faf4] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#2f5d3a]">
-                    Entretien de l'édifice — les vérifications qui parlent
-                  </p>
+                <ResultCard label="Entretien de l'édifice — les vérifications qui parlent">
                   <div className="mt-2 space-y-2">
                     {archiExistant.mesures.map((mesure) => (
                       <div key={mesure.label} className="flex items-start gap-2">
@@ -2059,7 +1857,7 @@ export function ConsultationResult({
                       </div>
                     ))}
                   </div>
-                </div>
+                </ResultCard>
               </div>
             ) : null}
 
@@ -2074,13 +1872,9 @@ export function ConsultationResult({
                         : "Jour choisi pour le rite"
                     }
                     jour={archiFondation.jourRite}
-                    tone={archiFondation.jourRite.statut === "funeste" ? "gold" : "green"}
                   />
                 ) : null}
-                <div className="rounded-2xl border border-[#b45309]/30 bg-[#fffaf0] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#b45309]">
-                    La conduite réglée du chantier sacré — pas à pas
-                  </p>
+                <ResultCard label="La conduite réglée du chantier sacré — pas à pas">
                   <div className="mt-3 space-y-2.5">
                     {archiFondation.etapes.map((etape, index) => (
                       <div key={`${etape.label}-${index}`} className="flex items-start gap-2">
@@ -2102,126 +1896,57 @@ export function ConsultationResult({
                       </div>
                     ))}
                   </div>
-                </div>
+                </ResultCard>
               </div>
             ) : null}
 
             {conseil ? (
               <div className="space-y-4">
                 {/* Verdict clair, sans ambiguïté */}
-                <div
-                  className={`rounded-2xl border p-4 ${
-                    conseil.verdict === "favorable"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : conseil.verdict === "conditionne"
-                        ? "border-[#c9a227]/50 bg-[#fffaf0]"
-                        : "border-[#e5a58a] bg-[#fdf1e7]"
-                  }`}
+                <ResultCard
+                  picto={conseil.verdictPicto}
+                  label={`Verdict pour ${conseil.activite.label.toLowerCase()}`}
+                  phrase={conseil.verdictLabel}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                    Verdict pour {conseil.activite.label.toLowerCase()}
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={conseil.verdictPicto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="font-serif text-2xl font-semibold text-[#1e1b4b]">
-                      {conseil.verdictLabel}
-                    </p>
-                  </div>
-                  <p className="mt-1 text-sm text-[#374151]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">
                     {conseil.dateDebut === conseil.dateFin
                       ? `Action visée le ${formatLong(conseil.dateDebut)}`
                       : `Plage visée : du ${formatLong(conseil.dateDebut)} au ${formatLong(conseil.dateFin)}`}
                   </p>
-                </div>
+                </ResultCard>
 
                 {/* Jour recommandé */}
                 {conseil.jourRecommande ? (
-                  <div className="rounded-2xl border border-[#c9a227]/40 bg-[#fffaf0] p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                      {conseil.verdict === "defavorable"
+                  <JourCard
+                    titre={
+                      conseil.verdict === "defavorable"
                         ? "Jour le moins défavorable de votre plage"
-                        : "Jour recommandé"}
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={conseil.jourRecommande.picto}
-                        alt=""
-                        width={56}
-                        height={56}
-                        className="h-14 w-14 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                        draggable={false}
-                      />
-                      <div>
-                        <p className="text-lg font-semibold capitalize text-[#1e1b4b]">
-                          {formatLong(conseil.jourRecommande.dateIso)}
-                        </p>
-                        <p className="flex flex-wrap items-center gap-2 text-sm text-[#6b7280]">
-                          <span className="inline-flex items-center gap-1">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={lunePictoDeLabel(conseil.jourRecommande.lune)} alt="" width={18} height={18} className="h-[18px] w-[18px] rounded-full bg-white object-contain" draggable={false} />
-                            {conseil.jourRecommande.lune}
-                          </span>
-                          <span className="inline-flex items-center gap-1">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={`/img/pictos/jour_${conseil.jourRecommande.statut === "faste" ? "faste" : conseil.jourRecommande.statut === "funeste" ? "funeste" : "nevralgique"}.png`} alt="" width={18} height={18} className="h-[18px] w-[18px] rounded-full bg-white object-contain" draggable={false} />
-                            {statutTitrePlain(conseil.jourRecommande.statut)}
-                          </span>
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-sm text-[#374151]">{conseil.jourRecommande.note}</p>
-                  </div>
+                        : "Jour recommandé"
+                    }
+                    jour={conseil.jourRecommande}
+                  />
                 ) : null}
 
                 {/* Jour de report quand le ciel s'oppose ou que l'acte doit être définitif */}
                 {conseil.jourReporte && conseil.verdict !== "favorable" ? (
-                  <div className="rounded-2xl border border-[#9fc7a8] bg-[#f2faf4] p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#2f5d3a]">
-                      {conseil.verdict === "defavorable"
+                  <JourCard
+                    titre={
+                      conseil.verdict === "defavorable"
                         ? conseil.reportePorteur
                           ? "Premier jour vraiment porteur : reportez-y l'action"
                           : "Jour le moins défavorable après votre plage"
-                        : "Si l'acte doit être définitif, gardez-le pour ce jour"}
-                    </p>
-                    <p className="mt-2 text-lg font-semibold capitalize text-[#1e1b4b]">
-                      {formatLong(conseil.jourReporte.dateIso)}
-                    </p>
-                    <p className="mt-1 text-sm text-[#374151]">{conseil.jourReporte.note}</p>
-                  </div>
+                        : "Si l'acte doit être définitif, gardez-le pour ce jour"
+                    }
+                    jour={conseil.jourReporte}
+                  />
                 ) : null}
 
                 {/* Situation le jour de la consultation */}
-                <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                    Ciel du jour de la consultation ({formatLong(conseil.dateConsultation)})
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-[#1e1b4b]">
-                    <span className="inline-flex items-center gap-2">
-                      {conseil.statutConsultation.decanPicto ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={conseil.statutConsultation.decanPicto}
-                          alt=""
-                          width={30}
-                          height={30}
-                          className="inline-block h-[30px] w-[30px] rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                          draggable={false}
-                        />
-                      ) : null}
-                      {statutTitrePlain(conseil.statutConsultation.statut)}
-                    </span>
-                  </p>
-                  <p className="mt-0.5 text-sm text-[#6b7280]">{conseil.statutConsultation.note}</p>
-                </div>
+                <ResultCard
+                  picto={conseil.statutConsultation.decanPicto}
+                  label={`Ciel du jour de la consultation (${formatLong(conseil.dateConsultation)})`}
+                  phrase={`${statutTitrePlain(conseil.statutConsultation.statut)}. ${conseil.statutConsultation.note}`}
+                />
 
                 {/* Jours visés détaillés (plages courtes seulement) */}
                 {conseil.jours.length > 1 && conseil.jours.length <= 14 ? (
@@ -2268,107 +1993,52 @@ export function ConsultationResult({
             {evenement ? (
               <div className="space-y-4">
                 {/* Verdict du ciel sur l'événement révolu */}
-                <div
-                  className={`rounded-2xl border p-4 ${
-                    evenement.verdict === "porte"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : evenement.verdict === "contrarie"
-                        ? "border-[#e5a58a] bg-[#fdf1e7]"
-                        : "border-[#c9a227]/50 bg-[#fffaf0]"
-                  }`}
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                    Ce que le ciel disait de cet événement
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={evenement.verdictPicto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="font-serif text-2xl font-semibold text-[#1e1b4b]">{evenement.verdictLabel}</p>
-                  </div>
-                </div>
+                <ResultCard
+                  picto={evenement.verdictPicto}
+                  label="Ce que le ciel disait de cet événement"
+                  phrase={evenement.verdictLabel}
+                />
 
                 {/* Ciel du jour de l'événement */}
-                <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                    Ciel du jour de l&apos;événement
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-3">
-                    {evenement.decanJour ? (
-                      <>
+                {evenement.decanJour ? (
+                  <ResultCard
+                    picto={evenement.decanJour.picto}
+                    label={`Ciel du jour de l'événement — ${statutTitrePlain(evenement.statut)}`}
+                    phrase={evenement.decanJour.plain}
+                  >
+                    <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#6b7280]">
+                      <span className="inline-flex items-center gap-1">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={evenement.decanJour.picto}
+                          src={evenement.lunePicto}
                           alt=""
-                          width={52}
-                          height={52}
-                          className="h-[52px] w-[52px] rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
+                          width={18}
+                          height={18}
+                          className="h-[18px] w-[18px] rounded-full bg-white object-contain"
                           draggable={false}
                         />
-                        <div>
-                          <p className="text-sm font-semibold text-[#1e1b4b]">
-                            Ciel de ce jour — {statutTitrePlain(evenement.statut)}
-                          </p>
-                          <p className="text-xs text-[#6b7280]">{evenement.decanJour.plain}</p>
-                        </div>
-                      </>
-                    ) : (
-                      <div>
-                        <p className="text-sm font-semibold text-[#1e1b4b]">{evenement.epagomeneJour}</p>
-                        <p className="text-xs text-[#6b7280]">Un jour à part, hors des trente-six temps de l'année.</p>
-                      </div>
-                    )}
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <span className="flex items-center gap-1.5 rounded-full border border-[#0f766e]/30 bg-[#ecfdf5] px-2.5 py-1 text-xs font-medium text-[#0f766e]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={evenement.lunePicto} alt="" width={20} height={20} className="h-5 w-5 rounded-full bg-white object-contain" draggable={false} />
-                      {evenement.lune}
-                    </span>
-                    <span className="flex items-center gap-1.5 rounded-full border border-[#c9a227]/40 bg-[#fffaf0] px-2.5 py-1 text-xs font-medium text-[#8a6d1f]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={evenement.statutPicto} alt="" width={20} height={20} className="h-5 w-5 rounded-full bg-white object-contain" draggable={false} />
-                      Jour {evenement.statut}
-                    </span>
-                    <span className="rounded-full border border-[#d6d3c9] bg-white px-2.5 py-1 text-xs font-medium text-[#374151]">
-                      {evenement.affinitePhrase}
-                    </span>
-                  </div>
-                </div>
+                        {evenement.lune}
+                      </span>
+                      <span>{evenement.affinitePhrase}</span>
+                    </p>
+                  </ResultCard>
+                ) : (
+                  <ResultCard
+                    label={`Ciel du jour de l'événement — ${statutTitrePlain(evenement.statut)}`}
+                    phrase={
+                      evenement.epagomeneJour
+                        ? `${evenement.epagomeneJour}. Un jour à part, hors des trente-six temps de l'année.`
+                        : "Un jour à part, hors des trente-six temps de l'année."
+                    }
+                  />
+                )}
 
                 {/* Jour de reprise */}
                 {evenement.jourRetour ? (
-                  <div className="rounded-2xl border border-[#9fc7a8] bg-[#f2faf4] p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#2f5d3a]">
-                      Premier jour porteur pour reprendre cette affaire
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={evenement.jourRetour.picto}
-                        alt=""
-                        width={48}
-                        height={48}
-                        className="h-12 w-12 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                        draggable={false}
-                      />
-                      <div>
-                        <p className="text-lg font-semibold capitalize text-[#1e1b4b]">
-                          {formatLong(evenement.jourRetour.dateIso)}
-                        </p>
-                        <p className="text-sm text-[#6b7280]">
-                          Jour {evenement.jourRetour.statut} · {evenement.jourRetour.lune}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-sm text-[#374151]">{evenement.jourRetour.note}</p>
-                  </div>
+                  <JourCard
+                    titre="Premier jour porteur pour reprendre cette affaire"
+                    jour={evenement.jourRetour}
+                  />
                 ) : null}
               </div>
             ) : null}
@@ -2376,108 +2046,54 @@ export function ConsultationResult({
             {demande ? (
               <div className="space-y-4">
                 {/* Réponse claire de l'oracle */}
-                <div
-                  className={`rounded-2xl border p-4 ${
-                    demande.verdict === "favorable"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : demande.verdict === "conditionne"
-                        ? "border-[#c9a227]/50 bg-[#fffaf0]"
-                        : "border-[#e5a58a] bg-[#fdf1e7]"
-                  }`}
+                <ResultCard
+                  picto={demande.verdictPicto}
+                  label={`Réponse de l'oracle — ${demande.theme.label}`}
+                  phrase={demande.verdictLabel}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
-                    Réponse de l&apos;oracle — {demande.theme.label}
-                  </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={demande.verdictPicto}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <p className="font-serif text-2xl font-semibold text-[#1e1b4b]">{demande.verdictLabel}</p>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#374151]">{demande.reponse}</p>
-                </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">{demande.reponse}</p>
+                </ResultCard>
 
                 {/* Ciel du jour de la consultation */}
-                <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                    Ciel du jour de la consultation
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-3">
-                    {demande.decanJour ? (
-                      <>
+                {demande.decanJour ? (
+                  <ResultCard
+                    picto={demande.decanJour.picto}
+                    label={`Ciel du jour de la consultation — ${statutTitrePlain(demande.statut)}`}
+                    phrase={demande.decanJour.plain}
+                  >
+                    <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#6b7280]">
+                      <span className="inline-flex items-center gap-1">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={demande.decanJour.picto}
+                          src={demande.lunePicto}
                           alt=""
-                          width={52}
-                          height={52}
-                          className="h-[52px] w-[52px] rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
+                          width={18}
+                          height={18}
+                          className="h-[18px] w-[18px] rounded-full bg-white object-contain"
                           draggable={false}
                         />
-                        <div>
-                          <p className="text-sm font-semibold text-[#1e1b4b]">
-                            Ciel du jour de la consultation — {statutTitrePlain(demande.statut)}
-                          </p>
-                          <p className="text-xs text-[#6b7280]">{demande.decanJour.plain}</p>
-                        </div>
-                      </>
-                    ) : (
-                      <div>
-                        <p className="text-sm font-semibold text-[#1e1b4b]">{demande.epagomeneJour}</p>
-                        <p className="text-xs text-[#6b7280]">Un jour à part, hors des trente-six temps de l'année.</p>
-                      </div>
-                    )}
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <span className="flex items-center gap-1.5 rounded-full border border-[#0f766e]/30 bg-[#ecfdf5] px-2.5 py-1 text-xs font-medium text-[#0f766e]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={demande.lunePicto} alt="" width={20} height={20} className="h-5 w-5 rounded-full bg-white object-contain" draggable={false} />
-                      {demande.lune}
-                    </span>
-                    <span className="flex items-center gap-1.5 rounded-full border border-[#c9a227]/40 bg-[#fffaf0] px-2.5 py-1 text-xs font-medium text-[#8a6d1f]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={demande.statutPicto} alt="" width={20} height={20} className="h-5 w-5 rounded-full bg-white object-contain" draggable={false} />
-                      Jour {demande.statut}
-                    </span>
-                    <span className="rounded-full border border-[#d6d3c9] bg-white px-2.5 py-1 text-xs font-medium text-[#374151]">
-                      {demande.affinitePhrase}
-                    </span>
-                  </div>
-                </div>
+                        {demande.lune}
+                      </span>
+                      <span>{demande.affinitePhrase}</span>
+                    </p>
+                  </ResultCard>
+                ) : (
+                  <ResultCard
+                    label={`Ciel du jour de la consultation — ${statutTitrePlain(demande.statut)}`}
+                    phrase={
+                      demande.epagomeneJour
+                        ? `${demande.epagomeneJour}. Un jour à part, hors des trente-six temps de l'année.`
+                        : "Un jour à part, hors des trente-six temps de l'année."
+                    }
+                  />
+                )}
 
                 {/* Jour de retour si le ciel s'oppose */}
                 {demande.jourRetour ? (
-                  <div className="rounded-2xl border border-[#9fc7a8] bg-[#f2faf4] p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#2f5d3a]">
-                      Revenez porter votre demande ce jour-là
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={demande.jourRetour.picto}
-                        alt=""
-                        width={48}
-                        height={48}
-                        className="h-12 w-12 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                        draggable={false}
-                      />
-                      <div>
-                        <p className="text-lg font-semibold capitalize text-[#1e1b4b]">
-                          {formatLong(demande.jourRetour.dateIso)}
-                        </p>
-                        <p className="text-sm text-[#6b7280]">
-                          Jour {demande.jourRetour.statut} · {demande.jourRetour.lune}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-sm text-[#374151]">{demande.jourRetour.note}</p>
-                  </div>
+                  <JourCard
+                    titre="Revenez porter votre demande ce jour-là"
+                    jour={demande.jourRetour}
+                  />
                 ) : null}
               </div>
             ) : null}
@@ -2485,96 +2101,26 @@ export function ConsultationResult({
             {stello ? (
               <div className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#c9a227]/40 bg-[#fffaf0] p-3">
-                  <div className="flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={stello.decan.picto}
-                      alt=""
-                      width={56}
-                      height={56}
-                      className="h-14 w-14 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                        Ce que le ciel de votre naissance vous donne
-                      </p>
-                      <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">
-                        {stello.decan.plain}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                    Ce que porte votre saison de naissance
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">
-                    {stello.triade ? "Le temps de l'année où vous êtes né" : "Une naissance hors des saisons courantes"}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#6b7280]">
-                    {stello.triade ? stello.triade.plain : stello.periodeNote}
-                  </p>
-                </div>
-                <div
-                  className={`rounded-xl border p-3 ${
-                    stello.statut === "faste"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : stello.statut === "funeste"
-                        ? "border-[#e5a58a] bg-[#fdf1e7]"
-                        : "border-[#d6d3c9] bg-white"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                      Le jour de votre naissance
-                    </p>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/img/pictos/jour_${stello.statut === "faste" ? "faste" : stello.statut === "funeste" ? "funeste" : "nevralgique"}.png`}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="h-8 w-8 rounded-full bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                  </div>
-                  <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">
-                    {statutTitrePlain(stello.statut)}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#6b7280]">
-                    {statutNaissancePlain(stello.statut)}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[#e7e2d8] bg-white p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                      Le moment de votre naissance
-                    </p>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={lunePictoDeLabel(`${stello.phase.zone === "croissant" ? "lune croissante" : stello.phase.zone === "premier quartier" ? "lune au premier quartier" : stello.phase.zone === "pleine lune" ? "pleine lune" : "lune déclinante"}`)}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="h-8 w-8 rounded-full bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                  </div>
-                  <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">
-                    {stello.phase.zone === "croissant"
-                      ? "Le temps où les choses prennent racine"
-                      : stello.phase.zone === "premier quartier"
-                        ? "Le temps où l'on tranche et décide"
-                        : stello.phase.zone === "pleine lune"
-                          ? "Le temps où tout se voit au grand jour"
-                          : "Le temps où l'on range et termine"}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#6b7280]">
-                    {momentNaissancePlain(stello.phase.zone)}
-                  </p>
-                </div>
+                <ResultCard
+                  picto={stello.decan.picto}
+                  label="Ce que le ciel de votre naissance vous donne"
+                  phrase={stello.decan.plain}
+                />
+                <ResultCard
+                  picto={saisonPicto}
+                  label="Ce que porte votre saison de naissance"
+                  phrase={stello.triade ? stello.triade.plain : stello.periodeNote}
+                />
+                <ResultCard
+                  picto={`/img/pictos/jour_${stello.statut === "faste" ? "faste" : stello.statut === "funeste" ? "funeste" : "nevralgique"}.png`}
+                  label="Le jour de votre naissance"
+                  phrase={statutNaissancePlain(stello.statut)}
+                />
+                <ResultCard
+                  picto={lunePictoDeLabel(`${stello.phase.zone === "croissant" ? "lune croissante" : stello.phase.zone === "premier quartier" ? "lune au premier quartier" : stello.phase.zone === "pleine lune" ? "pleine lune" : "lune déclinante"}`)}
+                  label="Le moment de votre naissance"
+                  phrase={momentNaissancePlain(stello.phase.zone)}
+                />
               </div>
 
               {/* Les grandes périodes de la vie, dites simplement */}
@@ -2659,113 +2205,42 @@ export function ConsultationResult({
             {medico ? (
               <div className="space-y-4">
                 {medico.affections.length ? (
-                  <div className="rounded-xl border border-[#c9a227]/40 bg-[#fffaf0] p-3">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                      Affection(s) identifiée(s)
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-[#1e1b4b]">
-                      {medico.affections.join(" ; ")}
-                    </p>
-                  </div>
+                  <ResultCard
+                    label="Affection(s) identifiée(s)"
+                    phrase={medico.affections.join(" ; ")}
+                  />
                 ) : null}
                 {medico.cases.map((cas) => (
-                  <div
+                  <ResultCard
                     key={`diag-${cas.key}`}
-                    className={`rounded-xl border p-4 ${
-                      cas.incertain
-                        ? "border-[#d6d3c9] bg-white"
-                        : cas.verdict.key === "A1"
-                          ? "border-[#9fc7a8] bg-[#f2faf4]"
-                          : cas.verdict.key === "A2"
-                            ? "border-[#c9a227]/50 bg-[#fffaf0]"
-                            : "border-[#e5a58a] bg-[#fdf1e7]"
-                    }`}
+                    picto={cas.picto}
+                    label={`${cas.label} — ${cas.kemit}`}
+                    phrase={cas.incertain ? "Cas indécis : reprenez l'examen." : `${cas.verdict.key} · ${cas.verdict.label}`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={cas.picto}
-                          alt=""
-                          width={40}
-                          height={40}
-                          className="h-10 w-10 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                          draggable={false}
-                        />
-                        <div>
-                          <p className="text-sm font-semibold text-[#1e1b4b]">
-                            {cas.label}{" "}
-                            <span className="italic font-normal">— {cas.kemit}</span>
-                          </p>
-                          <p className="text-[11px] text-[#6b7280]">
-                            {cas.domainLabel} · {cas.source}
-                          </p>
-                        </div>
-                      </div>
-                      {cas.incertain ? (
-                        <span className="rounded-full bg-[#f4f4f5] px-2.5 py-1 text-[11px] font-semibold text-[#71717a]">
-                          INDÉCIS — renvoi à l&apos;examen
-                        </span>
-                      ) : (
-                        <span
-                          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                            cas.verdict.key === "A1"
-                              ? "bg-[#e6f4ea] text-[#2f5d3a]"
-                              : cas.verdict.key === "A2"
-                                ? "bg-[#fbf6e9] text-[#8a6d1f]"
-                                : "bg-[#fdeae0] text-[#9a3412]"
-                          }`}
-                        >
-                          {cas.verdict.key} · {cas.verdict.label}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1.5 text-sm font-medium text-[#1f2937]">
-                      {cas.verdict.label} {cas.verdict.formule}
+                    <p className="mt-1 text-xs text-[#6b7280]">
+                      {cas.domainLabel} · {cas.source}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#6b7280]">
+                    <p className="mt-1.5 text-sm font-medium text-[#1f2937]">{cas.verdict.formule}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#6b7280]">
                       {cas.dScore
                         ? `Diagnostic ${parseFloat(cas.dScore.replace(",", ".")) >= 1 ? "confirmé" : "non confirmé"} par les signes relevés · `
                         : ""}
                       {cas.verdict.conduite}
                     </p>
-                  </div>
+                  </ResultCard>
                 ))}
-                <div
-                  className={`rounded-xl border p-3 ${
-                    medico.verdictGlobal.key === "A1"
-                      ? "border-[#9fc7a8] bg-[#f2faf4]"
-                      : medico.verdictGlobal.key === "A2"
-                        ? "border-[#c9a227]/50 bg-[#fffaf0]"
-                        : "border-[#e5a58a] bg-[#fdf1e7]"
-                  }`}
+                <ResultCard
+                  picto={medico.verdictGlobal.picto}
+                  label={`Verdict dominant — ${medico.verdictGlobal.key}`}
+                  phrase={medico.verdictGlobal.label}
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#a87926]">
-                    Verdict dominant — {medico.verdictGlobal.key}
+                  <p className="mt-1 text-xs italic leading-relaxed text-[#374151]">
+                    {medico.verdictGlobal.formule}
                   </p>
-                  <div className="mt-1 flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={medico.verdictGlobal.picto}
-                      alt=""
-                      width={48}
-                      height={48}
-                      className="h-12 w-12 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                      draggable={false}
-                    />
-                    <div>
-                      <p className="text-sm font-semibold text-[#1e1b4b]">
-                        {medico.verdictGlobal.label}
-                      </p>
-                      <p className="text-sm italic text-[#374151]">
-                        {medico.verdictGlobal.formule}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="mt-0.5 text-xs text-[#6b7280]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#374151]">
                     {medico.verdictGlobal.conduite}
                   </p>
-                </div>
+                </ResultCard>
               </div>
             ) : null}
 

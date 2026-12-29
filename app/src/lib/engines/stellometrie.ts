@@ -67,18 +67,18 @@ export const DECANS: Decan[] = [
 export type Triade = { k: number; nom: string; domaine: string; /** La saison de l'année dite simplement à la personne. */ plain: string };
 
 export const TRIADES: Triade[] = [
-  { k: 1, nom: "Création", domaine: "Début de l'année, origine, naissance", plain: "Votre saison de naissance est le temps des commencements. Ce qui démarre alors garde l'élan de toute l'année." },
-  { k: 2, nom: "Croissance", domaine: "Nourriture, agriculture, enfance", plain: "Votre saison de naissance est le temps où tout pousse. Les projets et les enfants prennent de la force." },
-  { k: 3, nom: "Eau", domaine: "Crue du Nil, émotions, fertilité", plain: "Votre saison de naissance est le temps des eaux hautes. Les émotions et les ressources montent, il faut garder le lit du fleuve." },
-  { k: 4, nom: "Chaleur", domaine: "Sécheresse, épreuves, force", plain: "Votre saison de naissance est le temps des chaleurs. Les épreuves montent, il faut tenir bon et économiser ses forces." },
-  { k: 5, nom: "Récolte", domaine: "Abondance, récompense, mariage", plain: "Votre saison de naissance est le temps de la récolte. Ce qui a été semé se ramasse, les récompenses et les unions se partagent." },
-  { k: 6, nom: "Mort", domaine: "Transformation, renaissance, mystères", plain: "Votre saison de naissance est le temps des fins et des renaissances. Ce qui est clos se dépose, ce qui revient se prépare." },
-  { k: 7, nom: "Protection", domaine: "Guerre, défense, courage", plain: "Votre saison de naissance est le temps des gardes. Protéger les siens, tenir les portes, garder courage." },
-  { k: 8, nom: "Sagesse", domaine: "Écriture, connaissance, magie", plain: "Votre saison de naissance est le temps des écrits. Apprendre, noter, mettre les comptes au net." },
-  { k: 9, nom: "Voyage", domaine: "Commerce, navigation, découverte", plain: "Votre saison de naissance est le temps des routes. Les départs et les échanges se font dans le bon sens." },
-  { k: 10, nom: "Justice", domaine: "équilibre, justice, loi", plain: "Votre saison de naissance est le temps des balances. Régler les différends, rendre à chacun le sien." },
-  { k: 11, nom: "Transformation", domaine: "Héka, magie, alchimie", plain: "Votre saison de naissance est le temps des changements profonds. Les choses changent de nature, il faut les accompagner." },
-  { k: 12, nom: "Achèvement", domaine: "Finalité, bilan, renaissance", plain: "Votre saison de naissance est le temps des clôtures. Terminer, faire les comptes, préparer la page suivante." },
+  { k: 1, nom: "Création", domaine: "Début de l'année, origine, naissance", plain: "Votre saison de naissance vous donne l'élan des commencements. Ce que vous engagez alors garde sa force toute l'année." },
+  { k: 2, nom: "Croissance", domaine: "Nourriture, agriculture, enfance", plain: "Votre saison de naissance vous donne le goût de faire grandir. Les projets et les enfants prennent de la force autour de vous." },
+  { k: 3, nom: "Eau", domaine: "Crue du Nil, émotions, fertilité", plain: "Votre saison de naissance vous donne la puissance des eaux hautes. Les émotions et les ressources montent, et vous apprenez à leur garder un lit." },
+  { k: 4, nom: "Chaleur", domaine: "Sécheresse, épreuves, force", plain: "Votre saison de naissance vous donne la force de traverser les épreuves. Vous tenez bon et vous savez ménager ce qui compte." },
+  { k: 5, nom: "Récolte", domaine: "Abondance, récompense, mariage", plain: "Votre saison de naissance vous donne le goût de la récolte et du partage. Ce qui a été semé se ramasse, et les récompenses comme les unions se partagent." },
+  { k: 6, nom: "Mort", domaine: "Transformation, renaissance, mystères", plain: "Votre saison de naissance vous donne le sens des fins et des renaissances. Vous savez déposer ce qui est clos et préparer ce qui revient." },
+  { k: 7, nom: "Protection", domaine: "Guerre, défense, courage", plain: "Votre saison de naissance vous donne le courage de garder et de défendre. Vous protégez les vôtres et vous tenez aux portes qui comptent." },
+  { k: 8, nom: "Sagesse", domaine: "Écriture, connaissance, magie", plain: "Votre saison de naissance vous donne le goût d'apprendre et d'écrire. Vous aimez consigner ce que vous savez et mettre les comptes au net." },
+  { k: 9, nom: "Voyage", domaine: "Commerce, navigation, découverte", plain: "Votre saison de naissance vous donne le goût des routes et des échanges. Les départs et les rencontres prennent sens quand vous les préparez." },
+  { k: 10, nom: "Justice", domaine: "équilibre, justice, loi", plain: "Votre saison de naissance vous donne le sens de l'équilibre et de la justice. Vous savez régler les différends et rendre à chacun ce qui lui revient." },
+  { k: 11, nom: "Transformation", domaine: "Héka, magie, alchimie", plain: "Votre saison de naissance vous donne le goût des changements profonds. Vous savez accompagner ce qui change de nature." },
+  { k: 12, nom: "Achèvement", domaine: "Finalité, bilan, renaissance", plain: "Votre saison de naissance vous donne le sens des clôtures. Vous savez terminer, faire les comptes et préparer la page suivante." },
 ];
 
 export const STELLOMETRIE_SOURCE =
@@ -125,10 +125,10 @@ export function statutPhrasePlain(statut: string): string {
 }
 
 export function momentNaissancePlain(zone: string): string {
-  if (zone === "croissant") return "Vous êtes venu au monde au temps où les choses prennent racine. Ce qui démarre avec vous grandit et vos commencements portent.";
-  if (zone === "premier quartier") return "Vous êtes venu au monde au moment de trancher. Vous savez donner une direction claire à ce qui est en route.";
-  if (zone === "pleine lune") return "Vous êtes venu au monde au moment où les forces étaient à leur comble. Vous avancez à visage découvert.";
-  return "Vous êtes venu au monde au moment des clôtures. Vous savez terminer et laisser partir.";
+  if (zone === "croissant") return "Le moment de votre naissance vous donne la force de commencer et de faire grandir. Ce que vous engagez alors prend racine et porte.";
+  if (zone === "premier quartier") return "Le moment de votre naissance vous donne le sens de la décision. Vous savez trancher et donner une direction claire à ce qui est en route.";
+  if (zone === "pleine lune") return "Le moment de votre naissance vous donne une force pleine et visible. Vous avancez à visage découvert.";
+  return "Le moment de votre naissance vous donne le sens de l'achèvement. Vous savez terminer ce qui est commencé et laisser partir ce qui est fini.";
 }
 
 export type MoonPhase = { age: number; zone: string; IL: number };
@@ -1080,7 +1080,7 @@ export function cheminDeVie(input: {
         periode: "Hors des trente-six temps",
         influence: 0,
         influenceTexte: "Jour hors des trente-six temps de l'année, naissance d'une grande figure",
-        plain: "Vous êtes né un jour à part, créé hors des trente-six temps de l'année. Ce jour vous donne une part d'inconnu, d'indépendance et d'accès aux portes rares.",
+        plain: "Le ciel de votre naissance vous donne une part d'inconnu, d'indépendance et l'accès aux portes rares. Vous êtes né un jour à part, hors des trente-six temps de l'année.",
         vie: "Dans cette période, vivez sur mesure : votre chemin se règle surtout sur le ciel des jours et sur ce que vous engagez.",
         picto: `${P}/decan_epagomene.png`,
       };
@@ -1164,9 +1164,9 @@ export function cheminDeVie(input: {
 }
 
 export function statutNaissancePlain(statut: string): string {
-  if (statut === "faste") return "Le jour de votre naissance était un jour porteur. Vous avez de l'aplomb et ce que vous démarrez tient debout.";
-  if (statut === "funeste") return "Le jour de votre naissance était un jour pesant. Vous avez appris à traverser les moments lourds et à protéger les vôtres.";
-  return "Le jour de votre naissance était un jour partagé. Vous avez l'art de la mesure et du bon moment.";
+  if (statut === "faste") return "Le jour de votre naissance vous donne de l'aplomb. Vous démarrez ce qui tient debout.";
+  if (statut === "funeste") return "Le jour de votre naissance vous donne la force de traverser les épreuves. Vous avez appris à protéger les vôtres.";
+  return "Le jour de votre naissance vous donne l'art de la mesure. Vous savez agir au bon moment.";
 }
 
 const RITUEL_PARTAGE: Rituel = {
