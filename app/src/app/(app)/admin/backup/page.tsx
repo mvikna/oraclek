@@ -3,13 +3,14 @@ import { Download, ShieldAlert } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
-import { isPublicDemo } from "@/lib/auth";
+import { getAdminPageUser, isPublicDemo } from "@/lib/auth";
 import { RestoreForm } from "./restore-form";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Sauvegarde et restauration" };
 
-export default function BackupPage() {
+export default async function BackupPage() {
+  await getAdminPageUser();
   const demo = isPublicDemo();
   return (
     <div className="space-y-6">

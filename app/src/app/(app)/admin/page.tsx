@@ -1,9 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, DatabaseBackup, HeartPulse, HelpCircle, Info, Settings } from "lucide-react";
+import { ArrowRight, BookOpen, DatabaseBackup, HeartPulse, HelpCircle, Info, Settings, UserCog } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardContent } from "@/components/ui/card";
+import { getAdminPageUser } from "@/lib/auth";
 
 const ITEMS = [
+  {
+    href: "/admin/users",
+    icon: UserCog,
+    title: "Comptes",
+    description: "Créer les comptes Oracle ou Administrateur, modifier les rôles et les mots de passe.",
+  },
   {
     href: "/admin/knowledge",
     icon: BookOpen,
@@ -39,7 +46,8 @@ const ITEMS = [
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Administration" };
 
-export default function AdminPage() {
+export default async function AdminPage() {
+  await getAdminPageUser();
   return (
     <div className="space-y-6">
       <PageHeader

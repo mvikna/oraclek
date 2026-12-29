@@ -9,6 +9,10 @@ import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { analyzeConsultationAction, type AnalyzeState } from "@/app/(app)/consult/[group]/actions";
 import { ConsultationResult } from "@/components/consult/consultation-result";
 import { BrouillonBanniere } from "@/components/consult/brouillon-banniere";
+import {
+  AutoConsultationMention,
+  AutoConsultationPrescriptionMention,
+} from "@/components/auto-consultation/auto-consultation-mention";
 import { useBrouillon, effacerBrouillon } from "@/lib/brouillons";
 import { buttonVariantsLink, type ClientOption } from "@/components/consult/shared";
 import {
@@ -108,9 +112,11 @@ const USAGE_STEP_LABELS: Record<MedUsage, string[]> = {
 export function MedicometrieForm({
   clients,
   initialClientId,
+  autoConsultation = false,
 }: {
   clients: ClientOption[];
   initialClientId?: number;
+  autoConsultation?: boolean;
 }) {
   const [step, setStep] = useBrouillon("medicometrie", "step", 1);
   const [usage, setUsage] = useBrouillon<MedUsage>("medicometrie", "usage", "examen");
@@ -134,7 +140,9 @@ export function MedicometrieForm({
   const [state, setState] = useState<AnalyzeState | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const steps = USAGE_STEP_LABELS[usage];
+  const steps = autoConsultation
+    ? USAGE_STEP_LABELS[usage].map((label, index) => (index === 2 ? "Diagnostic" : label))
+    : USAGE_STEP_LABELS[usage];
 
   const selectedCases = MED_CASES.filter((cas) => caseKeys.includes(cas.key));
   /* Recherche dans la table des cas : par nom ou nom traditional, sans tenir
@@ -184,7 +192,7 @@ export function MedicometrieForm({
 
   function next() {
     setError(null);
-    if (!clientId) {
+    if (!autoConsultation && !clientId) {
       setError("Choisissez un patient enregistré avant de continuer.");
       return;
     }
@@ -223,6 +231,7 @@ export function MedicometrieForm({
     formData.set("system", "Médicométrie");
     formData.set("cadre", "Consultation personnelle");
     formData.set("clientId", String(clientId));
+    if (autoConsultation) formData.set("autoConsultation", "1");
     formData.set("questionTheme", "Santé");
     formData.set("questionDetail", motif);
     formData.set(
@@ -268,9 +277,11 @@ export function MedicometrieForm({
     });
   }
 
-  const clientName = state?.input
-    ? clients.find((client) => client.id === state.input?.clientId)?.name ?? "Client"
-    : "";
+  const clientName = autoConsultation
+    ? "Vous"
+    : state?.input
+      ? clients.find((client) => client.id === state.input?.clientId)?.name ?? "Client"
+      : "";
 
   return (
     <div className="space-y-6">
@@ -300,6 +311,7 @@ export function MedicometrieForm({
       </div>
 
       <div className={state ? "hidden" : ""}>
+        {autoConsultation ? <AutoConsultationMention className="mb-4" /> : null}
         <ol className="mb-4 grid grid-cols-3 gap-2">
           {steps.map((label, index) => {
             const number = index + 1;
@@ -372,30 +384,32 @@ export function MedicometrieForm({
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <Label htmlFor="clientId">Patient enregistré</Label>
-                  <Select
-                    id="clientId"
-                    value={clientId}
-                    onChange={(event) => setClientId(Number(event.target.value))}
-                    required
-                  >
-                    <option value={0}>— Choisir un client enregistré —</option>
-                    {clients.map((client) => (
-                      <option key={client.id} value={client.id}>
-                        {client.name} · {client.code}
-                      </option>
-                    ))}
-                  </Select>
-                  {clients.length === 0 ? (
-                    <p className="text-xs text-[#92400e]">
-                      Aucun client enregistré.{" "}
-                      <Link href="/clients/new" className="font-semibold underline">
-                        Enregistrer un client
-                      </Link>
-                    </p>
-                  ) : null}
-                </div>
+                {!autoConsultation ? (
+                  <div className="space-y-1.5">
+                    <Label htmlFor="clientId">Patient enregistré</Label>
+                    <Select
+                      id="clientId"
+                      value={clientId}
+                      onChange={(event) => setClientId(Number(event.target.value))}
+                      required
+                    >
+                      <option value={0}>— Choisir un client enregistré —</option>
+                      {clients.map((client) => (
+                        <option key={client.id} value={client.id}>
+                          {client.name} · {client.code}
+                        </option>
+                      ))}
+                    </Select>
+                    {clients.length === 0 ? (
+                      <p className="text-xs text-[#92400e]">
+                        Aucun client enregistré.{" "}
+                        <Link href="/clients/new" className="font-semibold underline">
+                          Enregistrer un client
+                        </Link>
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
                 <div className="space-y-1.5">
                   <Label htmlFor="medPosologie">Posologie du patient</Label>
                   <Select
@@ -595,9 +609,9 @@ export function MedicometrieForm({
                     </p>
                   )}
                   <div className="rounded-xl border border-[#e7e2d8] bg-[#fbfaf6] p-3 text-xs leading-relaxed text-[#374151]">
-                    La prescription complète — risques détaillés, mesures préventives, amulette de
-                    saison et rite de garde — apparaît à la lecture. Au premier signe, revenir à
-                    l&apos;examen : la prévention prépare, l&apos;examen juge.
+                    {autoConsultation
+                      ? "Les risques de la saison apparaissent à la lecture. L'Auto-Consultation se limite au diagnostic ; pour toute mesure préventive ou amulette, adressez-vous à un praticien."
+                      : "La prescription complète — risques détaillés, mesures préventives, amulette de saison et rite de garde — apparaît à la lecture. Au premier signe, revenir à l'examen : la prévention prépare, l'examen juge."}
                   </div>
                 </>
               ) : (
@@ -838,7 +852,9 @@ export function MedicometrieForm({
                 <>
                   <div>
                     <h2 className="font-serif text-lg font-semibold text-[#1e1b4b]">
-                      Prévention prescrite (au retour de la lecture)
+                      {autoConsultation
+                        ? "Prévention — diagnostic de la saison"
+                        : "Prévention prescrite (au retour de la lecture)"}
                     </h2>
                   </div>
                   {saisonDef ? (
@@ -852,7 +868,7 @@ export function MedicometrieForm({
                 <>
                   <div>
                     <h2 className="font-serif text-lg font-semibold text-[#1e1b4b]">
-                      Verdict et prescription
+                      {autoConsultation ? "Verdict" : "Verdict et prescription"}
                     </h2>
                   </div>
                   <div className="space-y-3">
@@ -896,7 +912,9 @@ export function MedicometrieForm({
                       );
                     })}
                   </div>
-                  {fichesDeluites.length ? (
+                  {autoConsultation ? (
+                    <AutoConsultationPrescriptionMention />
+                  ) : fichesDeluites.length ? (
                     <div className="space-y-3">
                       <p className="text-sm font-semibold text-[#1e1b4b]">
                         Prescription — le remède retenu et la fiche de chacun de ses éléments
@@ -947,13 +965,15 @@ export function MedicometrieForm({
                         : "Rendre le conseil"}
               </Button>
             )}
-            <Link href="/admin/knowledge" className={buttonVariantsLink()}>
-              Ouvrir les sources
-            </Link>
+            {!autoConsultation ? (
+              <Link href="/admin/knowledge" className={buttonVariantsLink()}>
+                Ouvrir les sources
+              </Link>
+            ) : null}
           </div>
         </form>
 
-        <PharmacopeeCard />
+        {!autoConsultation ? <PharmacopeeCard /> : null}
       </div>
 
       {state?.consultationId && state.analysis && state.input ? (
@@ -962,6 +982,7 @@ export function MedicometrieForm({
           consultationId={state.consultationId}
           clientName={clientName}
           input={state.input}
+          autoConsultation={autoConsultation}
           onBack={() => {
             setState(null);
             setError(null);

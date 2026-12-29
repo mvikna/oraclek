@@ -5,10 +5,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { MODULES, systemLabel } from "@/lib/constants";
 import { getKnowledge, keySuggestions, sourceSuggestions } from "@/lib/knowledge";
 import { KnowledgeForm } from "../../knowledge-form";
+import { getAdminPageUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export default async function EditKnowledgePage({ params }: { params: Promise<{ id: string }> }) {
+  await getAdminPageUser();
   const { id } = await params;
   const row = getKnowledge(Number(id));
   if (!row) notFound();

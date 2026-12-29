@@ -13,9 +13,14 @@ export const DOMAINES_DESCRIPTION =
 export function DomainChooser({
   description = DOMAINES_DESCRIPTION,
   query = "",
+  basePath = "/consult",
+  eyebrow = "Consultation",
 }: {
   description?: string;
   query?: string;
+  /** Base des liens : « /consult » pour le praticien, « /auto-consultation » pour le grand public. */
+  basePath?: string;
+  eyebrow?: string;
 }) {
   const groups = Object.entries(CONSULT_GROUPS);
   const domains = CONSULT_DOMAINS.map((domain) => ({
@@ -25,7 +30,7 @@ export function DomainChooser({
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Consultation" title={DOMAINES_TITLE} description={description} />
+      <PageHeader eyebrow={eyebrow} title={DOMAINES_TITLE} description={description} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {domains.map(({ domain, groups: domainGroups }) => (
@@ -37,7 +42,7 @@ export function DomainChooser({
             {domainGroups.map(([key, group]) => (
               <DomainCard
                 key={key}
-                href={`/consult/${key}${query}`}
+                href={`${basePath}/${key}${query}`}
                 title={group.label}
                 description={group.description}
                 systems={group.systems.map(systemCardLabel).join(" · ")}

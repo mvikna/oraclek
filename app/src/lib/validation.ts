@@ -374,7 +374,31 @@ export const appointmentSchema = z.object({
 export const loginSchema = z.object({
   username: z.string().trim().min(3),
   password: z.string().trim().min(12, "Le mot de passe doit contenir au moins 12 caractères."),
+  role: z.enum(["administrateur", "oracle"]).optional(),
 });
+
+export const userAccountSchema = z
+  .object({
+    username: z.string().trim().min(3, "L'identifiant doit contenir au moins 3 caractères."),
+    role: z.enum(["administrateur", "oracle"]),
+    password: z.string().trim().min(12, "Le mot de passe doit contenir au moins 12 caractères."),
+    confirm: z.string().trim(),
+  })
+  .refine((value) => value.password === value.confirm, {
+    message: "Les mots de passe ne correspondent pas.",
+    path: ["confirm"],
+  });
+
+export const userPasswordSchema = z
+  .object({
+    userId: z.coerce.number().int().positive(),
+    password: z.string().trim().min(12, "Le mot de passe doit contenir au moins 12 caractères."),
+    confirm: z.string().trim(),
+  })
+  .refine((value) => value.password === value.confirm, {
+    message: "Les mots de passe ne correspondent pas.",
+    path: ["confirm"],
+  });
 
 export const setupSchema = z
   .object({

@@ -38,6 +38,7 @@ import {
   type ArchiUsage,
 } from "./engines/archimetrie-usages";
 import { consultationCode, nowIso } from "./utils";
+import { estCadreAutoConsultation } from "./maison-de-vie";
 
 export type ConsultationInput = {
   module: ModuleKey;
@@ -582,7 +583,7 @@ export function analyzeConsultation(input: ConsultationInput): Analysis {
           rituel: result.rituel,
         },
         sign: `Relecture — ${result.reading.affections.join(" ; ") || "examen"}`,
-        signature: result.reading.verdictGlobal.key,
+        signature: result.reading.verdictGlobal.label,
         matches: [],
         reading: {
           diagnostic: result.reading.diagnostic,
@@ -624,7 +625,7 @@ export function analyzeConsultation(input: ConsultationInput): Analysis {
           rituel: result.rituel,
         },
         sign: `Suivi — ${result.reading.affections.join(" ; ") || "examen"}`,
-        signature: result.reading.verdictGlobal.key,
+        signature: result.reading.verdictGlobal.label,
         matches: [],
         reading: {
           diagnostic: result.reading.diagnostic,
@@ -653,7 +654,7 @@ export function analyzeConsultation(input: ConsultationInput): Analysis {
       notice: "Examen adapté à votre cas, verdict et traitement — selon la Médicométrie (Maison de Vie IKNA).",
       result: medReadingJson(reading),
       sign: reading.cases.map((read) => read.cas.label).join(" · ") || "Examen",
-      signature: reading.verdictGlobal.key,
+      signature: reading.verdictGlobal.label,
       matches: [],
       reading: {
         diagnostic: reading.diagnostic,
@@ -780,11 +781,80 @@ export function analyzeConsultation(input: ConsultationInput): Analysis {
   throw new Error("Système non reconnu pour cette famille.");
 }
 
+/* L'Auto-Consultation se limite au diagnostic : le résultat renvoyé au
+   navigateur et archivé est débarrassé des prescriptions, rites, amulettes,
+   pharmacopée, posologies et conduites — le rapport public ne s'appuie donc
+   jamais sur un remède caché. */
+const CLES_HORS_AUTO_CONSULTATION = new Set([
+  "prescription",
+  "conseil",
+  "rites",
+  "rituel",
+  "pharmacopee",
+  "fiches",
+  "posologie",
+  "alertesPosologie",
+  "amulette",
+  "mesures",
+  "etapes",
+  "geste",
+  "action",
+  "conduite",
+  "incantation",
+]);
+
+function filtrerResultatAutoConsultation(valeur: unknown, cle?: string): unknown {
+  if (Array.isArray(valeur)) {
+    return valeur.map((element) => filtrerResultatAutoConsultation(element));
+  }
+  if (valeur && typeof valeur === "object") {
+    const entree = valeur as Record<string, unknown>;
+    const sortie: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(entree)) {
+      if (CLES_HORS_AUTO_CONSULTATION.has(k)) continue;
+      sortie[k] = filtrerResultatAutoConsultation(v, k);
+    }
+    return sortie;
+  }
+  if (cle === "reponse" && typeof valeur === "string") {
+    return valeur.replace(
+      / (Remerciez d'abord|Traitez les difficultés signalées|Faites l'annulation)[\s\S]*$/,
+      "",
+    );
+  }
+  return valeur;
+}
+
+function analyserSansPrescription(analysis: Analysis): Analysis {
+  const result = analysis.result
+    ? (filtrerResultatAutoConsultation(analysis.result) as Record<string, unknown>)
+    : null;
+  /* La réponse de la Stellométrie porte une conduite à tenir : elle est
+     retirée, le verdict et le diagnostic suffisent. */
+  if (result && analysis.kind === "stellometrie") delete result.reponse;
+  return {
+    ...analysis,
+    result,
+    reading: analysis.reading
+      ? {
+          diagnostic: analysis.reading.diagnostic,
+          prescription: "",
+          conseil: "",
+          source: analysis.reading.source,
+          repereTechnique: analysis.reading.repereTechnique,
+        }
+      : undefined,
+  };
+}
+
 export function createDraft(
   input: ConsultationInput,
   imagePath: string | null = null,
 ): AnalyzeResult {
-  const analysis = analyzeConsultation(input);
+  const analyseBrute = analyzeConsultation(input);
+  const analysis = estCadreAutoConsultation(input.cadre)
+    ? analyserSansPrescription(analyseBrute)
+    : analyseBrute;
   const code = consultationCode();
   const first = analysis.matches[0];
   const result = db
@@ -809,8 +879,8 @@ export function createDraft(
       analysis.signature,
       analysis.reading?.diagnostic ?? first?.meaning ?? null,
       analysis.reading?.source ?? first?.source ?? null,
-      analysis.reading?.prescription ?? null,
-      analysis.reading?.conseil ?? null,
+      analysis.reading?.prescription || null,
+      analysis.reading?.conseil || null,
       /* La lecture structurée se conserve : la prescription archivée se relit
          fiche par fiche (éléments retenus, modes de composition et de prise). */
       analysis.result ? JSON.stringify(analysis.result) : null,

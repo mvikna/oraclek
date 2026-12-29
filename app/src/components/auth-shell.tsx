@@ -5,10 +5,12 @@ export function AuthShell({
   title,
   description,
   children,
+  wide = false,
 }: {
   title: string;
   description: string;
   children: ReactNode;
+  wide?: boolean;
 }) {
   return (
     <main className="min-h-screen lg:grid lg:grid-cols-[1.05fr_0.95fr]">
@@ -46,7 +48,7 @@ export function AuthShell({
       </div>
 
       <div className="flex min-h-screen items-center justify-center bg-[#faf8f3] px-4 py-10 sm:px-6">
-        <div className="w-full max-w-md">
+        <div className={wide ? "w-full max-w-xl" : "w-full max-w-md"}>
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <Image
               src="/branding/logo-ikna.jpg"

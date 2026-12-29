@@ -37,8 +37,7 @@ export default async function ConsultationDetailPage({ params }: { params: Promi
         description={`${consultation.code} · ${formatDate(consultation.created_at)}`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <PdfButton consultationId={consultation.id} vue="patient" variant="primary" label="PDF pour le client" />
-            <PdfButton consultationId={consultation.id} vue="praticien" label="PDF praticien" />
+            <PdfButton consultationId={consultation.id} variant="primary" label="PDF pour le client" />
           </div>
         }
       />
@@ -77,8 +76,6 @@ export default async function ConsultationDetailPage({ params }: { params: Promi
             <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-3 text-sm">
               <dt className="text-[#6b7280]">Système</dt>
               <dd>{systemLabel(consultation.system)}</dd>
-              <dt className="text-[#6b7280]">Cadre</dt>
-              <dd>{consultation.cadre ?? "Non renseigné"}</dd>
               <dt className="text-[#6b7280]">Question</dt>
               <dd className="whitespace-pre-wrap">
                 {[consultation.question_theme, consultation.question_detail].filter(Boolean).join(" — ") || "Non renseignée"}
@@ -87,8 +84,6 @@ export default async function ConsultationDetailPage({ params }: { params: Promi
               <dd><Badge variant="gold">{consultation.sign ?? "—"}</Badge></dd>
               <dt className="text-[#6b7280]">Signature</dt>
               <dd>{consultation.signature ?? "Non renseignée"}</dd>
-              <dt className="text-[#6b7280]">Source</dt>
-              <dd>{consultation.source ?? "Non renseignée"}</dd>
             </dl>
           </CardContent>
         </Card>
@@ -118,7 +113,6 @@ export default async function ConsultationDetailPage({ params }: { params: Promi
         const diagnostic = consultation.interpretation ?? "";
         const prescription = consultation.caveat ?? "";
         const conseil = consultation.conseil ?? "";
-        const source = consultation.source ?? "";
         if (!diagnostic && !prescription && !conseil) return null;
         return (
           <>
@@ -165,7 +159,7 @@ export default async function ConsultationDetailPage({ params }: { params: Promi
                         {rituel ? (
                           <div className="rounded-lg border border-[#c9a227]/40 bg-[#fbf6e9] p-3">
                             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6d1f]">
-                              Volet rituel (chapitre 25)
+                              Le rite, pas à pas
                             </p>
                             <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#374151]">
                               {rituel}
@@ -185,7 +179,6 @@ export default async function ConsultationDetailPage({ params }: { params: Promi
                 </CardHeader>
                 <CardContent>
                   <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#374151]">{conseil}</p>
-                  {source ? <p className="mt-3 text-xs text-[#6b7280]">{source}</p> : null}
                 </CardContent>
               </Card>
             ) : null}
@@ -193,12 +186,12 @@ export default async function ConsultationDetailPage({ params }: { params: Promi
         );
       })()}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Correspondances documentaires</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {matches.length ? (
+      {matches.length ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Correspondances documentaires</CardTitle>
+          </CardHeader>
+          <CardContent>
             <div className="space-y-3">
               {matches.map((match) => (
                 <div key={match.id} className="rounded-xl border border-[#eee9df] bg-[#fbfaf6] p-4">
@@ -211,13 +204,9 @@ export default async function ConsultationDetailPage({ params }: { params: Promi
                 </div>
               ))}
             </div>
-          ) : (
-            <p className="text-sm text-[#6b7280]">
-              Aucune correspondance exacte dans le référentiel local au moment de la consultation.
-            </p>
-          )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      ) : null}
     </div>
   );
 }

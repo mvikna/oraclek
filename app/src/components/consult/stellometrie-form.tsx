@@ -6,9 +6,12 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/input";
+import { DateNaissanceField } from "@/components/ui/date-naissance";
+import { HorlogeField } from "@/components/ui/horloge";
 import { analyzeConsultationAction, type AnalyzeState } from "@/app/(app)/consult/[group]/actions";
 import { ConsultationResult } from "@/components/consult/consultation-result";
 import { BrouillonBanniere } from "@/components/consult/brouillon-banniere";
+import { AutoConsultationMention } from "@/components/auto-consultation/auto-consultation-mention";
 import { useBrouillon, effacerBrouillon } from "@/lib/brouillons";
 import { buttonVariantsLink, type ClientOption } from "@/components/consult/shared";
 import { DOMAINES_QUESTIONS, DEROULEMENTS, type Deroulement } from "@/lib/engines/stellometrie";
@@ -107,9 +110,11 @@ function dateDuJour(): string {
 export function StellometrieForm({
   clients,
   initialClientId,
+  autoConsultation = false,
 }: {
   clients: ClientOption[];
   initialClientId?: number;
+  autoConsultation?: boolean;
 }) {
   const [usage, setUsage] = useBrouillon<Usage>("stellometrie", "usage", "chemin");
   const [clientId, setClientId] = useBrouillon<number>("stellometrie", "clientId", initialClientId ?? 0);
@@ -130,8 +135,8 @@ export function StellometrieForm({
 
   /* Les données de naissance sont extraites directement de la fiche client. */
   const clientChoisi = useMemo(
-    () => clients.find((client) => client.id === clientId) ?? null,
-    [clients, clientId],
+    () => (autoConsultation ? null : clients.find((client) => client.id === clientId) ?? null),
+    [clients, clientId, autoConsultation],
   );
 
   useEffect(() => {
@@ -146,7 +151,7 @@ export function StellometrieForm({
 
   function next() {
     setError(null);
-    if (!clientId) {
+    if (!autoConsultation && !clientId) {
       setError("Choisissez un client enregistré avant de continuer.");
       return;
     }
@@ -168,6 +173,7 @@ export function StellometrieForm({
     formData.set("system", "Astralité pharaonique");
     formData.set("cadre", "Consultation personnelle");
     formData.set("clientId", String(clientId));
+    if (autoConsultation) formData.set("autoConsultation", "1");
     formData.set(
       "questionTheme",
       usage === "question"
@@ -213,9 +219,11 @@ export function StellometrieForm({
     });
   }
 
-  const clientName = state?.input
-    ? clients.find((client) => client.id === state.input?.clientId)?.name ?? "Client"
-    : "";
+  const clientName = autoConsultation
+    ? "Vous"
+    : state?.input
+      ? clients.find((client) => client.id === state.input?.clientId)?.name ?? "Client"
+      : "";
 
   return (
     <div className="space-y-6">
@@ -245,6 +253,7 @@ export function StellometrieForm({
       </div>
 
       <div className={state ? "hidden" : ""}>
+        {autoConsultation ? <AutoConsultationMention className="mb-4" /> : null}
         <ol className="mb-4 grid grid-cols-2 gap-2">
           {steps.map((label, index) => {
             const number = index + 1;
@@ -316,49 +325,40 @@ export function StellometrieForm({
                 ))}
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className={`grid gap-4 ${autoConsultation ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+                {!autoConsultation ? (
+                  <div className="space-y-1.5">
+                    <Label htmlFor="clientId">Client enregistré</Label>
+                    <Select
+                      id="clientId"
+                      value={clientId}
+                      onChange={(event) => setClientId(Number(event.target.value))}
+                      required
+                    >
+                      <option value={0}>— Choisir un client enregistré —</option>
+                      {clients.map((client) => (
+                        <option key={client.id} value={client.id}>
+                          {client.name} · {client.code}
+                        </option>
+                      ))}
+                    </Select>
+                    {clients.length === 0 ? (
+                      <p className="text-xs text-[#92400e]">
+                        Aucun client enregistré.{" "}
+                        <Link href="/clients/new" className="font-semibold underline">
+                          Enregistrer un client
+                        </Link>
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
                 <div className="space-y-1.5">
-                  <Label htmlFor="clientId">Client enregistré</Label>
-                  <Select
-                    id="clientId"
-                    value={clientId}
-                    onChange={(event) => setClientId(Number(event.target.value))}
-                    required
-                  >
-                    <option value={0}>— Choisir un client enregistré —</option>
-                    {clients.map((client) => (
-                      <option key={client.id} value={client.id}>
-                        {client.name} · {client.code}
-                      </option>
-                    ))}
-                  </Select>
-                  {clients.length === 0 ? (
-                    <p className="text-xs text-[#92400e]">
-                      Aucun client enregistré.{" "}
-                      <Link href="/clients/new" className="font-semibold underline">
-                        Enregistrer un client
-                      </Link>
-                    </p>
-                  ) : null}
+                  <Label>Date de naissance *</Label>
+                  <DateNaissanceField value={birthDate} onChange={setBirthDate} required />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="birthDate">Date de naissance *</Label>
-                  <Input
-                    id="birthDate"
-                    type="date"
-                    value={birthDate}
-                    onChange={(event) => setBirthDate(event.target.value)}
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="birthTime">Heure de naissance (facultatif)</Label>
-                  <Input
-                    id="birthTime"
-                    type="time"
-                    value={birthTime}
-                    onChange={(event) => setBirthTime(event.target.value)}
-                  />
+                  <Label>Heure de naissance (facultatif)</Label>
+                  <HorlogeField value={birthTime} onChange={setBirthTime} />
                 </div>
               </div>
             </CardContent>
@@ -648,9 +648,11 @@ export function StellometrieForm({
                         : "Lire le chemin de vie"}
               </Button>
             )}
-            <Link href="/admin/knowledge" className={buttonVariantsLink()}>
-              Ouvrir les sources
-            </Link>
+            {!autoConsultation ? (
+              <Link href="/admin/knowledge" className={buttonVariantsLink()}>
+                Ouvrir les sources
+              </Link>
+            ) : null}
           </div>
         </form>
       </div>
@@ -661,6 +663,7 @@ export function StellometrieForm({
           consultationId={state.consultationId}
           clientName={clientName}
           input={state.input}
+          autoConsultation={autoConsultation}
           onBack={() => {
             setState(null);
             setError(null);

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
+import { DateNaissanceField } from "@/components/ui/date-naissance";
+import { HorlogeField } from "@/components/ui/horloge";
 import { AGE_RANGES, LOCATIONS } from "@/lib/constants";
 import { PictoAge, PictoFemme, PictoGenreIndetermine, PictoHomme } from "@/lib/pictos";
 import { createClientAction, updateClientAction, type ClientState } from "./actions";
@@ -95,6 +97,7 @@ export function ClientForm({ client }: { client?: ClientFormValue }) {
   const [sex, setSex] = useState(client?.sex ?? "");
   const [ageRange, setAgeRange] = useState(client?.age_range ?? "Non renseigné");
   const [birthDate, setBirthDate] = useState(client?.birth_date ?? "");
+  const [birthTime, setBirthTime] = useState(client?.birth_time ?? "");
 
   function handleBirthDateChange(value: string) {
     setBirthDate(value);
@@ -186,27 +189,20 @@ export function ClientForm({ client }: { client?: ClientFormValue }) {
           </div>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="birthDate">Date de naissance *</Label>
-          <Input
-            id="birthDate"
+          <Label>Date de naissance *</Label>
+          <DateNaissanceField
             name="birthDate"
-            type="date"
-            required
             value={birthDate}
-            onChange={(event) => handleBirthDateChange(event.target.value)}
+            onChange={handleBirthDateChange}
+            required
           />
           <p className="text-xs text-[#6b7280]">
             Obligatoire : elle fixe le décan de naissance en Stellométrie et déduit la tranche d&apos;âge.
           </p>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="birthTime">Heure de naissance</Label>
-          <Input
-            id="birthTime"
-            name="birthTime"
-            type="time"
-            defaultValue={client?.birth_time ?? ""}
-          />
+          <Label>Heure de naissance</Label>
+          <HorlogeField name="birthTime" value={birthTime} onChange={setBirthTime} />
           <p className="text-xs text-[#6b7280]">Facultative : elle affine la lecture pour les oracles qui l&apos;emploient.</p>
         </div>
         <div className="space-y-1.5">

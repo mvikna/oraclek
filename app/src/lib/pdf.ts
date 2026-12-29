@@ -1,18 +1,21 @@
 import PDFDocument from "pdfkit";
 import fs from "node:fs";
 import path from "node:path";
-import { couperPhrases, formatDate, statusLabel } from "./utils";
+import { couperPhrases, formatDate } from "./utils";
 import { momentNaissancePlain, statutNaissancePlain } from "./engines/stellometrie";
 import { domainLabel, systemLabel } from "./constants";
-import { observationSummary } from "./observations";
+import {
+  CADRE_AUTO_CONSULTATION,
+  estCadreAutoConsultation,
+  MAISON_DE_VIE,
+  MENTION_AUTO_CONSULTATION,
+  MENTION_PRESCRIPTIONS_AUTO_CONSULTATION,
+} from "./maison-de-vie";
 import type { ConsultationWithClient } from "./consultation";
-import type { Match } from "./consultation";
 import {
   fichesDeResult,
-  monographieDeElement,
   prescriptionSegmentee,
   type MedFicheJson,
-  type MedMonographieJson,
 } from "./med-fiche-data";
 
 const FONT_REGULAR = path.join(process.cwd(), "public", "fonts", "DejaVuSans.ttf");
@@ -25,19 +28,13 @@ const LINE = "#d1d5db";
 const INDIGO = "#1e1b4b";
 const GOLD = "#b8892b";
 
-export type PublicPdf = "patient" | "praticien";
-
-/* Deux versions du même rapport : « praticien » (complet, avec références,
-   correspondances documentaires et annexe des fiches-matières) et « patient »
-   (ce que le client doit comprendre et suivre : client, signes, diagnostic,
-   traitement et rite, conseil — sans références ni annexes). */
+/* Le rapport de consultation est destiné uniquement au client : il dit ce que
+   le client doit comprendre et suivre (client, question, diagnostic,
+   traitement et rite, conseil). Le praticien, lui, travaille à l'écran : ni
+   références documentaires, ni repères techniques, ni notes de séance. */
 export function generateConsultationPdf(
   consultation: ConsultationWithClient,
-  matches: Match[],
-  options: { public?: PublicPdf } = {},
 ): Promise<Buffer> {
-  const publicPdf: PublicPdf = options.public ?? "praticien";
-  const patient = publicPdf === "patient";
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: "A4", margins: { top: 48, bottom: 48, left: 48, right: 48 } });
     const chunks: Buffer[] = [];
@@ -220,6 +217,15 @@ export function generateConsultationPdf(
       doc.moveDown(0.4);
     };
 
+    const estAutoConsultation = estCadreAutoConsultation(consultation.cadre);
+    /* En Auto-Consultation, le rapport se limite au diagnostic : les rites,
+       rituels, amulettes et pharmacopée sont remplacés par le message de renvoi. */
+    const ritesPdfAuto = (...args: Parameters<typeof ritesPdf>) => {
+      if (!estAutoConsultation) ritesPdf(...args);
+    };
+    const rituelPdfAuto = (...args: Parameters<typeof rituelPdf>) => {
+      if (!estAutoConsultation) rituelPdf(...args);
+    };
     const rubriques = () => {
     if (consultation.system === "Astralité pharaonique") {
       const usage = texte(data.usage);
@@ -252,7 +258,7 @@ export function generateConsultationPdf(
         doc.moveDown(0.4);
 
         periodesPdf(data.periodes);
-        rituelPdf(data.rituel, "VOTRE RITE GARDIEN");
+        rituelPdfAuto(data.rituel, "VOTRE RITE GARDIEN");
       } else if (usage === "conseil") {
         const activite = objet(data.activite);
         const decanNaissance = objet(data.decanNaissance);
@@ -284,7 +290,7 @@ export function generateConsultationPdf(
 
         joursPdf(data.jours, "LES JOURS PESÉS");
         jourPdf(jourRecommande, "LE JOUR RECOMMANDÉ");
-        rituelPdf(data.rituel, "LE RITE DU JOUR");
+        rituelPdfAuto(data.rituel, "LE RITE DU JOUR");
       } else if (usage === "evenement") {
         const activite = objet(data.activite);
         const decanJour = objet(data.decanJour);
@@ -310,7 +316,7 @@ export function generateConsultationPdf(
         doc.moveDown(0.4);
 
         jourPdf(data.jourRetour, "LE JOUR DE RETOUR");
-        rituelPdf(data.rituel, "RITE DE DÉLIVRANCE OU DE CONSOLIDATION");
+        rituelPdfAuto(data.rituel, "RITE DE DÉLIVRANCE OU DE CONSOLIDATION");
       } else if (usage === "question") {
         const theme = objet(data.theme);
         const decanNaissance = objet(data.decanNaissance);
@@ -335,11 +341,11 @@ export function generateConsultationPdf(
 
         section("LA RÉPONSE");
         listeLisible(texte(data.verdictLabel));
-        if (data.reponse) listeLisible(texte(data.reponse));
+        if (data.reponse && !estAutoConsultation) listeLisible(texte(data.reponse));
         doc.moveDown(0.4);
 
         jourPdf(data.jourRetour, "LE JOUR DE RETOUR");
-        rituelPdf(data.rituel, "VOTRE RITE GARDIEN");
+        rituelPdfAuto(data.rituel, "VOTRE RITE GARDIEN");
       }
     }
 
@@ -348,33 +354,37 @@ export function generateConsultationPdf(
       const symbols = liste(data.symbols);
       const verdict = objet(data.verdict);
       const theme = objet(data.theme);
-      section("LA CLASSE DU SONGE");
-      if (classe.label) puceGras("Classe :", texte(classe.label));
-      if (classe.origine) puceGras("Origine :", texte(classe.origine));
-      if (classe.statut) puceGras("Statut :", texte(classe.statut));
-      if (classe.traitement) puceGras("Traitement :", texte(classe.traitement));
-      doc.moveDown(0.4);
+      if (classe.lisible || classe.label) {
+        section("LA CLASSE DU SONGE");
+        if (classe.lisible) listeLisible(texte(classe.lisible));
+        else puceGras("Classe :", texte(classe.label));
+        doc.moveDown(0.4);
+      }
 
       if (symbols.length) {
         section("LES SYMBOLES DU SONGE");
         for (const s of symbols) {
           const symbole = objet(s);
-          const polarite = Number(symbole.polarity) > 0 ? "favorable" : Number(symbole.polarity) < 0 ? "défavorable" : "neutre";
-          puceGras(
-            `${texte(symbole.no)}. ${texte(symbole.label)} (${texte(symbole.family)}, ${texte(symbole.force)}, ${polarite}) :`,
-            texte(symbole.action),
-          );
+          const sens = texte(symbole.sens) || texte(symbole.force);
+          const geste =
+            texte(symbole.geste) ||
+            (Number(symbole.polarity) > 0
+              ? "À entretenir."
+              : Number(symbole.polarity) < 0
+                ? "À corriger."
+                : "À remercier.");
+          puceGras(`${texte(symbole.label)} :`, sens);
+          if (!estAutoConsultation) puceGras("À faire :", geste);
         }
         doc.moveDown(0.4);
       }
 
-      section("L'ORIENTATION DE LA LECTURE");
-      if (data.orientation) puceGras("Orientation :", texte(data.orientation));
-      if (data.indice != null) puceGras("Indice d'orientation :", texte(data.indice));
-      if (data.favorables != null) {
-        puceGras("Signes :", `${texte(data.favorables)} favorables · ${texte(data.defavorables)} défavorables · ${texte(data.neutres)} neutres`);
+      const orientationClaire = texte(data.orientationClaire) || texte(data.orientation);
+      if (orientationClaire) {
+        section("L'ORIENTATION DE LA LECTURE");
+        puceGras("Orientation :", orientationClaire);
+        doc.moveDown(0.4);
       }
-      doc.moveDown(0.4);
 
       if (theme.label || data.question) {
         section("LA QUESTION POSÉE");
@@ -395,13 +405,21 @@ export function generateConsultationPdf(
       }
       if (data.reponse) {
         section("LA RÉPONSE AU SONGE");
-        listeLisible(texte(data.reponse));
+        const reponseSonge = texte(data.reponse);
+        listeLisible(
+          estAutoConsultation
+            ? reponseSonge.replace(
+                / (Remerciez d'abord|Traitez les difficultés signalées|Faites l'annulation)[\s\S]*$/,
+                "",
+              )
+            : reponseSonge,
+        );
         doc.moveDown(0.4);
       }
       joursPdf(data.jours, "LES JOURS PESÉS");
       jourPdf(data.jourRecommande ?? data.jourRetour, "LE JOUR RECOMMANDÉ");
-      ritesPdf(data.rites);
-      rituelPdf(data.rituel, "LE RITE DU SONGE");
+      ritesPdfAuto(data.rites);
+      rituelPdfAuto(data.rituel, "LE RITE DU SONGE");
     }
 
     if (consultation.system === "Médicométrie") {
@@ -413,23 +431,26 @@ export function generateConsultationPdf(
         for (const c of cas) {
           const casJson = objet(c);
           const verdict = objet(casJson.verdict);
-          const kemit = casJson.kemit ? ` — ${texte(casJson.kemit)}` : "";
-          puceGras(`${texte(casJson.label)}${kemit} :`, `${texte(verdict.key)} · ${texte(verdict.label)} — ${texte(verdict.conduite)}`);
+          puceGras(
+            `${texte(casJson.label)} :`,
+            estAutoConsultation
+              ? texte(verdict.label)
+              : `${texte(verdict.label)} — ${texte(verdict.conduite)}`,
+          );
         }
         doc.moveDown(0.4);
       }
       if (verdictGlobal.label) {
         section("LE VERDICT DOMINANT");
-        puceGras(`${texte(verdictGlobal.key)} — ${texte(verdictGlobal.label)} :`, texte(verdictGlobal.formule));
-        if (verdictGlobal.conduite) puceGras("Conduite :", texte(verdictGlobal.conduite));
+        puceGras(`${texte(verdictGlobal.label)} :`, texte(verdictGlobal.formule));
+        if (verdictGlobal.conduite && !estAutoConsultation) puceGras("Conduite :", texte(verdictGlobal.conduite));
         doc.moveDown(0.4);
       }
       if (general.length) {
         section("L'EXAMEN GÉNÉRAL");
         for (const g of general) {
           const item = objet(g);
-          const kemit = item.kemit ? ` (${texte(item.kemit)})` : "";
-          puce(`${texte(item.label)}${kemit}`);
+          puce(texte(item.label));
         }
         doc.moveDown(0.4);
       }
@@ -441,7 +462,7 @@ export function generateConsultationPdf(
           doc.moveDown(0.4);
         }
       }
-      if (Array.isArray(data.pharmacopee) && data.pharmacopee.length) {
+      if (!estAutoConsultation && Array.isArray(data.pharmacopee) && data.pharmacopee.length) {
         section("LA PHARMACOPÉE NATURELLE (ÉDUCATION MÉDICINALE)");
         for (const p of liste(data.pharmacopee)) {
           const plante = objet(p);
@@ -457,7 +478,8 @@ export function generateConsultationPdf(
         if (saison.note) listeLisible(texte(saison.note));
         doc.moveDown(0.4);
       }
-      ritesPdf(data.rites);
+      ritesPdfAuto(data.rites);
+      rituelPdfAuto(data.rituel, "LE RITE");
     }
 
     if (consultation.system === "Archimétrie") {
@@ -510,15 +532,15 @@ export function generateConsultationPdf(
         doc.moveDown(0.4);
         joursPdf(data.jours, "LES JOURS PESÉS");
         jourPdf(jourRecommande, "LE JOUR RECOMMANDÉ");
-        ritesPdf(data.rites);
-        rituelPdf(data.rituel, "LE RITE DES TRAVAUX");
+        ritesPdfAuto(data.rites);
+        rituelPdfAuto(data.rituel, "LE RITE DES TRAVAUX");
       } else if (usage === "existant") {
         section("L'ÉDIFICE EXAMINÉ");
         puceGras("Forme :", texte(type.label));
         if (materiau.label) puceGras("Matériau :", texte(materiau.label));
         doc.moveDown(0.4);
         const mesures = liste(data.mesures);
-        if (mesures.length) {
+        if (mesures.length && !estAutoConsultation) {
           section("LES MESURES RELEVÉES");
           for (const m of mesures) {
             const mesure = objet(m);
@@ -529,9 +551,9 @@ export function generateConsultationPdf(
         section("LE VERDICT DE L'EXAMEN");
         listeLisible(texte(data.verdictLabel));
         doc.moveDown(0.4);
-        ritesPdf(data.rites);
-        rituelPdf(data.rituel, "LE RITE DU PILIER DROIT");
-      } else if (usage === "fondation") {
+        ritesPdfAuto(data.rites);
+        rituelPdfAuto(data.rituel, "LE RITE DU PILIER DROIT");
+      } else if (usage === "fondation" && !estAutoConsultation) {
         section("LE RITE DE FONDATION");
         puceGras("Édifice à fonder :", texte(type.label));
         if (materiau.label) puceGras("Matériau :", texte(materiau.label));
@@ -546,7 +568,7 @@ export function generateConsultationPdf(
           }
           doc.moveDown(0.4);
         }
-        rituelPdf(data.rituel, "LE RITE DU TRAÇAGE JUSTE");
+        rituelPdfAuto(data.rituel, "LE RITE DU TRAÇAGE JUSTE");
       }
     }
     };
@@ -554,16 +576,9 @@ export function generateConsultationPdf(
        éléments retenus (rôle, quantité, raison), mode de composition pas à
        pas, mode de prise explicite, précautions. */
     const fichePdf = (fiche: MedFicheJson) => {
-      doc.font("DejaVu-Bold").fontSize(10).fillColor(INK).text(
-        `${fiche.code} — ${fiche.indication}`,
-        { paragraphGap: 1 },
-      );
-      if (!patient) {
-        doc.font("DejaVu").fontSize(8.5).fillColor(MUTED).text(
-          `Source : ${fiche.source || "Non renseignée"}`,
-          { paragraphGap: 2 },
-        );
-      }
+      doc.font("DejaVu-Bold").fontSize(10).fillColor(INK).text(fiche.indication, {
+        paragraphGap: 1,
+      });
       const elements = fiche.elements ?? [];
       if (elements.length) {
         doc.font("DejaVu-Bold").fontSize(9).fillColor(INK).text("Éléments retenus :", { paragraphGap: 1 });
@@ -623,35 +638,29 @@ export function generateConsultationPdf(
     };
 
     section("CLIENT");
-    row("Nom", consultation.client_name ?? "");
-    row("Référence client", consultation.client_code ?? "—");
-    row("Âge", consultation.client_age ?? "");
-    row("Genre", consultation.client_sex ?? "");
-    row("Contact", consultation.client_contact ?? "");
-    row("Localité", consultation.client_location ?? "");
+    if (estAutoConsultation) {
+      row("Nom", "Vous — parcours Auto-Consultation");
+      row("Référence client", "—");
+    } else {
+      row("Nom", consultation.client_name ?? "");
+      row("Référence client", consultation.client_code ?? "—");
+      row("Âge", consultation.client_age ?? "");
+      row("Genre", consultation.client_sex ?? "");
+      row("Contact", consultation.client_contact ?? "");
+      row("Localité", consultation.client_location ?? "");
+    }
     doc.moveDown(0.5);
 
     section("CONSULTATION");
-    if (!patient) row("Référence", consultation.code);
     row("Date", formatDate(consultation.created_at));
     row("Domaine", domainLabel(consultation.module));
     row("Système", systemLabel(consultation.system));
-    if (!patient) row("Cadre / référence", consultation.cadre ?? "");
+    if (estAutoConsultation) row("Cadre", CADRE_AUTO_CONSULTATION);
     const question = [consultation.question_theme, consultation.question_detail].filter(Boolean).join(" — ");
     row("Question / intention", question);
     row("Signe / élément", consultation.sign ?? "");
     row("Orientation", consultation.signature ?? "");
-    if (!patient) row("Source", consultation.source ?? "");
     doc.moveDown(0.5);
-
-    section("SIGNES OBSERVÉS");
-    const observation = [observationSummary(consultation.observation_type), consultation.observation_detail]
-      .filter(Boolean)
-      .join(" — ");
-    doc.font("DejaVu").fontSize(9.5).fillColor(INK).text(observation || "Aucune observation renseignée.", {
-      width: 499,
-    });
-    doc.moveDown(0.6);
 
     rubriques();
 
@@ -664,24 +673,28 @@ export function generateConsultationPdf(
       listeLisible(diagnostic);
       doc.moveDown(0.4);
     }
-    if (prescription) {
+    if (estAutoConsultation) {
+      section("PRESCRIPTION");
+      listeLisible(MENTION_PRESCRIPTIONS_AUTO_CONSULTATION);
+      doc.moveDown(0.4);
+    } else if (prescription) {
       const fiches = fichesArchivees;
       if (fiches.length) {
         /* Prescription structurée : les fiches conservées se lisent fiche par
            fiche — éléments retenus, modes de composition et de prise. */
-        section(patient ? "PRESCRIPTION — TRAITEMENT" : "PRESCRIPTION — FORMULES DU TRAITEMENT (ME-4)");
+        section("PRESCRIPTION — TRAITEMENT");
         for (const fiche of fiches) {
           fichePdf(fiche);
           doc.moveDown(0.3);
         }
         const { suite, rituel } = prescriptionSegmentee(prescription);
         if (suite) {
-          section(patient ? "COMPLÉMENTS ET GESTES" : "SUITE DE LA PRESCRIPTION — COMPLÉMENTS, GESTES ET RÉSERVES");
+          section("COMPLÉMENTS ET GESTES");
           listeLisible(suite);
           doc.moveDown(0.4);
         }
         if (rituel) {
-          section(patient ? "LE RITE" : "VOLET RITUEL (CHAPITRE 25)");
+          section("LE RITE");
           listeLisible(rituel);
           doc.moveDown(0.4);
         }
@@ -691,102 +704,24 @@ export function generateConsultationPdf(
         doc.moveDown(0.4);
       }
     }
-    if (conseil) {
+    if (conseil && !estAutoConsultation) {
       section("CONSEIL");
       listeLisible(conseil);
-      if (consultation.source && !patient) {
-        doc.font("DejaVu").fontSize(8.5).fillColor(MUTED).text(consultation.source, {
-          paragraphGap: 6,
-        });
-      }
       doc.moveDown(0.4);
     }
 
-    /* Repères techniques du livre (praticien seulement) : triplet du ciel et
-       I(j), indice d'orientation I = (F − D)/T — conservés dans le résultat. */
-    if (!patient) {
-      try {
-        const data = JSON.parse(consultation.result ?? "{}") as { repereTechnique?: string };
-        if (data.repereTechnique) {
-          section("REPÈRES TECHNIQUES (PRATICIEN)");
-          doc.font("DejaVu").fontSize(9).fillColor(INK).text(data.repereTechnique, { width: 499 });
-          doc.moveDown(0.5);
-        }
-      } catch {
-        /* résultat non structuré */
-      }
-    }
-    if (!patient) {
-    section("CORRESPONDANCES DOCUMENTAIRES");
-    if (matches.length) {
-      for (const match of matches) {
-        doc.font("DejaVu-Bold").fontSize(10).fillColor(INK).text(match.title, { paragraphGap: 2 });
-        doc.font("DejaVu").fontSize(9.5).fillColor(INK).text(match.meaning, { width: 499 });
-        doc.font("DejaVu").fontSize(8.5).fillColor(MUTED).text(
-          `Source : ${match.source || "Non renseignée"} · Statut : ${statusLabel(match.status)}`,
-          { paragraphGap: 6 },
-        );
-        doc.moveDown(0.2);
-      }
-    } else {
-      doc.font("DejaVu").fontSize(9.5).fillColor(INK).text(
-        "Aucune correspondance exacte trouvée dans le référentiel local au moment de la consultation.",
-        { width: 499 },
+    if (estAutoConsultation) {
+      section("ACCOMPAGNEMENT");
+      listeLisible(MENTION_AUTO_CONSULTATION);
+      listeLisible(
+        `Pour une consultation accompagnée, la ${MAISON_DE_VIE.nom} se tient à votre disposition : ${MAISON_DE_VIE.praticien}, téléphone ${MAISON_DE_VIE.telephone}, courriel ${MAISON_DE_VIE.email}.`,
       );
-    }
-    doc.moveDown(0.6);
+      doc.moveDown(0.4);
     }
 
-    /* Annexe professionnelle : la fiche-matière complète de chaque élément
-       retenu dans les fiches prescrites — identification de la matière,
-       description, principes connus, surveillance clinique, usage africain,
-       marque pharaonique. À l'usage des praticiens de la médecine
-       holistique africaine. */
-    const matieresVues = new Map<string, MedMonographieJson>();
-    for (const fiche of fichesArchivees) {
-      for (const el of fiche.elements ?? []) {
-        if (!el.monographie || matieresVues.has(el.key)) continue;
-        matieresVues.set(el.key, monographieDeElement(el));
-      }
-    }
-    if (!patient && matieresVues.size) {
-      doc.addPage();
-      section("ANNEXE — FICHES-MATIÈRES DES ÉLÉMENTS RETENUS");
-      doc.font("DejaVu").fontSize(8.5).fillColor(MUTED).text(
-        "À l'usage des Prêtres Guérisseurs Komians, Oracles Tradipraticiens Professionnels et praticiens de la médecine holistique africaine : identifier la matière, connaître ses principes, surveiller la cure.",
-        { width: 499, paragraphGap: 4 },
-      );
-      const champ = (label: string, valeur: string) => {
-        if (!valeur) return;
-        doc.font("DejaVu-Bold").fontSize(8.5).fillColor(MUTED).text(`${label} : `, {
-          continued: true,
-          width: 499,
-        });
-        doc.font("DejaVu").fontSize(8.5).fillColor(INK).text(valeur, { width: 499 });
-      };
-      for (const mono of matieresVues.values()) {
-        doc.font("DejaVu-Bold").fontSize(10.5).fillColor(INK).text(
-          `${mono.nom}${mono.kemit ? ` (${mono.kemit})` : ""}${mono.latin ? ` — ${mono.latin}` : ""}${mono.pharaonique ? "  ·  marque pharaonique" : ""}`,
-          { paragraphGap: 1 },
-        );
-        champ("Nature", mono.nature);
-        champ("Identification de la matière", mono.pro?.identification ?? "");
-        champ("Description complète", mono.description);
-        if (mono.proprietes?.length) champ("Propriétés", mono.proprietes.join(" ; "));
-        if (mono.pro?.principesActifs?.length) champ("Principes connus", mono.pro.principesActifs.join(" ; "));
-        champ("Rôle dans les remèdes", mono.roleTypique);
-        champ("Préparation de l'ingrédient", mono.preparation);
-        champ("Conservation", mono.conservation);
-        champ("Surveillance clinique", mono.pro?.surveillance ?? "");
-        champ("Précautions", mono.precautions);
-        champ("Usage traditionnel africain (hors marque pharaonique)", mono.pro?.usageAfricain ?? "");
-        champ("Attestation pharaonique", mono.pharaonique ? mono.attestation : "");
-        doc.moveDown(0.35);
-      }
-    }
-
+    const contactPied = estAutoConsultation ? MAISON_DE_VIE.email : "kamite.komain@gmail.com";
     doc.fontSize(8).fillColor(MUTED).text(
-      "Document généré par ORACLEK — Maison de Vie IKNA · kamite.komain@gmail.com",
+      `Document généré par ORACLEK — Maison de Vie IKNA · ${contactPied}`,
       48,
       790,
       { width: 499, align: "center" },

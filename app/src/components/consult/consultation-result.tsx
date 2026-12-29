@@ -12,6 +12,11 @@ import type { Analysis, ConsultationInput } from "@/lib/consultation";
 import type { DreamMotif } from "@/lib/engines/oniromancie";
 import { DreamMotifCard } from "@/components/consult/config-visuals";
 import {
+  AutoConsultationMention,
+  AutoConsultationPrescriptionMention,
+} from "@/components/auto-consultation/auto-consultation-mention";
+import {
+  MedFicheBlock,
   type MedFicheJson,
 } from "@/components/consult/med-fiche";
 import { ACTIVITE_PICTOS, DECANS, MOON_PICTOS, momentNaissancePlain, statutNaissancePlain, statutTitrePlain, type Rituel } from "@/lib/engines/stellometrie";
@@ -113,6 +118,10 @@ function orientationDite(orientation: string): string {
   return ORIENTATION_CLAIRE[orientation] ?? orientation;
 }
 
+/* Rang des verdicts Médicométrie : le cas le plus sévère conduit le rite,
+   comme dans la prescription. */
+const RANG_VERDICT: Record<string, number> = { A1: 0, A2: 1, A3: 2 };
+
 /* Carte résultat commune aux quatre services, calquée sur celle de la
    Stellométrie : carte ivoire à filet d'or, picto 56 px, libellé or en
    majuscules et phrase complète en gras. */
@@ -159,13 +168,23 @@ function OniroSummary({
   orientation: string;
 }) {
   const dite = orientationDite(orientation);
+  /* Picto de l'orientation : le visage du verdict, comme pour la Stellométrie. */
+  const pictoOrientation = dite.startsWith("à compléter")
+    ? "/img/pictos/sys_oniromancie.png"
+    : dite.includes("favorable") && !dite.includes("défavorable")
+      ? "/img/pictos/stello_verdict_favorable.png"
+      : dite.includes("défavorable") && !dite.includes("favorable")
+        ? "/img/pictos/stello_verdict_defavorable.png"
+        : "/img/pictos/reve_balance.png";
   return (
     <div className="space-y-3">
       <ResultCard
+        picto="/img/pictos/sys_oniromancie.png"
         label="Votre songe"
         phrase={classe.lisible ?? `${classe.origine} — ${classe.statut}.`}
       />
       <ResultCard
+        picto={pictoOrientation}
         label="Orientation"
         phrase={
           dite.startsWith("à compléter") ? (
@@ -195,7 +214,13 @@ type SymboleJson = {
   picto?: string;
 };
 
-function SymbolesTable({ symbols }: { symbols: SymboleJson[] }) {
+function SymbolesTable({
+  symbols,
+  autoConsultation = false,
+}: {
+  symbols: SymboleJson[];
+  autoConsultation?: boolean;
+}) {
   if (!symbols.length) return null;
   return (
     <div>
@@ -208,7 +233,7 @@ function SymbolesTable({ symbols }: { symbols: SymboleJson[] }) {
             <tr>
               <th className="px-3 py-2">Image</th>
               <th className="px-3 py-2">Ce qu&apos;elle dit pour vous</th>
-              <th className="px-3 py-2">Ce qu&apos;il y a à faire</th>
+              {!autoConsultation ? <th className="px-3 py-2">Ce qu&apos;il y a à faire</th> : null}
             </tr>
           </thead>
           <tbody>
@@ -233,13 +258,45 @@ function SymbolesTable({ symbols }: { symbols: SymboleJson[] }) {
                   )}
                 </td>
                 <td className="px-3 py-2 text-[#374151]">{symbol.sens ?? symbol.force}</td>
-                <td className="px-3 py-2 text-[#374151]">{symbol.geste ?? (symbol.polarity > 0 ? "À entretenir." : symbol.polarity < 0 ? "À corriger." : "À remercier.")}</td>
+                {!autoConsultation ? (
+                  <td className="px-3 py-2 text-[#374151]">{symbol.geste ?? (symbol.polarity > 0 ? "À entretenir." : symbol.polarity < 0 ? "À corriger." : "À remercier.")}</td>
+                ) : null}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
     </div>
+  );
+}
+
+/* Prescription rituelle, pas à pas : chaque pas porte son image-icône. */
+function RitesCard({ titre, pas }: { titre: string; pas: RiteStepJson[] }) {
+  if (!pas.length) return null;
+  return (
+    <ResultCard label={titre}>
+      <div className="mt-3 space-y-2.5">
+        {pas.map((etape, index) => (
+          <div key={`${etape.label}-${index}`} className="flex items-start gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={etape.picto}
+              alt=""
+              width={30}
+              height={30}
+              className="mt-0.5 h-[30px] w-[30px] shrink-0 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
+              draggable={false}
+            />
+            <p className="text-xs leading-relaxed text-[#374151]">
+              <span className="font-semibold text-[#1e1b4b]">
+                {index + 1}. {etape.label}.{" "}
+              </span>
+              {etape.texte}
+            </p>
+          </div>
+        ))}
+      </div>
+    </ResultCard>
   );
 }
 
@@ -536,12 +593,14 @@ export function ConsultationResult({
   clientName,
   input,
   onBack,
+  autoConsultation = false,
 }: {
   analysis: Analysis;
   consultationId: number;
   clientName: string;
   input: ConsultationInput;
   onBack: () => void;
+  autoConsultation?: boolean;
 }) {
   /* Le conseil d'action et les trois autres usages de la Stellométrie possèdent
      leurs propres blocs : le détail brut reste masqué. */
@@ -906,6 +965,29 @@ export function ConsultationResult({
         })
       : null;
 
+  /* Prescription et rites : volet rituel des objectifs Médicométrie et
+     Archimétrie — le pas à pas, puis le rite gardien. */
+  const medRites = medPasse?.rites ?? medPrevention?.rites ?? medSuivi?.rites ?? [];
+  const archiRites = archiCalendrier?.rites ?? archiExistant?.rites ?? [];
+  const ritesPrescrits = medRites.length ? medRites : archiRites;
+  const riteGardien =
+    (medPasse?.rituel ??
+      medPrevention?.rituel ??
+      medSuivi?.rituel ??
+      archiCalendrier?.rituel ??
+      archiExistant?.rituel ??
+      archiFondation?.rituel) as Rituel | null;
+  /* Le cas le plus sévère conduit le rite, comme dans la prescription. */
+  const medDirecteur = medico
+    ? ([...medico.cases]
+        .filter((cas) => !cas.incertain)
+        .sort(
+          (a, b) => (RANG_VERDICT[b.verdict.key] ?? 0) - (RANG_VERDICT[a.verdict.key] ?? 0),
+        )[0] ??
+      medico.cases[0] ??
+      null)
+    : null;
+
   return (
     <div className="space-y-6">
       <div className="no-print flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -924,11 +1006,16 @@ export function ConsultationResult({
           <Button variant="secondary" onClick={onBack}>
             <ArrowLeft className="h-4 w-4" /> Retour au formulaire
           </Button>
-          <Link href="/consult" className={buttonVariants("secondary")}>
-            Nouvelle consultation
+          <Link
+            href={autoConsultation ? "/auto-consultation" : "/consult"}
+            className={buttonVariants("secondary")}
+          >
+            {autoConsultation ? "Nouvelle Auto-Consultation" : "Nouvelle consultation"}
           </Link>
         </div>
       </div>
+
+      {autoConsultation ? <AutoConsultationMention /> : null}
 
       <Card>
         <CardHeader>
@@ -936,12 +1023,12 @@ export function ConsultationResult({
         </CardHeader>
         <CardContent className="space-y-8">
           {/* ————— SIGNES OBSERVÉS ————— */}
-          {analysis.kind === "oniromancie" ? (
+          {analysis.kind === "oniromancie" || isEngineKind ? (
           <section className="space-y-4">
             <SectionTitle
               icon={Eye}
               label="Signes observés"
-              hint="Ce qui a été relevé : les symptômes ne sont pas le diagnostic."
+              hint="Ce qui a été relevé, posé tel quel : les signes avant la lecture."
               tone="slate"
             />
 
@@ -959,7 +1046,7 @@ export function ConsultationResult({
             ) : null}
 
             {/* Les quatre objectifs de l'Onirométrie partagent la table des symboles. */}
-            {symbolesLus ? <SymbolesTable symbols={symbolesLus} /> : null}
+            {symbolesLus ? <SymbolesTable symbols={symbolesLus} autoConsultation={autoConsultation} /> : null}
 
             {conseil ? (
               <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -1288,7 +1375,7 @@ export function ConsultationResult({
               </dl>
             ) : null}
 
-            {archiFondation ? (
+            {archiFondation && !autoConsultation ? (
               <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                 <div className="flex flex-col gap-0.5">
                   <dt className="text-xs font-medium text-[#6b7280]">Édifice à fonder</dt>
@@ -1356,13 +1443,13 @@ export function ConsultationResult({
                     Saison : {medico.saison.label}
                   </span>
                 ) : null}
-                  {medico.posologie ? (
+                  {!autoConsultation && medico.posologie ? (
                     <span className="rounded-full border border-[#0f766e]/30 bg-[#ecfdf5] px-3 py-1 text-xs text-[#0f766e]">
                       Posologie : {medico.posologie.label}
                     </span>
                   ) : null}
                 </div>
-                {medico.alertesPosologie?.length ? (
+                {!autoConsultation && medico.alertesPosologie?.length ? (
                   <div className="mt-3 rounded-xl border border-[#e5a58a] bg-[#fdf1e7] p-3 text-sm leading-relaxed text-[#9a3412]">
                     <p className="text-xs font-semibold uppercase tracking-wide text-[#9a3412]">
                       Précaution {medico.posologie?.label.split(" — ")[0].toLowerCase() ?? "de posologie"}
@@ -1373,7 +1460,7 @@ export function ConsultationResult({
                       ))}
                     </ul>
                     <p className="mt-1.5 text-xs text-[#9a3412]">
-                      Ne pas dispenser ces éléments sans l&apos;avis du praticien responsable.
+                      Ne prenez pas ces éléments sans l&apos;avis de votre praticien.
                     </p>
                   </div>
                 ) : null}
@@ -1392,11 +1479,7 @@ export function ConsultationResult({
                         className="h-9 w-9 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
                         draggable={false}
                       />
-                      <p className="text-sm font-semibold text-[#1e1b4b]">
-                        {cas.label}{" "}
-                        <span className="italic font-normal text-[#6b7280]">— {cas.kemit}</span>
-                      </p>
-                      <span className="text-[11px] text-[#6b7280]">{cas.domainLabel}</span>
+                      <p className="text-sm font-semibold text-[#1e1b4b]">{cas.label}</p>
                     </div>
                     {cas.examen.length ? (
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1406,12 +1489,6 @@ export function ConsultationResult({
                             className="rounded-full border border-[#0f766e]/30 bg-[#ecfdf5] px-2.5 py-1 text-xs text-[#0f766e]"
                           >
                             {item.label}
-                            {item.kemit ? (
-                              <span className="ml-1 italic opacity-75">({item.kemit})</span>
-                            ) : null}
-                            {item.poids ? (
-                              <span className="ml-1 font-semibold">poids {item.poids}</span>
-                            ) : null}
                           </span>
                         ))}
                       </div>
@@ -1431,7 +1508,7 @@ export function ConsultationResult({
                               key={`${cas.key}-gr-${index}`}
                               className="rounded-full bg-white px-2.5 py-1 text-xs text-[#9a3412] ring-1 ring-[#e5a58a]"
                             >
-                              {item.label} — poids {item.poids}
+                              {item.label}
                             </span>
                           ))}
                         </div>
@@ -1451,9 +1528,6 @@ export function ConsultationResult({
                           className="rounded-full border border-[#c9a227]/40 bg-[#fffaf0] px-2.5 py-1 text-xs text-[#8a6d1f]"
                         >
                           {item.label}
-                          {item.kemit ? (
-                            <span className="ml-1 italic opacity-75">({item.kemit})</span>
-                          ) : null}
                         </span>
                       ))}
                     </div>
@@ -1576,11 +1650,36 @@ export function ConsultationResult({
                   label="Réponse du songe"
                   phrase={oniroDemande.verdictLabel}
                 >
-                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">{oniroDemande.reponse}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">
+                    {autoConsultation
+                      ? (oniroDemande.reponse ?? "").replace(
+                          / (Remerciez d'abord|Traitez les difficultés signalées|Faites l'annulation)[\s\S]*$/,
+                          "",
+                        )
+                      : oniroDemande.reponse}
+                  </p>
                 </ResultCard>
                 {oniroDemande.jourRetour ? (
                   <JourCard titre="Jour où reposer la question" jour={oniroDemande.jourRetour} />
                 ) : null}
+              </div>
+            ) : null}
+
+            {/* Le rite prescrit, quel que soit l'objectif de l'Onirométrie —
+                même dispositif que la Stellométrie (les images du songe se
+                lisent dans « Signes observés »). */}
+            {!autoConsultation && (oniro || oniroAncien || oniroAction || oniroDemande) ? (
+              <div className="space-y-4">
+                <RitesCard
+                  titre="La prescription rituelle — le rite, pas à pas"
+                  pas={
+                    oniro?.rites ??
+                    oniroAncien?.rites ??
+                    oniroAction?.rites ??
+                    oniroDemande?.rites ??
+                    []
+                  }
+                />
               </div>
             ) : null}
 
@@ -1630,6 +1729,7 @@ export function ConsultationResult({
                     ))}
                   </div>
                 </ResultCard>
+                {!autoConsultation ? (
                 <ResultCard label="Mesures préventives de la saison">
                   <div className="mt-2 space-y-2">
                     {medPrevention.mesures.map((mesure) => (
@@ -1651,11 +1751,14 @@ export function ConsultationResult({
                     ))}
                   </div>
                 </ResultCard>
+                ) : null}
+                {!autoConsultation ? (
                 <ResultCard
                   picto={medPrevention.amulette.picto}
                   label="Amulette de la saison"
                   phrase={`${medPrevention.amulette.label} (${medPrevention.amulette.matiere}) : ${medPrevention.amulette.fonction}.`}
                 />
+                ) : null}
               </div>
             ) : null}
 
@@ -1837,6 +1940,7 @@ export function ConsultationResult({
                     </p>
                   </>
                 ) : null}
+                {!autoConsultation ? (
                 <ResultCard label="Entretien de l'édifice — les vérifications qui parlent">
                   <div className="mt-2 space-y-2">
                     {archiExistant.mesures.map((mesure) => (
@@ -1858,11 +1962,12 @@ export function ConsultationResult({
                     ))}
                   </div>
                 </ResultCard>
+                ) : null}
               </div>
             ) : null}
 
             {/* Objectif 4 : le rite de fondation — le jour et les étapes réglées */}
-            {archiFondation ? (
+            {archiFondation && !autoConsultation ? (
               <div className="space-y-3">
                 {archiFondation.jourRite ? (
                   <JourCard
@@ -1874,29 +1979,10 @@ export function ConsultationResult({
                     jour={archiFondation.jourRite}
                   />
                 ) : null}
-                <ResultCard label="La conduite réglée du chantier sacré — pas à pas">
-                  <div className="mt-3 space-y-2.5">
-                    {archiFondation.etapes.map((etape, index) => (
-                      <div key={`${etape.label}-${index}`} className="flex items-start gap-2">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={etape.picto}
-                          alt=""
-                          width={30}
-                          height={30}
-                          className="mt-0.5 h-[30px] w-[30px] shrink-0 rounded-lg bg-white object-contain ring-1 ring-[#e7e2d8]"
-                          draggable={false}
-                        />
-                        <p className="text-xs leading-relaxed text-[#374151]">
-                          <span className="font-semibold text-[#1e1b4b]">
-                            {index + 1}. {etape.label}.{" "}
-                          </span>
-                          {etape.texte}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </ResultCard>
+                <RitesCard
+                  titre="La conduite réglée du chantier sacré — pas à pas"
+                  pas={archiFondation.etapes}
+                />
               </div>
             ) : null}
 
@@ -2051,7 +2137,9 @@ export function ConsultationResult({
                   label={`Réponse de l'oracle — ${demande.theme.label}`}
                   phrase={demande.verdictLabel}
                 >
-                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">{demande.reponse}</p>
+                  {!autoConsultation && demande.reponse ? (
+                    <p className="mt-2 text-xs leading-relaxed text-[#374151]">{demande.reponse}</p>
+                  ) : null}
                 </ResultCard>
 
                 {/* Ciel du jour de la consultation */}
@@ -2180,6 +2268,7 @@ export function ConsultationResult({
               )}
 
               {/* Rite gardien, dit simplement */}
+              {!autoConsultation ? (
               <RituelCard
                 rituel={stello.rituel}
                 titre="Votre rite gardien"
@@ -2187,12 +2276,13 @@ export function ConsultationResult({
                 formule={stello.rituel.formule}
                 sansSource
  />
+              ) : null}
               </div>
             ) : null}
 
             {/* Le rite gardien des trois autres usages de la Stellométrie :
                 il reste visible à l'écran, dans le diagnostic. */}
-            {analysis.kind === "stellometrie" && rituelStelloAutre ? (
+            {!autoConsultation && analysis.kind === "stellometrie" && rituelStelloAutre ? (
               <RituelCard
                 rituel={rituelStelloAutre}
                 titre="Votre rite gardien"
@@ -2214,32 +2304,30 @@ export function ConsultationResult({
                   <ResultCard
                     key={`diag-${cas.key}`}
                     picto={cas.picto}
-                    label={`${cas.label} — ${cas.kemit}`}
-                    phrase={cas.incertain ? "Cas indécis : reprenez l'examen." : `${cas.verdict.key} · ${cas.verdict.label}`}
+                    label={cas.label}
+                    phrase={cas.incertain ? "Cas indécis : reprenez l'examen." : cas.verdict.label}
                   >
-                    <p className="mt-1 text-xs text-[#6b7280]">
-                      {cas.domainLabel} · {cas.source}
-                    </p>
                     <p className="mt-1.5 text-sm font-medium text-[#1f2937]">{cas.verdict.formule}</p>
+                    {!autoConsultation ? (
                     <p className="mt-0.5 text-xs leading-relaxed text-[#6b7280]">
-                      {cas.dScore
-                        ? `Diagnostic ${parseFloat(cas.dScore.replace(",", ".")) >= 1 ? "confirmé" : "non confirmé"} par les signes relevés · `
-                        : ""}
-                      {cas.verdict.conduite}
+                      {cas.verdict.conduite}.
                     </p>
+                    ) : null}
                   </ResultCard>
                 ))}
                 <ResultCard
                   picto={medico.verdictGlobal.picto}
-                  label={`Verdict dominant — ${medico.verdictGlobal.key}`}
+                  label="Verdict dominant"
                   phrase={medico.verdictGlobal.label}
                 >
                   <p className="mt-1 text-xs italic leading-relaxed text-[#374151]">
                     {medico.verdictGlobal.formule}
                   </p>
+                  {!autoConsultation ? (
                   <p className="mt-1 text-xs leading-relaxed text-[#374151]">
-                    {medico.verdictGlobal.conduite}
+                    {medico.verdictGlobal.conduite}.
                   </p>
+                  ) : null}
                 </ResultCard>
               </div>
             ) : null}
@@ -2292,20 +2380,106 @@ export function ConsultationResult({
             ) : null}
           </section>
 
+          {/* ————— PRESCRIPTION ET RITES ————— */}
+          {autoConsultation ? (
+            <section className="space-y-4">
+              <SectionTitle
+                icon={FileText}
+                label="Prescription et rites"
+                hint="L'Auto-Consultation se limite au diagnostic."
+                tone="green"
+              />
+              <AutoConsultationPrescriptionMention />
+            </section>
+          ) : medico || ritesPrescrits.length || riteGardien ? (
+            <section className="space-y-4">
+              <SectionTitle
+                icon={FileText}
+                label="Prescription et rites"
+                hint="Ce qu'il y a à faire : le remède, le geste et le rite qui l'accompagne."
+                tone="green"
+              />
+              {medico?.fiches.length ? (
+                <div className="space-y-3">
+                  {medico.fiches.map((fiche, index) => (
+                    <MedFicheBlock key={`${fiche.code}-${index}`} fiche={fiche} />
+                  ))}
+                </div>
+              ) : null}
+              {medDirecteur?.geste ? (
+                <ResultCard
+                  label={`Le geste à faire — ${medDirecteur.label}`}
+                  phrase={medDirecteur.geste}
+                />
+              ) : null}
+              {medDirecteur?.amulette ? (
+                <ResultCard
+                  picto={medDirecteur.amulette.picto}
+                  label="L'amulette à porter"
+                  phrase={`${medDirecteur.amulette.label} (${medDirecteur.amulette.matiere}) : ${medDirecteur.amulette.fonction}.`}
+                />
+              ) : null}
+              {medDirecteur?.incantation ? (
+                <ResultCard
+                  label="La parole à dire sur le remède"
+                  phrase={<span className="italic">{medDirecteur.incantation}</span>}
+                />
+              ) : null}
+              {medico?.pharmacopee?.length ? (
+                <ResultCard label="Pharmacopée naturelle — ce qu'il faut retenir">
+                  <ul className="mt-2 space-y-1.5">
+                    {medico.pharmacopee.map((plante) => (
+                      <li key={plante.key} className="text-xs leading-relaxed text-[#374151]">
+                        <span className="font-semibold text-[#1e1b4b]">
+                          {plante.nom}
+                          {plante.latin ? ` — ${plante.latin}` : ""} :{" "}
+                        </span>
+                        {plante.retenir}
+                      </li>
+                    ))}
+                  </ul>
+                </ResultCard>
+              ) : null}
+              <RitesCard
+                titre="La prescription rituelle — le rite, pas à pas"
+                pas={ritesPrescrits}
+              />
+              {riteGardien ? (
+                <RituelCard
+                  rituel={riteGardien}
+                  titre="Votre rite gardien"
+                  nom={riteGardien.titre.split(" — ")[0]}
+                  formule={riteGardien.formule}
+                  sansSource
+                />
+              ) : null}
+            </section>
+          ) : null}
+
         </CardContent>
       </Card>
 
       <div className="no-print flex flex-wrap items-center gap-2">
-        <form action={saveConsultationAction.bind(null, consultationId)}>
-          <Button type="submit">
-            <Save className="h-4 w-4" /> Enregistrer la séance
-          </Button>
-        </form>
-        <PdfButton consultationId={consultationId} vue="patient" label="PDF pour le client" />
-        <PdfButton consultationId={consultationId} vue="praticien" variant="ghost" label="PDF praticien" />
-        <Link href="/history" className={buttonVariants("ghost")}>
-          <FileText className="h-4 w-4" /> Voir l&apos;historique
-        </Link>
+        {autoConsultation ? (
+          <>
+            <PdfButton consultationId={consultationId} label="Télécharger le PDF" />
+            <Link href="/auto-consultation" className={buttonVariants("ghost")}>
+              <FileText className="h-4 w-4" /> Retour à l&apos;Auto-Consultation
+            </Link>
+          </>
+        ) : (
+          <>
+            <form action={saveConsultationAction.bind(null, consultationId)}>
+              <Button type="submit">
+                <Save className="h-4 w-4" /> Enregistrer la séance
+              </Button>
+            </form>
+            <PdfButton consultationId={consultationId} label="PDF pour le client" />
+            <Link href="/history" className={buttonVariants("ghost")}>
+              <FileText className="h-4 w-4" /> Voir l&apos;historique
+            </Link>
+          </>
+        )}
       </div>
     </div>
   );

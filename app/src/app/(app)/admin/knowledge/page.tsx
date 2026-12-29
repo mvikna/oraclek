@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, THead, TBody, TR, TH, TD } from "@/components/ui/table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { listKnowledge } from "@/lib/knowledge";
+import { getAdminPageUser } from "@/lib/auth";
 import { domainLabel, systemLabel } from "@/lib/constants";
 import { statusLabel } from "@/lib/utils";
 import { deleteKnowledgeAction } from "./actions";
@@ -28,6 +29,7 @@ export default async function KnowledgePage({
 }: {
   searchParams: Promise<{ q?: string }>;
 }) {
+  await getAdminPageUser();
   const { q = "" } = await searchParams;
   const rows = listKnowledge(q);
 

@@ -18,6 +18,7 @@ import {
   Menu,
   Moon,
   Settings,
+  Sparkles,
   Stethoscope,
   Sun,
   Users,
@@ -41,6 +42,12 @@ const TOP_NAV: NavItem[] = [
 /* ORACLEK s'organise en deux grands domaines : la Divination (les oracles)
    et l'Ingénierie, qui regroupe la Médicométrie et l'Archimétrie. */
 const NAV_SECTIONS: { label: string; items: NavItem[] }[] = [
+  {
+    label: "Espace public",
+    items: [
+      { href: "/auto-consultation", label: "Auto-Consultation", icon: Sparkles },
+    ],
+  },
   {
     label: "Divination",
     items: [
@@ -89,11 +96,15 @@ function SidebarContent({
   pathname,
   demo,
   username,
+  roleLabel,
+  isAdmin,
   onNavigate,
 }: {
   pathname: string;
   demo: boolean;
   username: string;
+  roleLabel: string;
+  isAdmin: boolean;
   onNavigate?: () => void;
 }) {
   return (
@@ -142,6 +153,7 @@ function SidebarContent({
               {section.label}
             </p>
             {section.items.map((item) => {
+              if (item.href === "/admin" && !isAdmin) return null;
               const active =
                 item.href === "/admin"
                   ? pathname.startsWith("/admin") && pathname !== "/admin/help"
@@ -194,7 +206,10 @@ function SidebarContent({
             {demo ? (
               <Badge variant="gold" className="whitespace-nowrap">Mode démonstration</Badge>
             ) : (
-              <p className="truncate text-xs text-white/70">{username}</p>
+              <>
+                <p className="truncate text-xs text-white/70">{username}</p>
+                <p className="truncate text-[10px] text-white/40">{roleLabel}</p>
+              </>
             )}
           </div>
           {!demo ? (
@@ -220,6 +235,7 @@ const SECTION_LABELS: Array<[string, string]> = [
   ["/consult/archimetrie", "Ingénierie"],
   ["/consult/medicometrie", "Ingénierie"],
   ["/consult", "Consultation"],
+  ["/auto-consultation", "Auto-Consultation"],
   ["/formation", "Transmission"],
   ["/boutique", "Transmission"],
   ["/glossaire", "Transmission"],
@@ -234,12 +250,16 @@ export function AppShell({
   children,
   demo,
   username,
+  role,
 }: {
   children: React.ReactNode;
   demo: boolean;
   username: string;
+  role: "administrateur" | "oracle";
 }) {
   const pathname = usePathname();
+  const isAdmin = role === "administrateur";
+  const roleLabel = isAdmin ? "Administrateur" : "Oracle";
   const [open, setOpen] = useState(false);
   /* La date du jour se place dans la barre de menu, à l'extrême droite —
      calculée après montage pour rester identique entre serveur et navigateur. */
@@ -280,7 +300,13 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-[#faf8f3]">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 bg-[#1e1b4b] lg:block">
-        <SidebarContent pathname={pathname} demo={demo} username={username} />
+        <SidebarContent
+          pathname={pathname}
+          demo={demo}
+          username={username}
+          roleLabel={roleLabel}
+          isAdmin={isAdmin}
+        />
       </aside>
 
       {open ? (
@@ -302,6 +328,8 @@ export function AppShell({
               pathname={pathname}
               demo={demo}
               username={username}
+              roleLabel={roleLabel}
+              isAdmin={isAdmin}
               onNavigate={() => setOpen(false)}
             />
           </div>

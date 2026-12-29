@@ -34,8 +34,12 @@ export function SetupForm() {
         <Label htmlFor="confirm">Confirmer le mot de passe</Label>
         <Input id="confirm" name="confirm" type="password" autoComplete="new-password" required minLength={12} />
       </div>
+      <p className="text-xs leading-relaxed text-[#6b7280]">
+        Ce premier compte est le compte <strong>Administrateur</strong> : il pourra ensuite créer
+        les comptes Oracle et Administrateur depuis « Administration → Comptes ».
+      </p>
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending ? "Création…" : "Créer le compte"}
+        {pending ? "Création…" : "Créer le compte Administrateur"}
       </Button>
     </form>
   );

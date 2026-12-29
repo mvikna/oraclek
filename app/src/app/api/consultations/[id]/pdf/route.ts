@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { getApiUser } from "@/lib/auth";
-import { getConsultation, matchesForConsultation } from "@/lib/consultation";
+import { getConsultation } from "@/lib/consultation";
+import { estCadreAutoConsultation } from "@/lib/maison-de-vie";
 import { generateConsultationPdf } from "@/lib/pdf";
 
 export const dynamic = "force-dynamic";
@@ -16,28 +17,30 @@ function nomFichier(code: string, client: string | null): string {
   return `${code}${slug ? `-${slug}` : ""}.pdf`;
 }
 
-/* Rapport PDF téléchargeable : le praticien l'imprime lui-même ou l'envoie au
- * client. Servi pour une séance enregistrée comme pour une analyse en cours
+/* Rapport PDF destiné uniquement au client : le praticien l'imprime ou le lui
+ * remet. Servi pour une séance enregistrée comme pour une analyse en cours
  * (brouillon) — le rapport est complet dès la fin de l'analyse. */
 export async function GET(
-  request: NextRequest,
+  _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  if (!(await getApiUser())) return new Response("Non autorisé", { status: 401 });
-  /* vue=patient : rapport destiné au client (sans références ni annexes). */
-  const publicPdf = request.nextUrl.searchParams.get("vue") === "patient" ? "patient" : "praticien";
   const { id } = await params;
   const consultation = getConsultation(Number(id));
+  const estAutoConsultation = estCadreAutoConsultation(consultation?.cadre);
+  /* Le rapport d'une consultation Auto-Consultation est remis directement à
+     l'utilisateur du parcours public ; les autres rapports restent réservés
+     à l'espace praticien. */
+  if (!estAutoConsultation && !(await getApiUser())) {
+    return new Response("Non autorisé", { status: 401 });
+  }
   if (!consultation || (consultation.status !== "saved" && consultation.status !== "draft")) {
     return new Response("Consultation introuvable", { status: 404 });
   }
-  const buffer = await generateConsultationPdf(consultation, matchesForConsultation(consultation), {
-    public: publicPdf,
-  });
+  const buffer = await generateConsultationPdf(consultation);
   return new NextResponse(new Uint8Array(buffer), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${nomFichier(consultation.code, consultation.client_name).replace(/\.pdf$/, "")}${publicPdf === "patient" ? "-patient" : ""}.pdf"`,
+      "Content-Disposition": `attachment; filename="${nomFichier(consultation.code, estAutoConsultation ? null : consultation.client_name)}"`,
       "Content-Length": String(buffer.length),
       "Cache-Control": "no-store",
     },

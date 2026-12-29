@@ -9,15 +9,16 @@ import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { analyzeConsultationAction, type AnalyzeState } from "@/app/(app)/consult/[group]/actions";
 import { ConsultationResult } from "@/components/consult/consultation-result";
 import { BrouillonBanniere } from "@/components/consult/brouillon-banniere";
+import { AutoConsultationMention } from "@/components/auto-consultation/auto-consultation-mention";
 import { useBrouillon, effacerBrouillon } from "@/lib/brouillons";
 import {
   DREAM_SYMBOLS,
-  DREAM_FAMILIES,
+  DREAM_THEMES,
+  DREAM_SYMBOL_THEMES,
   dreamClassFor,
   ONIRO_SUITES,
   ONIRO_USAGES,
   ONIRO_USAGE_PICTOS,
-  type DreamFamily,
   type OniroUsage,
 } from "@/lib/engines/onirometrie";
 import { ACTIVITES } from "@/lib/engines/stellometrie";
@@ -27,7 +28,7 @@ import { buttonVariantsLink } from "@/components/consult/shared";
 
 export type ClientOption = { id: number; name: string; code: string };
 
-const STEPS = ["Objectif", "Consignation du songe", "Symboles observés", "Contexte et attentes"];
+const STEPS = ["Objectif", "Consignation du songe", "Symboles observés", "Récit du songe"];
 
 const CHARGE_OPTIONS = [
   { value: "precise", label: "Précise et durable", class: "message" },
@@ -94,9 +95,11 @@ function CheckCard({
 export function OniromancieForm({
   clients,
   initialClientId,
+  autoConsultation = false,
 }: {
   clients: ClientOption[];
   initialClientId?: number;
+  autoConsultation?: boolean;
 }) {
   const [step, setStep] = useBrouillon("oniromancie", "step", 1);
   const [usage, setUsage] = useBrouillon<OniroUsage>("oniromancie", "usage", "lecture");
@@ -151,7 +154,7 @@ export function OniromancieForm({
 
   function next() {
     setError(null);
-    if (step === 1 && !clientId) {
+    if (step === 1 && !autoConsultation && !clientId) {
       setError("Choisissez un client enregistré avant de continuer.");
       return;
     }
@@ -189,6 +192,7 @@ export function OniromancieForm({
     formData.set("system", "Oniromancie pharaonique");
     formData.set("cadre", "Consultation personnelle");
     formData.set("clientId", String(clientId));
+    if (autoConsultation) formData.set("autoConsultation", "1");
     formData.set(
       "questionTheme",
       usage === "question"
@@ -239,9 +243,11 @@ export function OniromancieForm({
     });
   }
 
-  const clientName = state?.input
-    ? clients.find((client) => client.id === state.input?.clientId)?.name ?? "Client"
-    : "";
+  const clientName = autoConsultation
+    ? "Vous"
+    : state?.input
+      ? clients.find((client) => client.id === state.input?.clientId)?.name ?? "Client"
+      : "";
 
   const USAGE_STEP_LABELS: Record<OniroUsage, string> = {
     lecture: "Consignation du songe",
@@ -278,6 +284,7 @@ export function OniromancieForm({
       </div>
 
       <div className={state ? "hidden" : ""}>
+        {autoConsultation ? <AutoConsultationMention className="mb-4" /> : null}
         <ol className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {STEPS.map((label, index) => {
             const number = index + 1;
@@ -349,30 +356,32 @@ export function OniromancieForm({
                 ))}
               </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="clientId">Client enregistré</Label>
-                <Select
-                  id="clientId"
-                  value={clientId}
-                  onChange={(event) => setClientId(Number(event.target.value))}
-                  required
-                >
-                  <option value={0}>— Choisir un client enregistré —</option>
-                  {clients.map((client) => (
-                    <option key={client.id} value={client.id}>
-                      {client.name} · {client.code}
-                    </option>
-                  ))}
-                </Select>
-                {clients.length === 0 ? (
-                  <p className="text-xs text-[#92400e]">
-                    Aucun client enregistré.{" "}
-                    <Link href="/clients/new" className="font-semibold underline">
-                      Enregistrer un client
-                    </Link>
-                  </p>
-                ) : null}
-              </div>
+              {!autoConsultation ? (
+                <div className="space-y-1.5">
+                  <Label htmlFor="clientId">Client enregistré</Label>
+                  <Select
+                    id="clientId"
+                    value={clientId}
+                    onChange={(event) => setClientId(Number(event.target.value))}
+                    required
+                  >
+                    <option value={0}>— Choisir un client enregistré —</option>
+                    {clients.map((client) => (
+                      <option key={client.id} value={client.id}>
+                        {client.name} · {client.code}
+                      </option>
+                    ))}
+                  </Select>
+                  {clients.length === 0 ? (
+                    <p className="text-xs text-[#92400e]">
+                      Aucun client enregistré.{" "}
+                      <Link href="/clients/new" className="font-semibold underline">
+                        Enregistrer un client
+                      </Link>
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
             </CardContent>
           </Card>
 
@@ -594,13 +603,13 @@ export function OniromancieForm({
                   Symboles observés
                 </h2>
               </div>
-              {(["favorable", "defavorable", "netjer"] as DreamFamily[]).map((family) => {
-                const items = DREAM_SYMBOLS.filter((symbol) => symbol.family === family);
-                const info = DREAM_FAMILIES[family];
+              {DREAM_THEMES.map((theme) => {
+                const items = DREAM_SYMBOLS.filter((symbol) => DREAM_SYMBOL_THEMES[symbol.key] === theme.key);
                 return (
-                  <div key={family} className="space-y-2">
+                  <div key={theme.key} className="space-y-2">
                     <div>
-                      <h3 className="text-sm font-semibold text-[#1e1b4b]">{info.label}</h3>
+                      <h3 className="text-sm font-semibold text-[#1e1b4b]">{theme.label}</h3>
+                      <p className="text-xs text-[#6b7280]">{theme.hint}</p>
                     </div>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                       {items.map((symbol) => (
@@ -608,7 +617,7 @@ export function OniromancieForm({
                           key={symbol.key}
                           checked={symbolKeys.includes(symbol.key)}
                           onToggle={() => toggleSymbol(symbol.key)}
-                          tone={family === "favorable" ? "green" : family === "defavorable" ? "red" : "gold"}
+                          tone={symbol.polarity > 0 ? "green" : symbol.polarity < 0 ? "red" : "gold"}
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -638,38 +647,13 @@ export function OniromancieForm({
             <CardContent className="space-y-5">
               <div>
                 <h2 className="font-serif text-lg font-semibold text-[#1e1b4b]">
-                  Contexte et attentes
+                  Récit du songe
                 </h2>
+                <p className="mt-1 text-sm text-[#6b7280]">
+                  Le récit libre de ce que vous avez vu et ressenti, pour la mémoire de la consultation. La lecture
+                  suit la table des images cochées.
+                </p>
               </div>
-              {observationCategoriesFor("Oniromancie pharaonique").map((category) => (
-                <div key={category.key} className="space-y-2">
-                  <div>
-                    <h3 className="text-sm font-semibold text-[#1e1b4b]">{category.title}</h3>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                    {category.items.map((item: ObservationItem) => (
-                      <CheckCard
-                        key={item.key}
-                        checked={observationKeys.includes(item.key)}
-                        onToggle={() => toggleObservation(item.key)}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.picto}
-                          alt=""
-                          width={64}
-                          height={64}
-                          className="h-16 w-16 object-contain"
-                          draggable={false}
-                        />
-                        <span className="text-[11px] font-medium leading-tight text-[#1f2937]">
-                          {item.label}
-                        </span>
-                      </CheckCard>
-                    ))}
-                  </div>
-                </div>
-              ))}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="image">Photographie facultative</Label>
@@ -693,6 +677,47 @@ export function OniromancieForm({
                   />
                 </div>
               </div>
+              <details className="rounded-xl border border-[#e7e2d8] bg-[#fbfaf6] p-3">
+                <summary className="cursor-pointer text-sm font-semibold text-[#1e1b4b]">
+                  Notes du praticien (facultatif)
+                </summary>
+                <p className="mt-1 text-xs text-[#6b7280]">
+                  Déroulement du rêve, contexte de la consultation, attentes : notes de séance, sans effet sur la
+                  lecture.
+                </p>
+                <div className="mt-4 space-y-5">
+                  {observationCategoriesFor("Oniromancie pharaonique").map((category) => (
+                    <div key={category.key} className="space-y-2">
+                      <div>
+                        <h3 className="text-sm font-semibold text-[#1e1b4b]">{category.title}</h3>
+                        <p className="text-xs text-[#6b7280]">{category.hint}</p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                        {category.items.map((item: ObservationItem) => (
+                          <CheckCard
+                            key={item.key}
+                            checked={observationKeys.includes(item.key)}
+                            onToggle={() => toggleObservation(item.key)}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={item.picto}
+                              alt=""
+                              width={64}
+                              height={64}
+                              className="h-16 w-16 object-contain"
+                              draggable={false}
+                            />
+                            <span className="text-[11px] font-medium leading-tight text-[#1f2937]">
+                              {item.label}
+                            </span>
+                          </CheckCard>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </details>
             </CardContent>
           </Card>
 
@@ -726,9 +751,11 @@ export function OniromancieForm({
                         : "Lire le songe"}
               </Button>
             )}
-            <Link href="/admin/knowledge" className={buttonVariantsLink()}>
-              Ouvrir les sources
-            </Link>
+            {!autoConsultation ? (
+              <Link href="/admin/knowledge" className={buttonVariantsLink()}>
+                Ouvrir les sources
+              </Link>
+            ) : null}
           </div>
         </form>
       </div>
@@ -739,6 +766,7 @@ export function OniromancieForm({
           consultationId={state.consultationId}
           clientName={clientName}
           input={state.input}
+          autoConsultation={autoConsultation}
           onBack={() => {
             setState(null);
             setError(null);

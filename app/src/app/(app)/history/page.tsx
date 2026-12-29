@@ -81,11 +81,8 @@ export default async function HistoryPage({
                     <TD>
                       <div className="flex gap-3 text-sm">
                         <Link href={`/consultations/${row.id}`} className="font-semibold text-[#1e3a8a] hover:underline">Ouvrir</Link>
-                        <a href={`/api/consultations/${row.id}/pdf?vue=patient`} className="inline-flex items-center gap-1 font-semibold text-[#1e3a8a] hover:underline">
-                          <FileText className="h-3.5 w-3.5" /> PDF client
-                        </a>
                         <a href={`/api/consultations/${row.id}/pdf`} className="inline-flex items-center gap-1 font-semibold text-[#1e3a8a] hover:underline">
-                          <FileText className="h-3.5 w-3.5" /> PDF praticien
+                          <FileText className="h-3.5 w-3.5" /> PDF client
                         </a>
                       </div>
                     </TD>

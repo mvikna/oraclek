@@ -9,6 +9,7 @@ import { Input, Label, Select } from "@/components/ui/input";
 import { analyzeConsultationAction, type AnalyzeState } from "@/app/(app)/consult/[group]/actions";
 import { ConsultationResult } from "@/components/consult/consultation-result";
 import { BrouillonBanniere } from "@/components/consult/brouillon-banniere";
+import { AutoConsultationMention } from "@/components/auto-consultation/auto-consultation-mention";
 import { useBrouillon, effacerBrouillon } from "@/lib/brouillons";
 import { buttonVariantsLink, type ClientOption } from "@/components/consult/shared";
 import { ARCHI_MATERIALS, ARCHI_TYPES, ARCHI_LUMIERES, intentionsPour } from "@/lib/engines/archimetrie";
@@ -60,12 +61,17 @@ function OptionCard({
 export function ArchimetrieForm({
   clients,
   initialClientId,
+  autoConsultation = false,
 }: {
   clients: ClientOption[];
   initialClientId?: number;
+  autoConsultation?: boolean;
 }) {
   const [step, setStep] = useBrouillon("archimetrie", "step", 1);
-  const [usage, setUsage] = useBrouillon<ArchiUsage>("archimetrie", "usage", "construction");
+  const [usageBrouillon, setUsage] = useBrouillon<ArchiUsage>("archimetrie", "usage", "construction");
+  /* Le rite de fondation n'est pas conduit en Auto-Consultation : seul le
+     diagnostic des trois autres objectifs y est proposé. */
+  const usage: ArchiUsage = autoConsultation && usageBrouillon === "fondation" ? "construction" : usageBrouillon;
   const [clientId, setClientId] = useBrouillon<number>("archimetrie", "clientId", initialClientId ?? 0);
   const [type, setType] = useBrouillon("archimetrie", "type", "pyramide");
   const [intention, setIntention] = useBrouillon("archimetrie", "intention", "");
@@ -106,7 +112,7 @@ export function ArchimetrieForm({
 
   function next() {
     setError(null);
-    if (!clientId) {
+    if (!autoConsultation && !clientId) {
       setError("Choisissez un maître d'ouvrage avant de continuer.");
       return;
     }
@@ -140,6 +146,7 @@ export function ArchimetrieForm({
     formData.set("system", "Archimétrie");
     formData.set("cadre", "Consultation personnelle");
     formData.set("clientId", String(clientId));
+    if (autoConsultation) formData.set("autoConsultation", "1");
     formData.set("questionTheme", "Architecture");
     formData.set(
       "questionDetail",
@@ -193,9 +200,11 @@ export function ArchimetrieForm({
     });
   }
 
-  const clientName = state?.input
-    ? clients.find((client) => client.id === state.input?.clientId)?.name ?? "Client"
-    : "";
+  const clientName = autoConsultation
+    ? "Vous"
+    : state?.input
+      ? clients.find((client) => client.id === state.input?.clientId)?.name ?? "Client"
+      : "";
 
   const STEP_LABELS: Record<ArchiUsage, string[]> = {
     construction: ["Objectif", "L'édifice souhaité", "Ce que la lecture rend"],
@@ -233,6 +242,7 @@ export function ArchimetrieForm({
       </div>
 
       <div className={state ? "hidden" : ""}>
+        {autoConsultation ? <AutoConsultationMention className="mb-4" /> : null}
         <ol className="mb-4 grid grid-cols-3 gap-2">
           {stepLabels.map((label, index) => {
             const number = index + 1;
@@ -277,7 +287,10 @@ export function ArchimetrieForm({
                 </h2>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {ARCHI_USAGES.map((item) => (
+                {(autoConsultation
+                  ? ARCHI_USAGES.filter((item) => item.key !== "fondation")
+                  : ARCHI_USAGES
+                ).map((item) => (
                   <button
                     key={item.key}
                     type="button"
@@ -304,30 +317,32 @@ export function ArchimetrieForm({
                 ))}
               </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="clientId">Maître d&apos;ouvrage</Label>
-                <Select
-                  id="clientId"
-                  value={clientId}
-                  onChange={(event) => setClientId(Number(event.target.value))}
-                  required
-                >
-                  <option value={0}>— Choisir un client enregistré —</option>
-                  {clients.map((client) => (
-                    <option key={client.id} value={client.id}>
-                      {client.name} · {client.code}
-                    </option>
-                  ))}
-                </Select>
-                {clients.length === 0 ? (
-                  <p className="text-xs text-[#92400e]">
-                    Aucun client enregistré.{" "}
-                    <Link href="/clients/new" className="font-semibold underline">
-                      Enregistrer un client
-                    </Link>
-                  </p>
-                ) : null}
-              </div>
+              {!autoConsultation ? (
+                <div className="space-y-1.5">
+                  <Label htmlFor="clientId">Maître d&apos;ouvrage</Label>
+                  <Select
+                    id="clientId"
+                    value={clientId}
+                    onChange={(event) => setClientId(Number(event.target.value))}
+                    required
+                  >
+                    <option value={0}>— Choisir un client enregistré —</option>
+                    {clients.map((client) => (
+                      <option key={client.id} value={client.id}>
+                        {client.name} · {client.code}
+                      </option>
+                    ))}
+                  </Select>
+                  {clients.length === 0 ? (
+                    <p className="text-xs text-[#92400e]">
+                      Aucun client enregistré.{" "}
+                      <Link href="/clients/new" className="font-semibold underline">
+                        Enregistrer un client
+                      </Link>
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
             </CardContent>
           </Card>
 
@@ -715,9 +730,11 @@ export function ArchimetrieForm({
                         : "Tracer l'édifice conforme"}
               </Button>
             )}
-            <Link href="/admin/knowledge" className={buttonVariantsLink()}>
-              Ouvrir les sources
-            </Link>
+            {!autoConsultation ? (
+              <Link href="/admin/knowledge" className={buttonVariantsLink()}>
+                Ouvrir les sources
+              </Link>
+            ) : null}
           </div>
         </form>
       </div>
@@ -728,6 +745,7 @@ export function ArchimetrieForm({
           consultationId={state.consultationId}
           clientName={clientName}
           input={state.input}
+          autoConsultation={autoConsultation}
           onBack={() => {
             setState(null);
             setError(null);

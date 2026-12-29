@@ -4,24 +4,21 @@ import { useState } from "react";
 import { FileText, Loader2 } from "lucide-react";
 import { Button } from "./button";
 
-/* Rapport PDF d'une consultation : génère un vrai fichier (rapport complet au
- * format A4) que le praticien télécharge, imprime lui-même ou envoie au
- * client. L'impression du navigateur (window.print) n'est plus utilisée pour
- * les documents destinés au client. Le fichier est nommé par le serveur
- * (code de consultation + nom du client). */
+/* Rapport PDF d'une consultation destiné au client : génère un vrai fichier
+ * (rapport complet au format A4) que le praticien télécharge, imprime ou
+ * remet au client. L'impression du navigateur (window.print) n'est plus
+ * utilisée pour les documents destinés au client. Le fichier est nommé par le
+ * serveur (code de consultation + nom du client). */
 export function PdfButton({
   consultationId,
   label = "Télécharger le PDF",
   variant = "secondary",
   className = "",
-  vue = "praticien",
 }: {
   consultationId: number;
   label?: string;
   variant?: "primary" | "secondary" | "ghost" | "gold";
   className?: string;
-  /** « patient » : rapport destiné au client (sans références ni annexes) ; « praticien » : rapport complet. */
-  vue?: "patient" | "praticien";
 }) {
   const [busy, setBusy] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -30,7 +27,7 @@ export function PdfButton({
     setBusy(true);
     setErreur(null);
     try {
-      const reponse = await fetch(`/api/consultations/${consultationId}/pdf${vue === "patient" ? "?vue=patient" : ""}`, {
+      const reponse = await fetch(`/api/consultations/${consultationId}/pdf`, {
         credentials: "same-origin",
         cache: "no-store",
       });

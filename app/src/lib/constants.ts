@@ -75,8 +75,8 @@ export const CONSULT_GROUPS = {
 export type ConsultDomain = "divination" | "ingenierie";
 
 export const CONSULT_DOMAINS: { key: ConsultDomain; label: string; description: string }[] = [
-  { key: "divination", label: "Divination", description: "Les oracles : Stellométrie et Onirométrie" },
-  { key: "ingenierie", label: "Ingénierie", description: "Médicométrie et Archimétrie : la médecine par les oracles et l'architecture sacrée" },
+  { key: "divination", label: "Divination", description: "Domaines : Astromancie et Oniromancie" },
+  { key: "ingenierie", label: "Ingénierie", description: "Domaines : Architecture et Médecine" },
 ];
 
 export type ConsultGroupKey = keyof typeof CONSULT_GROUPS;

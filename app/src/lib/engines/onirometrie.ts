@@ -89,10 +89,71 @@ export const DREAM_SYMBOLS: DreamSymbol[] = [
   { no: 36, key: "reve_voie_tracee", label: "La voie tracée devant les pas", family: "netjer", force: "l'orientation donnée, le chemin ouvert", sens: "une direction vous est montrée : le chemin est ouvert devant vous", geste: "suivez la voie montrée avec gratitude, un pas à la fois", polarity: 0, action: "remercier", picto: `${P}/reve_voie_tracee.png` },
 ];
 
-export const DREAM_FAMILIES: Record<DreamFamily, { label: string; hint: string }> = {
-  favorable: { label: "Famille favorable", hint: "L'action requise est l'entretien." },
-  defavorable: { label: "Famille défavorable", hint: "L'action requise est la correction." },
-  netjer: { label: "Famille du Netjer", hint: "L'action requise est la reconnaissance et l'action de grâce." },
+/* Regroupement naturel des images du songe : neuf thèmes homogènes qui
+   suivent le monde du rêve (l'eau, les passages, la maison, les champs, le
+   corps, les écrits, la lumière, les charges, les présences de la nuit), et
+   non le classement favorable / défavorable / Netjer, qui reste interne. */
+export type DreamTheme =
+  | "eaux"
+  | "passages"
+  | "maison"
+  | "champs"
+  | "corps"
+  | "ecrits"
+  | "lumiere"
+  | "charges"
+  | "nuit";
+
+export const DREAM_THEMES: { key: DreamTheme; label: string; hint: string }[] = [
+  { key: "eaux", label: "L'eau et la navigation", hint: "Ce qui monte, se boit, se trouble, et ce qui porte ou retient la barque." },
+  { key: "passages", label: "Les chemins, les portes et les seuils", hint: "Ce qui ouvre, ferme ou trace le passage." },
+  { key: "maison", label: "La maison, le foyer et l'élévation", hint: "Le lieu où l'on vit, où l'on monte et où l'on se trouve à couvert." },
+  { key: "champs", label: "Les champs et les travaux de la terre", hint: "Le troupeau, la récolte, le travail fait à temps ou laissé en retard." },
+  { key: "corps", label: "Le corps, la vêture et la vie", hint: "Ce qui touche la dignité, l'image de soi et la force vitale." },
+  { key: "ecrits", label: "Les écrits et les paroles", hint: "Ce qui est écrit, scellé, dit, appelé ou déchiré." },
+  { key: "lumiere", label: "La lumière et la juste mesure", hint: "Ce qui éclaire, et ce qui pèse et équilibre." },
+  { key: "charges", label: "Les charges et la menace", hint: "Ce qui déborde et ce qui rampe vers le dormeur." },
+  { key: "nuit", label: "Les présences et les voix de la nuit", hint: "Ce qui accompagne, guide ou parle sans figure." },
+];
+
+/** Thème de chaque image du songe (les trente-six symboles de la table). */
+export const DREAM_SYMBOL_THEMES: Record<string, DreamTheme> = {
+  reve_eau_monte: "eaux",
+  reve_rame: "eaux",
+  reve_eau_bue: "eaux",
+  reve_eau_trouble: "eaux",
+  reve_pirogue: "eaux",
+  reve_voie_ouverte: "passages",
+  reve_porte_jardin: "passages",
+  reve_seuil_ferme: "passages",
+  reve_porte_brisee: "passages",
+  reve_voie_tracee: "passages",
+  reve_maison_sommet: "maison",
+  reve_escalier_monte: "maison",
+  reve_nid: "maison",
+  reve_chute_escalier: "maison",
+  reve_toit_orage: "maison",
+  reve_betail: "champs",
+  reve_moisson: "champs",
+  reve_champ_laboure: "champs",
+  reve_champ_abandonne: "champs",
+  reve_vetement_neuf: "corps",
+  reve_ankh_poing: "corps",
+  reve_vetement_dechire: "corps",
+  reve_ankh_lumineux: "corps",
+  reve_papyrus_ecrit: "ecrits",
+  reve_papyrus_dechire: "ecrits",
+  reve_parole: "ecrits",
+  reve_nom_appele: "ecrits",
+  reve_lumiere_grandit: "lumiere",
+  reve_soleil_levant: "lumiere",
+  reve_balance: "lumiere",
+  reve_balance_penche: "lumiere",
+  reve_feu_deborde: "charges",
+  reve_serpent: "charges",
+  reve_presence: "nuit",
+  reve_main_epaule: "nuit",
+  reve_silence: "nuit",
 };
 
 export type DreamClass = {

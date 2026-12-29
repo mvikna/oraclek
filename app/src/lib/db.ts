@@ -32,6 +32,7 @@ function createDb(): Database.Database {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       username TEXT NOT NULL UNIQUE,
       password_hash TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'oracle',
       created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS clients(
@@ -137,6 +138,26 @@ function createDb(): Database.Database {
       date TEXT NOT NULL
     );
   `);
+  // Migration : deux types de compte — administrateur et oracle. Les comptes
+  // existants reçoivent le rôle « oracle », sauf le plus ancien qui devient
+  // administrateur afin qu'un référent puisse gérer les comptes.
+  const userColumns = database.prepare("PRAGMA table_info(users)").all() as { name: string }[];
+  if (!userColumns.some((column) => column.name === "role")) {
+    database.exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'oracle'");
+    database.exec(
+      "UPDATE users SET role='administrateur' WHERE id=(SELECT MIN(id) FROM users)",
+    );
+  }
+  const adminCount = (
+    database.prepare("SELECT COUNT(*) AS n FROM users WHERE role='administrateur'").get() as {
+      n: number;
+    }
+  ).n;
+  if (adminCount === 0) {
+    database.exec(
+      "UPDATE users SET role='administrateur' WHERE id=(SELECT MIN(id) FROM users)",
+    );
+  }
   // Migration : la colonne « conseil » distingue le conseil du diagnostic et de la prescription.
   const columns = database.prepare("PRAGMA table_info(consultations)").all() as { name: string }[];
   if (!columns.some((column) => column.name === "conseil")) {

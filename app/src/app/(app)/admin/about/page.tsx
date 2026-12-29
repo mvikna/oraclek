@@ -4,11 +4,13 @@ import { Mail } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { getAdminPageUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "À propos et méthode" };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  await getAdminPageUser();
   return (
     <div className="space-y-6">
       <Link href="/admin" className="text-sm font-semibold text-[#1e3a8a] hover:underline">
@@ -87,7 +89,7 @@ export default function AboutPage() {
               <li>Quatre activités en assistants guidés : 36 décans et périodes de douze ans, 36 images du songe en trois classes, 60 cas en 19 spécialités (dont chirurgie crânienne et urgences vitales, médecine vétérinaire et Héka) et pharmacopée de 51 plantes avec 18 recettes, huit tables de calcul d'Archimétrie (unités, cordeau, seked, volumes, stabilité, luminosité, arpentage de Héron, proportions sacrées).</li>
               <li>Référentiel sourcé des quatre activités, import CSV et statuts documentaires.</li>
               <li>Formation : trois niveaux (apprenti, praticien, maître), jalons par public et exercices corrigés du manuel.</li>
-              <li>Rendez-vous, invitations à usage unique, rapports PDF (version client et version praticien) et sauvegarde.</li>
+              <li>Rendez-vous, invitations à usage unique, rapport PDF destiné au client et sauvegarde.</li>
             </ul>
           </CardContent>
         </Card>

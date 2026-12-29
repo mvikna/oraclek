@@ -14,6 +14,8 @@ import {
 } from "@/lib/consultation";
 import { uploadsDir } from "@/lib/db";
 import { randomHex } from "@/lib/utils";
+import { ensureAutoConsultationClient } from "@/lib/clients";
+import { CADRE_AUTO_CONSULTATION } from "@/lib/maison-de-vie";
 
 export type AnalyzeState = {
   error?: string;
@@ -34,11 +36,18 @@ export async function analyzeConsultationAction(formData: FormData): Promise<Ana
     return { error: "Ce système ne correspond pas au groupe choisi." };
   }
   const dreamMotifs = formData.getAll("dreamMotif").map((value) => String(value));
+  /* Parcours Auto-Consultation public : le cadre est posé par le serveur et la
+     consultation est rattachée à la fiche technique, jamais à un client. */
+  const autoConsultation =
+    String(formData.get("autoConsultation") ?? formData.get("autoConseil") ?? "") === "1";
+  if (autoConsultation && String(formData.get("archiUsage") ?? "") === "fondation") {
+    return { error: "L'Auto-Consultation se limite au diagnostic : le rite de fondation n'y est pas conduit." };
+  }
   const raw = {
     module,
     system,
-    cadre: String(formData.get("cadre") ?? ""),
-    clientId: Number(formData.get("clientId") ?? 0),
+    cadre: autoConsultation ? CADRE_AUTO_CONSULTATION : String(formData.get("cadre") ?? ""),
+    clientId: autoConsultation ? ensureAutoConsultationClient() : Number(formData.get("clientId") ?? 0),
     questionTheme: String(formData.get("questionTheme") ?? ""),
     questionDetail: String(formData.get("questionDetail") ?? ""),
     // Cases à cocher du champ « Observation » : plusieurs valeurs, stockées séparées par des virgules.

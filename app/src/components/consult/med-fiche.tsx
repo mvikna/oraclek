@@ -38,9 +38,9 @@ const ROLE_CLASSES: Record<string, string> = {
   "Correctif": "bg-[#9a3412] text-[#fff7ed]",
 };
 
-/* Mention professionnelle portée par chaque fiche de prescription. */
+/* Mention portée par chaque fiche de prescription, dite au client. */
 export const MED_FICHE_PUBLIC =
-  "Fiche professionnelle — établie à l'usage des Prêtres Guérisseurs Komians, des Oracles Tradipraticiens Professionnels et des praticiens de la médecine holistique africaine.";
+  "Fiche de traitement — à suivre telle qu'elle est prescrite ; en cas de réaction inhabituelle, revenez au praticien.";
 
 /** Un bloc de la fiche-matière : titre en capitales, texte courant. */
 function FicheSection({
@@ -86,7 +86,7 @@ export function FicheMatiere({ mono }: { mono: MedMonographieJson }) {
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#fbf6e9] px-3 py-2">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a6d1f]">
-            Fiche-matière professionnelle
+            Ce qu&apos;il faut savoir sur cet élément
           </p>
           <p className="text-base font-semibold text-[#1e1b4b]">
             {mono.nom}
@@ -242,10 +242,7 @@ export function MedFicheBlock({ fiche }: { fiche: MedFicheJson }) {
   return (
     <div className="rounded-lg border border-[#d6d3c9] bg-white p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-[#1e1b4b]">
-          {fiche.code} — {fiche.indication}
-        </p>
-        <span className="text-xs text-[#6b7280]">{fiche.source}</span>
+        <p className="text-sm font-semibold text-[#1e1b4b]">{fiche.indication}</p>
       </div>
       <p className="mt-1 text-[11px] italic leading-snug text-[#8a6d1f]">{MED_FICHE_PUBLIC}</p>
       {fiche.elements?.length ? (

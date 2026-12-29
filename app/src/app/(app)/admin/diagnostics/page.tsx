@@ -7,11 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, THead, TBody, TR, TH, TD } from "@/components/ui/table";
 import { db, reportsDir, uploadsDir } from "@/lib/db";
+import { getAdminPageUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Diagnostic" };
 
-export default function DiagnosticsPage() {
+export default async function DiagnosticsPage() {
+  await getAdminPageUser();
   const version = (db.prepare("SELECT value FROM settings WHERE key='version'").get() as { value: string } | undefined)?.value ?? "4.0.0";
   const counts = {
     clients: (db.prepare("SELECT COUNT(*) AS n FROM clients").get() as { n: number }).n,

@@ -4,11 +4,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { MODULES } from "@/lib/constants";
 import { keySuggestions, sourceSuggestions } from "@/lib/knowledge";
 import { KnowledgeForm } from "../knowledge-form";
+import { getAdminPageUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Nouvelle entrée" };
 
-export default function NewKnowledgePage() {
+export default async function NewKnowledgePage() {
+  await getAdminPageUser();
   const systemsByModule = Object.fromEntries(
     Object.entries(MODULES).map(([key, value]) => [key, [...value.systems]]),
   );
