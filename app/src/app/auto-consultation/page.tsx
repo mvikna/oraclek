@@ -19,13 +19,13 @@ export default function AutoConsultationPage() {
           <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
             Auto-Consultation
           </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/75">
+          <p className="mt-3 text-sm leading-relaxed text-white/75">
             ORACLEK est l&apos;outil de la {MAISON_DE_VIE.nom}, conçu pour les Prêtres Guérisseurs
             Komians et les Oracles Tradipraticiens Professionnels. Le parcours Auto-Consultation
             vous permet de bénéficier, en toute autonomie, d&apos;un premier diagnostic des quatre
             services : Stellométrie, Onirométrie, Archimétrie et Médicométrie.
           </p>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/75">
+          <p className="mt-2 text-sm leading-relaxed text-white/75">
             L&apos;Auto-Consultation se limite au diagnostic : les traitements, remèdes et rituels
             ne relèvent pas de ce parcours. Pour une consultation accompagnée et une prescription,
             adressez-vous à un Prêtre Guérisseur Komian ou à un Oracle Tradipraticien
