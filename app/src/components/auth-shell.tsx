@@ -13,9 +13,9 @@ export function AuthShell({
   wide?: boolean;
 }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#faf8f3] px-4 py-10 sm:px-6">
-      <div className={wide ? "w-full max-w-xl" : "w-full max-w-md"}>
-          <div className="mb-8 flex items-center gap-3">
+    <main className="flex min-h-screen items-center justify-center bg-[#faf8f3] px-4 py-6 sm:px-6">
+      <div className={wide ? "w-full max-w-5xl" : "w-full max-w-md"}>
+          <div className="mb-4 flex items-center gap-3">
             <Image
               src="/branding/logo-ikna.jpg"
               alt="Logo Maison de Vie IKNA"
@@ -28,12 +28,12 @@ export function AuthShell({
               <span className="block text-[10px] font-medium text-[#a87926]">Maison de Vie IKNA</span>
             </div>
           </div>
-          <div className="rounded-2xl border border-[#e7e2d8] bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-[#e7e2d8] bg-white p-5 shadow-sm sm:p-6">
             <h2 className="font-serif text-2xl font-semibold text-[#1e1b4b]">{title}</h2>
-            <p className="mt-2 text-sm text-[#6b7280]">{description}</p>
-            <div className="mt-6">{children}</div>
+            <p className="mt-1 text-sm text-[#6b7280]">{description}</p>
+            <div className="mt-4">{children}</div>
           </div>
-          <p className="mt-6 text-center text-xs text-[#9ca3af]">
+          <p className="mt-3 text-center text-xs text-[#9ca3af]">
             Fonctionnement local · Données conservées sur votre appareil
           </p>
         </div>

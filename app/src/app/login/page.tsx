@@ -16,12 +16,14 @@ export default async function LoginPage() {
     <AuthShell
       wide
       title="Bienvenue sur ORACLEK"
-      description="Deux portes d'entrée : l'Auto-Consultation libre pour un premier diagnostic, ou l'espace praticien (comptes Oracle ou Administrateur)."
+      description="L'Auto-Consultation libre pour un premier diagnostic, ou l'espace praticien (comptes Oracle ou Administrateur)."
     >
-      <AutoConsultationEntree />
-      <PraticienEntree>
-        <LoginForm />
-      </PraticienEntree>
+      <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+        <AutoConsultationEntree />
+        <PraticienEntree>
+          <LoginForm />
+        </PraticienEntree>
+      </div>
     </AuthShell>
   );
 }

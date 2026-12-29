@@ -19,10 +19,12 @@ export default async function SetupPage() {
       title="Configuration initiale"
       description="Créez le compte Administrateur local, puis les comptes Oracle, ou commencez directement une Auto-Consultation sans compte."
     >
-      <AutoConsultationEntree />
-      <PraticienEntree>
-        <SetupForm />
-      </PraticienEntree>
+      <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+        <AutoConsultationEntree />
+        <PraticienEntree>
+          <SetupForm />
+        </PraticienEntree>
+      </div>
     </AuthShell>
   );
 }
